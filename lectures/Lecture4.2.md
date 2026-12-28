@@ -60,6 +60,10 @@ Here $X$ is $D \times N$ (one sample per column) and has been centered, meaning 
 
 Because eigenvectors of a symmetric matrix are orthonormal ($U^{-1} = U^T$), this is a special, computationally convenient change of basis.
 
+![The same data and one highlighted point in the original axes and in principal component axes](figures/change_of_basis.png)
+
+**Figure:** Simulated data in the original coordinates (left) and in PC coordinates (right). The highlighted point is the same in both panels. Only the axes used to describe it have changed.
+
 To reduce to $P < D$ dimensions, keep only the first $P$ columns of $U$:
 
 $$\tilde{x}_n = U_P^T (x_n - \bar{x}) \quad \text{where } U_P \text{ is } D \times P$$

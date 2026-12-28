@@ -99,3 +99,7 @@ When $\sigma^2 \to 0$, $M \to W^TW$ and the posterior mean approaches $(W^TW)^{-
 | Linear Dynamical System (LDS) | Continuous Gaussian, Markov | $z_n = Az_{n-1} + \varepsilon_n^z$ | EM + **Kalman smoother** |
 
 The Kalman **filter** is the continuous-latent-variable analog of the HMM **forward** algorithm; the full E-step for an LDS requires the Kalman **smoother** (RTS smoother), which is the analog of forward-backward. The state-space model is $z_n = A z_{n-1} + \varepsilon_n^z$ and $x_n = C z_n + \varepsilon_n^x$, where $\varepsilon_n^z$ and $\varepsilon_n^x$ are independent Gaussian process and observation noise.
+
+![Two graphs: independent latent nodes each pointing to an observation, and latent nodes joined in a chain](figures/latent_graphs.png)
+
+**Figure:** Left: each latent $z_n$ is drawn independently. Right: each $z_n$ depends on $z_{n-1}$ (orange), which suits data ordered in time. Shaded nodes are observed.

@@ -55,3 +55,7 @@ The solution reduces to a generalized eigenvalue problem involving the cross-cov
 3. Choose P by cross-validation
 
 **Example (baseball):** Two correlated predictors — arm length and pitcher height — both relate to "size" (PC1). PC1 predicts strikeouts and hits batted, without collinearity issues.
+
+![Left, arm length against height with PC1 along the trend; right, strikeouts against PC1 score with a fitted line](figures/pitcher_size.png)
+
+**Figure:** Simulated pitchers. Left: height and arm length carry nearly the same information, summarized by PC1. Right: PC1 alone is used to predict strikeouts.
