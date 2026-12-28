@@ -73,6 +73,7 @@ All five modules have lecture notes and homework. The latest round of work, on b
 - Added the gradient descent walkthrough under Module 2.
 - Rebuilt Homework 4 from its newest version. It now has 4 parts. The previous version is `archive/HW4-spring2026.ipynb`.
 - Turned on `myst_dmath_double_inline` in `_config.yml`, so `$$...$$` in the middle of a sentence renders correctly in every homework.
+- Stripped Colab names and user IDs from every homework notebook. Older commits still contain them.
 - Added this file and `tools/check_book.py`.
 
 Check `git log` and the PR list to see whether that branch has been merged.
@@ -94,7 +95,6 @@ The pages differ from the original slides and notes here, on purpose. Please fix
 
 - **Syllabus:** `appendix/syllabus.md` is for Spring 2026. The 2027 draft in Drive has new lecture dates, but its headings, homework due dates, and exam date are still from 2026. Finish that draft before updating the book.
 - **Review questions:** Modules 4 and 5 have review questions (without answers) that could be added. Their answer files must stay private.
-- **Names in notebooks:** `HW1`, `HW2`, `HW3`, and `HW5` still carry Colab names and user IDs. `tools/check_book.py --clean` removes them without changing the content.
 - **Lecture 3.2** writes the logistic function as $\sigma(-y)$ but defines $P(C_1 \mid x) = 1/(1+e^{-a})$, which is $\sigma(a)$ in the usual notation. Lecture 3.3 writes it out in full to avoid the clash.
 - **Homework 4.3** has two sections labeled "Part 5" (as in the original).
 - **Figures in Modules 1 and 3:** most are descriptions in words. They could be drawn with `make_figures.py`.
