@@ -85,7 +85,7 @@ That branch was merged in December 2026. After it, on branch `spring-2027-syllab
 
 On branch `slide-drawings`: added 21 figures to Modules 2, 4, and 5, redrawn from the handwritten slides with `make_figures.py`.
 
-On branch `slide-pdfs`: added the lecture slides as PDFs in `lectures/slides/`, with a link at the top of each lecture page. Modules 1–4 are from Spring 2026 and Module 5 is from Spring 2025. No 2026 slides for 3.3 or Module 5 were found in Drive. Lectures 1.6 and 3.3 have no PDF, because those files show homework results (1.6, page 5) and work through Homework 3.1 (3.3, last page).
+On branch `slide-pdfs`: added the lecture slides as PDFs in `lectures/slides/`, with a link at the top of each lecture page. Modules 1–4 are from Spring 2026 and Module 5 is from Spring 2025. No 2026 slides for 3.3 or Module 5 were found in Drive. Added afterwards: 1.6 (Spring 2026) and 3.3 (Spring 2024), each with one page removed. The originals show the Homework 1 plot (1.6, page 5) and work through Homework 3.1 (3.3, last page). Do not replace these two files with the originals.
 
 Check `git log` and the PR list to see whether the latest branch has been merged.
 

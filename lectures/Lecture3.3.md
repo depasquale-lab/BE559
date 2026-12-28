@@ -1,5 +1,7 @@
 # Lecture 3.3: Naive Bayes Example, k-NN, and Decision Trees
 
+**Lecture slides:** [PDF](slides/Lecture3.3.pdf) (Spring 2024)
+
 ## Last time
 
 Probabilistic classifiers give us $P(C_k\mid x)$. We saw 2 methods:
