@@ -2,8 +2,11 @@
 
 Student-facing Jupyter Book for BE 559 (Foundations of Biomedical Data Science and Machine Learning), modeled on the [EK125 book](https://github.com/BU-EK125/EK125) and following its conventions.
 
+**Taking over, or working on this with Claude?** [`CLAUDE.md`](CLAUDE.md) covers setup, how to connect to the course's Google Drive folder, how to do common tasks, what has been done so far, and what is still undecided. Claude Code reads it automatically when opened in this folder.
+
     pip install jupyter-book==1.0.2
     jb build .
+    python tools/check_book.py
 
 Pushing to `main` deploys `_build/html` to GitHub Pages (`.github/workflows/deploy.yml`). Every PR is built and previewed by `pr-check`.
 
@@ -15,6 +18,8 @@ Lecture notes and homework **problem statements** only. Never add solutions, exa
 
 - `modules/moduleN.md`: module overview. Lecture notes (`lectures/LectureN.M.md`) nest under it as `sections:`.
 - `homework/HWN.ipynb`: one page per module, with the source's parts preserved as `## Homework N.M` headings. It is its own top-level chapter in `_toc.yml`, right after its module.
+- `lectures/figures/`: figures for the lecture notes, all drawn by `make_figures.py` (needs numpy, scipy, matplotlib).
+- `tools/check_book.py`: checks links, images, and `_toc.yml`, and looks for personal metadata and other things that should not be public.
 - `lectures/pdf_src/` and `homework/_src/` are local-only source material (gitignored, excluded from the build).
 
 ## Conventions (as in EK125)
@@ -30,6 +35,7 @@ Differences from EK125: notebooks are **not** executed at build time (`execute_n
 
 ## Known gaps
 
-- Lecture notes exist only for Modules 1 and 3.
-- Homework 4 part 4 is unpublished (the source has no task text).
-- `appendix/syllabus.md` describes Spring 2026. If it becomes stale, ask before rewriting its dates.
+- `appendix/syllabus.md` describes Spring 2026. Ask before rewriting its dates.
+- Most figures in Modules 1 and 3 are described in words, not drawn.
+
+See "Open decisions" in `CLAUDE.md` for the full list.

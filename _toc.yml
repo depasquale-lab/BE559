@@ -19,6 +19,13 @@ parts:
   - caption: "Module 2: Regression and model fitting"
     chapters:
       - file: modules/module2
+        sections:
+          - file: lectures/Lecture2.1
+          - file: lectures/gradient_descent_walkthrough
+          - file: lectures/Lecture2.2
+          - file: lectures/Lecture2.3
+          - file: lectures/Lecture2.4
+          - file: lectures/Lecture2.5
       - file: homework/HW2
   - caption: "Module 3: Classification and clustering"
     chapters:
@@ -26,14 +33,27 @@ parts:
         sections:
           - file: lectures/Lecture3.1
           - file: lectures/Lecture3.2
+          - file: lectures/Lecture3.3
           - file: lectures/Lecture3.4
           - file: lectures/Lecture3.5
       - file: homework/HW3
   - caption: "Module 4: Dimensionality reduction"
     chapters:
       - file: modules/module4
+        sections:
+          - file: lectures/Lecture4.1
+          - file: lectures/Lecture4.2
+          - file: lectures/Lecture4.3
+          - file: lectures/Lecture4.4
+          - file: lectures/Lecture4.5
+          - file: lectures/Lecture4.6
+          - file: lectures/Lecture4.7
       - file: homework/HW4
   - caption: "Module 5: Neural networks"
     chapters:
       - file: modules/module5
+        sections:
+          - file: lectures/Lecture5.1
+          - file: lectures/Lecture5.2
+          - file: lectures/Lecture5.3
       - file: homework/HW5
