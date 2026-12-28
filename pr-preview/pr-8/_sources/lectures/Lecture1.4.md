@@ -134,7 +134,7 @@ $$t = \frac{\bar{x}_1 - \bar{x}_2}{s}, \qquad s = \sqrt{\frac{s_1^2}{N_1} + \fra
 
 ## A common misconception
 
-~~It is incorrect to use a t-test when data are not normally distributed.~~
+**Wrong:** "It is incorrect to use a t-test when data are not normally distributed."
 
 What does the t-test assume?
 
