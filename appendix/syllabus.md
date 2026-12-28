@@ -36,9 +36,12 @@ The course takes a practical approach to the analysis of biomedical data, with t
 - BE 604 (Statistics & Numerical Methods), or equivalent familiarity with probability and statistics (random variables, conditional and marginal probability, Bayes' rule, etc.)
 - ENG BE 500 (Programming Fundamentals for Biomedical Engineering Data Analysis with Python), or equivalent programming experience
 
-## Textbook
+## Textbooks
 
-*Pattern Recognition and Machine Learning*, and various other texts (all freely available in PDF form on Blackboard).
+- *Pattern Recognition and Machine Learning*, Christopher Bishop ([PDF](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf))
+- *The Elements of Statistical Learning*, 2nd edition, Trevor Hastie, Robert Tibshirani, and Jerome Friedman ([PDF](https://www.sas.upenn.edu/~fdiebold/NoHesitations/BookAdvanced.pdf); [authors' page](https://hastie.su.domains/ElemStatLearn/))
+
+These and various other texts are freely available in PDF form on Blackboard.
 
 ## Grading and exercises
 
