@@ -98,7 +98,7 @@ The pages differ from the original slides and notes here, on purpose. Please fix
 
 ## Open decisions
 
-- **Syllabus:** `appendix/syllabus.md` is for Spring 2027. Lecture and homework dates were checked against BU's academic calendar. Still to confirm: meeting times and rooms (carried over from 2026), the final exam slot (May 4, 3–5pm is based on the 2026 exam schedule, because BU has not published 2027), the TA's email, and a due date for Homework 5 (never listed). The draft in Drive still has 2026 headings and due dates.
+- **Syllabus:** `appendix/syllabus.md` is for Spring 2027. Lecture and homework dates were checked against BU's academic calendar. Still to confirm: recitation and programming help times and rooms (carried over from 2026; the lecture time and room are from the registrar), the final exam slot (May 4, 3–5pm is based on the 2026 exam schedule, because BU has not published 2027), the TA's email, and a due date for Homework 5 (never listed). The draft in Drive still has 2026 headings and due dates.
 - **Lecture 3.2** writes the logistic function as $\sigma(-y)$ but defines $P(C_1 \mid x) = 1/(1+e^{-a})$, which is $\sigma(a)$ in the usual notation. Lecture 3.3 writes it out in full to avoid the clash.
 - **Homework 4.3** has two sections labeled "Part 5" (as in the original).
 - **Figures in Modules 1 and 3:** most are descriptions in words. They could be drawn with `make_figures.py`.

@@ -2,7 +2,13 @@
 
 *Foundations of Biomedical Data Science and Machine Learning* (Boston University, Spring 2027).
 
-This site collects the course's lecture notes and homework problem statements, organized by module.
+This course covers the conceptual foundations of data science and introductory machine learning for biomedical engineers. It has three goals:
+
+1. Understand the theory behind different analysis methods, and when each one is appropriate.
+2. Build hands-on skills for analyzing biomedical data in Python.
+3. Learn to interpret, visualize, and summarize results so that others can understand them.
+
+This site collects the course's lecture notes and homework problem statements, organized by module. See the [syllabus](https://depasquale-lab.github.io/BE559/appendix/syllabus.html) for the schedule and policies.
 
 ## How this book is organized
 

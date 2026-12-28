@@ -6,17 +6,17 @@
 |---|---|
 | Instructors | Michael Economo (mne@bu.edu) and Brian DePasquale (bddepasq@bu.edu) |
 | TA | Ted Rock |
-| Class | T/Th 1:30–3:15, CGS 515 |
+| Class | T/Th 1:30–3:15, PHO 201 (8 St. Mary's St.) |
 | Recitation | F 2:30–3:35, ERB 203 |
 | Programming help | F 3:35–4:25, ERB 203 |
 | Office hours | By appointment. 24 Cummington Mall, Room 201 (Economo); 44 Cummington Mall, Room 411E (DePasquale) |
 | Course documents | Blackboard (https://learn.bu.edu) |
 
-Meeting times and rooms are carried over from Spring 2026 and will be confirmed before classes start.
+Recitation and programming help times and rooms are carried over from Spring 2026 and will be confirmed before classes start.
 
 ## Course description
 
-This course covers conceptual and practical aspects of data science and introductory machine learning for biomedical engineers. It is a foundational course in data analytics for BME Ph.D. students, designed to follow a graduate-level introductory programming course and to prepare students for graduate-level courses and research on more advanced applications of machine learning and data science. It covers the theory and practical applications of hypothesis testing, model fitting and parameter estimation, classification, clustering, dimensionality reduction, and machine learning.
+This course covers the conceptual foundations of data science and introductory machine learning for biomedical engineers and serves as a foundational course in data analytics for students in the biomedical sciences. It is designed to follow in-depth study of math (linear algebra, calculus, and probability) and programming, and prepares students for graduate-level classes focusing on more advanced applications of machine learning and data science. The course, taught in Python, covers the theory and practical applications of hypothesis testing, model fitting and parameter estimation, classification, clustering, dimensionality reduction, and artificial neural networks.
 
 ## Course goals
 
@@ -27,6 +27,10 @@ The course takes a practical approach to the analysis of biomedical data, with t
 3. Students learn to interpret, visualize, and summarize the results of an analysis. Applying analysis methods is only half the challenge of scientific discovery; the third goal is to train students to collect results into a format that lets discoveries be shared with and understood by other researchers.
 
 ## Prerequisites
+
+**Enrollment requirement:** ENG EK 381 for undergraduates; graduate standing for graduate students.
+
+**Expected background:**
 
 - BE 601 (Linear Algebra), or equivalent familiarity with linear algebra (linear systems of equations, eigendecomposition, bases, orthogonality, matrix decomposition, etc.)
 - BE 604 (Statistics & Numerical Methods), or equivalent familiarity with probability and statistics (random variables, conditional and marginal probability, Bayes' rule, etc.)
