@@ -55,7 +55,7 @@ Programming exercises are to be completed in Python using Google Colab notebooks
 
 **Recitation and programming help:** Recitations will cover questions from lecture, example problems from the week's material, and introduce homework material. Then, there will be an optional programming help session where we will review basic programming concepts and provide support for those learning advanced programming packages (e.g., Tensorflow, PyTorch, SciPy, etc.).
 
-**Textbook:** Pattern Recognition and Machine Learning (Bishop; PDF) and various other texts (all freely available in PDF form).
+**Textbook:** Pattern Recognition and Machine Learning (Bishop; [PDF](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf)), The Elements of Statistical Learning (Hastie, Tibshirani, and Friedman; [PDF](https://www.sas.upenn.edu/~fdiebold/NoHesitations/BookAdvanced.pdf)), and various other texts (all freely available in PDF form).
 
 ## Source material
 
