@@ -1,20 +1,22 @@
 # Syllabus
 
-**BE 559: Foundations of Biomedical Data Science and Machine Learning (Spring 2026)**
+**BE 559: Foundations of Biomedical Data Science and Machine Learning (Spring 2027)**
 
 | | |
 |---|---|
 | Instructors | Michael Economo (mne@bu.edu) and Brian DePasquale (bddepasq@bu.edu) |
-| TA | Isaac Boyd (ipboyd@bu.edu) |
-| Class | T/Th 1:30–3:15, CGS 515 |
+| TA | Ted Rock |
+| Class | T/Th 1:30–3:15, PHO 201 (8 St. Mary's St.) |
 | Recitation | F 2:30–3:35, ERB 203 |
 | Programming help | F 3:35–4:25, ERB 203 |
 | Office hours | By appointment. 24 Cummington Mall, Room 201 (Economo); 44 Cummington Mall, Room 411E (DePasquale) |
 | Course documents | Blackboard (https://learn.bu.edu) |
 
+Recitation and programming help times and rooms are carried over from Spring 2026 and will be confirmed before classes start.
+
 ## Course description
 
-This course covers conceptual and practical aspects of data science and introductory machine learning for biomedical engineers. It is a foundational course in data analytics for BME Ph.D. students, designed to follow a graduate-level introductory programming course and to prepare students for graduate-level courses and research on more advanced applications of machine learning and data science. It covers the theory and practical applications of hypothesis testing, model fitting and parameter estimation, classification, clustering, dimensionality reduction, and machine learning.
+This course covers the conceptual foundations of data science and introductory machine learning for biomedical engineers and serves as a foundational course in data analytics for students in the biomedical sciences. It is designed to follow in-depth study of math (linear algebra, calculus, and probability) and programming, and prepares students for graduate-level classes focusing on more advanced applications of machine learning and data science. The course, taught in Python, covers the theory and practical applications of hypothesis testing, model fitting and parameter estimation, classification, clustering, dimensionality reduction, and artificial neural networks.
 
 ## Course goals
 
@@ -25,6 +27,10 @@ The course takes a practical approach to the analysis of biomedical data, with t
 3. Students learn to interpret, visualize, and summarize the results of an analysis. Applying analysis methods is only half the challenge of scientific discovery; the third goal is to train students to collect results into a format that lets discoveries be shared with and understood by other researchers.
 
 ## Prerequisites
+
+**Enrollment requirement:** ENG EK 381 for undergraduates; graduate standing for graduate students.
+
+**Expected background:**
 
 - BE 601 (Linear Algebra), or equivalent familiarity with linear algebra (linear systems of equations, eigendecomposition, bases, orthogonality, matrix decomposition, etc.)
 - BE 604 (Statistics & Numerical Methods), or equivalent familiarity with probability and statistics (random variables, conditional and marginal probability, Bayes' rule, etc.)
@@ -60,7 +66,7 @@ For all homework assignments, scores are reduced by 25% if turned in within one 
 
 ## Final exam
 
-The final exam is held during the course's scheduled exam slot (May 5th, 3pm). It consists of short-answer questions aimed at assessing conceptual comprehension of the covered topics.
+The final exam is held during the course's scheduled exam slot (tentatively Tuesday, May 4, 2027, 3–5pm; BU has not yet published the final exam schedule). It consists of short-answer questions aimed at assessing conceptual comprehension of the covered topics.
 
 ## Recitation and programming help
 
@@ -87,19 +93,21 @@ Gradient descent and re-introducing optimization; automatic differentiation; the
 
 | Week | Date | Tue lecture | Thu lecture | Notes | Lecturer |
 |---|---|---|---|---|---|
-| 1 | 1/20, 1/22 | 1.1 | 1.2 | | Mike |
-| 2 | 1/27, 1/29 | 1.3 | 1.4 | | Mike |
-| 3 | 2/3, 2/5 | 1.5 | 1.6 | | Mike |
-| 4 | 2/10, 2/13 | 2.1 | 2.2 | 2/10: HW1 due @ noon | Brian |
-| 5 | 2/19 | — | 2.3 | | Brian |
-| 6 | 2/24, 2/26 | 2.4 | 2.5 | | Brian |
-| 7 | 3/3, 3/5 | 3.1 | 3.2 | 3/3: HW2 due @ noon | Mike |
-| 8 | | | | Spring break | |
-| 9 | 3/17, 3/19 | 3.3 | 3.4 | | Mike |
-| 10 | 3/24, 3/26 | 3.5 | 4.1 | | Mike/Brian |
-| 11 | 3/31, 4/2 | 4.2 | 4.3 | 3/31: HW3 due @ noon | Brian |
-| 12 | 4/7, 4/9 | 4.4 | 4.5 | | Brian |
-| 13 | 4/14, 4/16 | 4.6 | 4.7 | | Brian |
-| 14 | 4/21, 4/23 | 5.1 | 5.2 | 4/21: HW4 due @ noon | Brian |
-| 15 | 4/28, 4/30 | 5.3 | review | | Brian |
-| 16 | 5/5 | Final exam (3–5pm) | | | |
+| 1 | 1/19, 1/21 | 1.1 | 1.2 | | Mike |
+| 2 | 1/26, 1/28 | 1.3 | 1.4 | | Mike |
+| 3 | 2/2, 2/4 | 1.5 | 1.6 | | Mike |
+| 4 | 2/9, 2/11 | 2.1 | 2.2 | 2/9: HW1 due @ noon | Brian |
+| 5 | 2/18 | — | 2.3 | 2/16: no class (BU runs a Monday schedule) | Brian |
+| 6 | 2/23, 2/25 | 2.4 | 2.5 | | Brian |
+| 7 | 3/2, 3/4 | 3.1 | 3.2 | 3/2: HW2 due @ noon | Mike |
+| 8 | | | | 3/6–3/14: Spring break | |
+| 9 | 3/16, 3/18 | 3.3 | 3.4 | | Mike |
+| 10 | 3/23, 3/25 | 3.5 | 4.1 | | Mike/Brian |
+| 11 | 3/30, 4/1 | 4.2 | 4.3 | 3/30: HW3 due @ noon | Brian |
+| 12 | 4/6, 4/8 | 4.4 | 4.5 | | Brian |
+| 13 | 4/13, 4/15 | 4.6 | 4.7 | | Brian |
+| 14 | 4/20, 4/22 | 5.1 | 5.2 | 4/20: HW4 due @ noon | Brian |
+| 15 | 4/27, 4/29 | 5.3 | review | 4/29: last day of classes | Brian |
+| 16 | 5/4 | Final exam (3–5pm, tentative) | | | |
+
+Dates follow the [BU academic calendar](https://www.bu.edu/reg/calendars/semester/).
