@@ -1,5 +1,7 @@
 # Lecture 4.2: PCA: The Math
 
+**Lecture slides:** [PDF](slides/Lecture4.2.pdf) (Spring 2026)
+
 **Reading:**
 
 - [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 12.1.1 (maximum variance), 12.1.2 (minimum error)

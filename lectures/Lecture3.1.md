@@ -1,5 +1,7 @@
 # Lecture 3.1: Classification and Discriminant Functions
 
+**Lecture slides:** [PDF](slides/Lecture3.1.pdf) (Spring 2026)
+
 ## Module 3: Classification and clustering
 
 > **Figure:** Two side-by-side scatter plots, both with axes gene 1 (x) and gene 2 (y). Left, "Classification": a cluster of red points labeled "cancerous" (upper right) and a cluster of blue points labeled "normal" (lower left), separated by a diagonal line. Right, "Clustering": two groups of unlabeled points (black), one circled in red (lower left) and one circled in blue (upper right).

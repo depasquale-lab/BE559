@@ -20,6 +20,7 @@ Lecture notes and homework **problem statements** only. Never add solutions, exa
 - `homework/HWN.ipynb`: one page per module, with the source's parts preserved as `## Homework N.M` headings. It is its own top-level chapter in `_toc.yml`, right after its module.
 - `lectures/figures/`: figures for the lecture notes, all drawn by `make_figures.py` (needs numpy, scipy, matplotlib).
 - `tools/check_book.py`: checks links, images, and `_toc.yml`, and looks for personal metadata and other things that should not be public.
+- `lectures/slides/` holds the lecture slides as PDFs, linked from each lecture page.
 - `lectures/pdf_src/` and `homework/_src/` are local-only source material (gitignored, excluded from the build).
 
 ## Conventions (as in EK125)

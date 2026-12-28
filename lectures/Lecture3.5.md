@@ -1,5 +1,7 @@
 # Lecture 3.5: Gaussian Mixture Models and Expectation-Maximization
 
+**Lecture slides:** [PDF](slides/Lecture3.5.pdf) (Spring 2026)
+
 - Gaussian Mixture Models (GMMs): the next step up from K-means
 - Expectation Maximization (EM): a common algorithm used in statistical modelling
 

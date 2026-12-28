@@ -1,5 +1,7 @@
 # Lecture 4.5: PLS, PCR, and Ridge Compared
 
+**Lecture slides:** [PDF](slides/Lecture4.5.pdf) (Spring 2026)
+
 **Reading:**
 
 - [Hastie, Tibshirani, and Friedman](https://www.sas.upenn.edu/~fdiebold/NoHesitations/BookAdvanced.pdf): 3.4.1 (ridge, including the SVD view and degrees of freedom), 3.5.1 (PCR), 3.5.2 (PLS), 3.6 (comparison)

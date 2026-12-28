@@ -1,5 +1,7 @@
 # Lecture 5.1: Neurons, the Perceptron, and Autodiff
 
+**Lecture slides:** [PDF](slides/Lecture5.1.pdf) (Spring 2025)
+
 ## Why "Neural" Networks?
 
 The neuron metaphor (cell body, dendrites, axon, synapses) maps onto a unit that:

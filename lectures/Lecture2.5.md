@@ -1,5 +1,7 @@
 # Lecture 2.5: Elastic Net, Logistic Regression, and GLMs
 
+**Lecture slides:** [PDF](slides/Lecture2.5.pdf) (Spring 2026)
+
 **Reading:**
 
 - [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 4.3.2 (logistic regression), 4.3.6 (link functions)

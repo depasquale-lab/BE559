@@ -1,5 +1,7 @@
 # Lecture 1.2: Statistics
 
+**Lecture slides:** [PDF](slides/Lecture1.2.pdf) (Spring 2026)
+
 ## Statistics and sample statistics
 
 - **Statistic:** any number computed from sample data.

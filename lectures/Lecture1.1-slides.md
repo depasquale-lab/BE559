@@ -1,5 +1,7 @@
 # Lecture 1.1a: Course Introduction
 
+**Lecture slides:** [PDF](slides/Lecture1.1a.pdf) (Spring 2026)
+
 **Foundations of Biomedical Data Science and Machine Learning**
 Lecture 1.1: Course introduction, probability, and statistics
 

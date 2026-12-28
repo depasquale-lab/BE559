@@ -1,5 +1,7 @@
 # Lecture 2.4: Bayes' Rule, Ridge, and LASSO
 
+**Lecture slides:** [PDF](slides/Lecture2.4.pdf) (Spring 2026)
+
 **Reading:**
 
 - [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 1.2.3 (Bayesian probabilities), 3.1.4 (ridge and LASSO penalties), 3.3.1 (Gaussian prior on the weights)

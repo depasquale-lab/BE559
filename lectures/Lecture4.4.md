@@ -1,5 +1,7 @@
 # Lecture 4.4: LDA Solution and Dimensionality Reduction for Regression
 
+**Lecture slides:** [PDF](slides/Lecture4.4.pdf) (Spring 2026)
+
 **Reading:**
 
 - [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 4.1.6 (Fisher's discriminant for multiple classes)

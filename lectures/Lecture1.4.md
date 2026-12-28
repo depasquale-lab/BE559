@@ -1,5 +1,7 @@
 # Lecture 1.4: T-tests
 
+**Lecture slides:** [PDF](slides/Lecture1.4.pdf) (Spring 2026)
+
 ## Review: Central limit theorem
 
 $$\bar{X} \sim N\left(\mu_X, \frac{\sigma_X^2}{N}\right) \quad \text{when } N \text{ is large}$$

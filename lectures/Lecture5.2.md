@@ -1,5 +1,7 @@
 # Lecture 5.2: MLPs and Universal Function Approximation
 
+**Lecture slides:** [PDF](slides/Lecture5.2.pdf) (Spring 2025)
+
 ## Solving XOR with Multiple Perceptrons
 
 XOR is not linearly separable, but it can be expressed as the *combination* of operations that **are** linearly separable:
