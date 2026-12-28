@@ -1,0 +1,703 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lecture 2.5: Elastic Net, Logistic Regression, and GLMs &#8212; BE 559</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'lectures/Lecture2.5';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Homework 2: Regression and model fitting" href="../homework/HW2.html" />
+    <link rel="prev" title="Lecture 2.4: Bayes’ Rule, Ridge, and LASSO" href="Lecture2.4.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">BE 559</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Welcome to BE 559
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../appendix/syllabus.html">Syllabus</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1: Hypothesis testing</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/module1.html">Module 1: Hypothesis testing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.1.html">Lecture 1.1: Intro to Probability and Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.1-slides.html">Lecture 1.1a: Course Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.2.html">Lecture 1.2: Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.3.html">Lecture 1.3: Hypothesis Testing, P-Values, and Bayesian Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.4.html">Lecture 1.4: T-tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.5.html">Lecture 1.5: More Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.6.html">Lecture 1.6: Sampling-based Methods</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW1.html">Homework 1: Hypothesis testing</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2: Regression and model fitting</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../modules/module2.html">Module 2: Regression and model fitting</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Lecture2.1.html">Lecture 2.1: Model Fitting and Regression, Part I</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gradient_descent_walkthrough.html">Gradient Descent Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture2.2.html">Lecture 2.2: Model Fitting and Regression, Part II</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture2.3.html">Lecture 2.3: Model Selection, Regularization, and Maximum Likelihood</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture2.4.html">Lecture 2.4: Bayes’ Rule, Ridge, and LASSO</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Lecture 2.5: Elastic Net, Logistic Regression, and GLMs</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW2.html">Homework 2: Regression and model fitting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3: Classification and clustering</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/module3.html">Module 3: Classification and clustering</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Lecture3.1.html">Lecture 3.1: Classification and Discriminant Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture3.2.html">Lecture 3.2: From LDA to Probabilistic Classifiers and Naive Bayes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture3.3.html">Lecture 3.3: Naive Bayes Example, k-NN, and Decision Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture3.4.html">Lecture 3.4: Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture3.5.html">Lecture 3.5: Gaussian Mixture Models and Expectation-Maximization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW3.html">Homework 3: Classification and clustering</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4: Dimensionality reduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/module4.html">Module 4: Dimensionality reduction</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.1.html">Lecture 4.1: Introduction to Dimensionality Reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.2.html">Lecture 4.2: PCA: The Math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.3.html">Lecture 4.3: Linear Discriminant Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.4.html">Lecture 4.4: LDA Solution and Dimensionality Reduction for Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.5.html">Lecture 4.5: PLS, PCR, and Ridge Compared</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.6.html">Lecture 4.6: Probabilistic PCA and Factor Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.7.html">Lecture 4.7: Expectation-Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module4_review.html">Module 4 Review Questions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW4.html">Homework 4: Dimensionality reduction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5: Neural networks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/module5.html">Module 5: Neural networks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Lecture5.1.html">Lecture 5.1: Neurons, the Perceptron, and Autodiff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture5.2.html">Lecture 5.2: MLPs and Universal Function Approximation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture5.3.html">Lecture 5.3: Training Challenges and Specialized Architectures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module5_review.html">Module 5 Review Questions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW5.html">Homework 5: Neural networks</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/lectures/Lecture2.5.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lecture 2.5: Elastic Net, Logistic Regression, and GLMs</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#elastic-net">Elastic net</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#other-penalties">Other penalties</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-of-penalties-and-probability-models">Summary of penalties and probability models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#binary-data">Binary data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generalized-linear-models">Generalized linear models</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-concave">Why concave?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logistic-regression">Logistic regression</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#log-likelihood">Log-likelihood</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fitting">Fitting</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supplement-deriving-the-gradient">Supplement: deriving the gradient</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lecture-2-5-elastic-net-logistic-regression-and-glms">
+<h1>Lecture 2.5: Elastic Net, Logistic Regression, and GLMs<a class="headerlink" href="#lecture-2-5-elastic-net-logistic-regression-and-glms" title="Link to this heading">#</a></h1>
+<p><strong>Reading:</strong></p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf">Bishop</a>: 4.3.2 (logistic regression), 4.3.6 (link functions)</p></li>
+<li><p><a class="reference external" href="https://www.sas.upenn.edu/~fdiebold/NoHesitations/BookAdvanced.pdf">Hastie, Tibshirani, and Friedman</a>: 3.4.3 (elastic net and other penalties), 4.4 (logistic regression)</p></li>
+</ul>
+<section id="elastic-net">
+<h2>Elastic net<a class="headerlink" href="#elastic-net" title="Link to this heading">#</a></h2>
+<p>Combine the ridge and LASSO penalties:</p>
+<div class="math notranslate nohighlight">
+\[\lambda\sum_{j=1}^{P}\left(\alpha w_j^2 + (1-\alpha)|w_j|\right)\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\alpha = 1\)</span>: ridge. <span class="math notranslate nohighlight">\(\alpha = 0\)</span>: LASSO.</p></li>
+<li><p>Selects predictors like LASSO, and shares weight among correlated predictors like ridge.</p></li>
+</ul>
+<p>🚩 <strong>Common mistake:</strong> in scikit-learn’s <code class="docutils literal notranslate"><span class="pre">ElasticNet</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code> is the overall strength (<span class="math notranslate nohighlight">\(\lambda\)</span> here), and the mix is <code class="docutils literal notranslate"><span class="pre">l1_ratio</span></code>, where <code class="docutils literal notranslate"><span class="pre">l1_ratio=1</span></code> is LASSO. That is the opposite direction from <span class="math notranslate nohighlight">\(\alpha\)</span> above.</p>
+<section id="other-penalties">
+<h3>Other penalties<a class="headerlink" href="#other-penalties" title="Link to this heading">#</a></h3>
+<p>More generally we could penalize <span class="math notranslate nohighlight">\(\sum_j |w_j|^q\)</span>:</p>
+<p><img alt="Contours of constant penalty for q equal to 4, 2, 1, 0.5, and 0.1" src="../_images/lq_balls.png" /></p>
+<p><strong>Figure:</strong> Sets of weights <span class="math notranslate nohighlight">\((w_1, w_2)\)</span> with the same penalty <span class="math notranslate nohighlight">\(|w_1|^q + |w_2|^q = 1\)</span>. <span class="math notranslate nohighlight">\(q = 2\)</span> is ridge (a circle) and <span class="math notranslate nohighlight">\(q = 1\)</span> is LASSO (a diamond). For <span class="math notranslate nohighlight">\(q \leq 1\)</span> the corners lie on the axes, where one weight is exactly 0.</p>
+</section>
+</section>
+<section id="summary-of-penalties-and-probability-models">
+<h2>Summary of penalties and probability models<a class="headerlink" href="#summary-of-penalties-and-probability-models" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Loss</p></th>
+<th class="head"><p>Penalty</p></th>
+<th class="head"><p>Likelihood</p></th>
+<th class="head"><p>Prior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Regression</p></td>
+<td><p><span class="math notranslate nohighlight">\(\lVert y - \hat{y}\rVert^2\)</span></p></td>
+<td><p>none</p></td>
+<td><p>Gaussian</p></td>
+<td><p>uniform (flat)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ridge</p></td>
+<td><p><span class="math notranslate nohighlight">\(\lVert y - \hat{y}\rVert^2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\lVert w\rVert^2\)</span></p></td>
+<td><p>Gaussian</p></td>
+<td><p>Gaussian</p></td>
+</tr>
+<tr class="row-even"><td><p>LASSO</p></td>
+<td><p><span class="math notranslate nohighlight">\(\lVert y - \hat{y}\rVert^2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\sum_j\lvert w_j\rvert\)</span></p></td>
+<td><p>Gaussian</p></td>
+<td><p>Laplace</p></td>
+</tr>
+<tr class="row-odd"><td><p>Logistic regression</p></td>
+<td><p>cross-entropy</p></td>
+<td><p>any of the above</p></td>
+<td><p>Bernoulli</p></td>
+<td><p>any of the above</p></td>
+</tr>
+<tr class="row-even"><td><p>Poisson regression</p></td>
+<td><p>Poisson <span class="math notranslate nohighlight">\(-\log L\)</span></p></td>
+<td><p>any of the above</p></td>
+<td><p>Poisson</p></td>
+<td><p>any of the above</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The last two rows are <strong>generalized linear models (GLMs)</strong>, the topic for the rest of this lecture. In network terms, we add a nonlinearity (for example a sigmoid) at the output neuron.</p>
+</section>
+<section id="binary-data">
+<h2>Binary data<a class="headerlink" href="#binary-data" title="Link to this heading">#</a></h2>
+<p>Example: a decision-making experiment. A subject sees a tilted stimulus and reports whether it is left (0) or right (1) of vertical (90°). We want to predict the choice <span class="math notranslate nohighlight">\(y\)</span> from the angle <span class="math notranslate nohighlight">\(x\)</span>.</p>
+<p><img alt="Simulated binary choices against stimulus angle, with a straight-line fit that goes above 1 and below 0 and a logistic fit that stays between them" src="../_images/binary_data.png" /></p>
+<p><strong>Figure:</strong> Simulated choices against stimulus angle. The linear fit predicts values above 1 and below 0. The logistic fit stays between them.</p>
+<p>Linear regression is the wrong model here:</p>
+<ul class="simple">
+<li><p>It predicts <span class="math notranslate nohighlight">\(\hat{y} &gt; 1\)</span> and <span class="math notranslate nohighlight">\(\hat{y} &lt; 0\)</span>, which cannot be choices or probabilities.</p></li>
+<li><p>The noise is not Gaussian: <span class="math notranslate nohighlight">\(y\)</span> is only ever 0 or 1.</p></li>
+</ul>
+<p>Use a <strong>Bernoulli</strong> distribution instead, where <span class="math notranslate nohighlight">\(p\)</span> is the probability that <span class="math notranslate nohighlight">\(y = 1\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[f(y; p) = p^y(1-p)^{1-y}\]</div>
+</section>
+<section id="generalized-linear-models">
+<h2>Generalized linear models<a class="headerlink" href="#generalized-linear-models" title="Link to this heading">#</a></h2>
+<div class="math notranslate nohighlight">
+\[\underbrace{XW}_{\text{linear predictor}} \rightarrow \underbrace{f(XW)}_{\text{inverse link function}} \rightarrow \underbrace{y \sim P(y \mid f(XW))}_{\text{observation model}}\]</div>
+<ul class="simple">
+<li><p><strong>Observation model:</strong> pick the distribution that matches the data (Bernoulli for binary data, Poisson for counts).</p></li>
+<li><p><strong>Inverse link function:</strong> maps the linear predictor onto valid parameter values. Choose it so that the log-likelihood is <strong>concave</strong>.</p></li>
+</ul>
+<section id="why-concave">
+<h3>Why concave?<a class="headerlink" href="#why-concave" title="Link to this heading">#</a></h3>
+<p>A function <span class="math notranslate nohighlight">\(g\)</span> is concave if the line between any two points on its graph never lies above the graph:</p>
+<div class="math notranslate nohighlight">
+\[g(ta + (1-t)b) \geq t\,g(a) + (1-t)\,g(b), \qquad 0 \leq t \leq 1\]</div>
+<ul class="simple">
+<li><p>For a concave function, any local maximum is a global maximum. Gradient ascent cannot get stuck in the wrong place.</p></li>
+<li><p>If it is <em>strictly</em> concave, there is only one maximum.</p></li>
+</ul>
+<p><img alt="Left, a concave curve with a line between two points below it; right, a curve with two peaks where one ascent path stops at the lower peak" src="../_images/concave.png" /></p>
+<p><strong>Figure:</strong> Left: a concave function. Right: a function that is not concave. Gradient ascent from the left starting point stops at the lower peak.</p>
+</section>
+</section>
+<section id="logistic-regression">
+<h2>Logistic regression<a class="headerlink" href="#logistic-regression" title="Link to this heading">#</a></h2>
+<p>Use the <strong>logistic</strong> (sigmoid) function as the inverse link:</p>
+<div class="math notranslate nohighlight">
+\[f(x) = \frac{1}{1+\exp(-wx)}\]</div>
+<p><img alt="Logistic curves for three values of w, showing larger w gives a steeper rise" src="../_images/logistic.png" /></p>
+<p><strong>Figure:</strong> The logistic function for three values of <span class="math notranslate nohighlight">\(w\)</span>. Output is always between 0 and 1. Larger <span class="math notranslate nohighlight">\(w\)</span> makes the transition steeper.</p>
+<section id="log-likelihood">
+<h3>Log-likelihood<a class="headerlink" href="#log-likelihood" title="Link to this heading">#</a></h3>
+<div class="math notranslate nohighlight">
+\[\log L = \sum_{i=1}^{N}\Big[y_i\log f(x_iw) + (1-y_i)\log\big(1 - f(x_iw)\big)\Big]\]</div>
+<p>The negative of this is called the <strong>cross-entropy</strong> loss.</p>
+<p>🚩 <strong>Common mistake:</strong> computing <code class="docutils literal notranslate"><span class="pre">np.log(f)</span></code> when <code class="docutils literal notranslate"><span class="pre">f</span></code> has rounded to exactly 0 or 1. You get <code class="docutils literal notranslate"><span class="pre">-inf</span></code> or <code class="docutils literal notranslate"><span class="pre">nan</span></code>, and it spreads to every later step. Clip <code class="docutils literal notranslate"><span class="pre">f</span></code> slightly away from 0 and 1, for example with <code class="docutils literal notranslate"><span class="pre">np.clip(f,</span> <span class="pre">1e-12,</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">1e-12)</span></code>.</p>
+</section>
+<section id="fitting">
+<h3>Fitting<a class="headerlink" href="#fitting" title="Link to this heading">#</a></h3>
+<p>There is no analytic solution, so use the gradient. We are <em>maximizing</em>, so this is gradient <strong>ascent</strong>, with a plus sign:</p>
+<div class="math notranslate nohighlight">
+\[w_{t+1} = w_t + \alpha\,\frac{\partial \log L}{\partial w}\]</div>
+<div class="math notranslate nohighlight">
+\[\boxed{\frac{\partial \log L}{\partial w} = X^T\big(y - f(Xw)\big)}\]</div>
+<p>Compare with linear regression, where <span class="math notranslate nohighlight">\(f\)</span> is the identity: <span class="math notranslate nohighlight">\(X^T(y - Xw) = X^Ty - X^TXw\)</span>. It is the same formula: the prediction error, weighted by the inputs. (In Lecture 2.2 the sign is flipped because there we minimized <span class="math notranslate nohighlight">\(J\)</span>.)</p>
+</section>
+</section>
+<section id="supplement-deriving-the-gradient">
+<h2>Supplement: deriving the gradient<a class="headerlink" href="#supplement-deriving-the-gradient" title="Link to this heading">#</a></h2>
+<p>For one data point, let <span class="math notranslate nohighlight">\(z = xw\)</span> and <span class="math notranslate nohighlight">\(f = f(z) = \frac{1}{1+e^{-z}}\)</span>.</p>
+<p>The derivative of the logistic function is</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial f}{\partial z} = \frac{e^{-z}}{(1+e^{-z})^2} = f(1-f)\]</div>
+<p>and <span class="math notranslate nohighlight">\(\frac{\partial z}{\partial w} = x\)</span>, so by the chain rule</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial f}{\partial w} = f(1-f)\,x\]</div>
+<p>Now differentiate the log-likelihood:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial \log L}{\partial w} = \left[\frac{y}{f} - \frac{1-y}{1-f}\right]\frac{\partial f}{\partial w} = \left[\frac{y}{f} - \frac{1-y}{1-f}\right]f(1-f)\,x\]</div>
+<div class="math notranslate nohighlight">
+\[= \big[y(1-f) - (1-y)f\big]\,x = (y - f)\,x\]</div>
+<p>Summing over data points gives <span class="math notranslate nohighlight">\(X^T(y - f(Xw))\)</span>.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./lectures"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="Lecture2.4.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Lecture 2.4: Bayes’ Rule, Ridge, and LASSO</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../homework/HW2.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Homework 2: Regression and model fitting</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#elastic-net">Elastic net</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#other-penalties">Other penalties</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-of-penalties-and-probability-models">Summary of penalties and probability models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#binary-data">Binary data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generalized-linear-models">Generalized linear models</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-concave">Why concave?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logistic-regression">Logistic regression</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#log-likelihood">Log-likelihood</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fitting">Fitting</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supplement-deriving-the-gradient">Supplement: deriving the gradient</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Brian DePasquale, Michael Economo
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
