@@ -43,7 +43,9 @@ A good $W$ puts the line close to the points; a bad $W$ puts it far away.
 
 ### Neural network interpretation
 
-> **Figure:** A network diagram. Input nodes $x_1, x_2, \ldots, x_P$ on the left each connect to a single output node on the right through a connection labeled $w_1, w_2, \ldots, w_P$. The output node sums its inputs to give $\hat{y}$.
+![Network with inputs x1 to xP, each connected by a weight to one output that sums them](figures/regression_network.png)
+
+**Figure:** Linear regression as a network. Each input $x_j$ connects to the output through a weight $w_j$, and the output sums its weighted inputs to give $\hat{y}$.
 
 - Inputs $x_j$ are input neurons, the $w_j$ are synaptic weights, and the output neuron sums its weighted inputs.
 - Neural networks are trained with gradient descent, using backpropagation to compute the gradient. A linear model can be fit in exactly the same way.

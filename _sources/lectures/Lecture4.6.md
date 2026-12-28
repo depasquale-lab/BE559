@@ -38,6 +38,10 @@ $$\boxed{C = WW^T + \sigma^2 I}$$
 - $WW^T$ — low-rank structure captured by the latent dimensions (same as PCA)
 - $\sigma^2 I$ — isotropic noise in all dimensions
 
+![Three panels: a Gaussian over z with one value marked, that value mapped onto a line with circular noise, and the resulting elongated cloud of points](figures/ppca_generative.png)
+
+**Figure:** How PPCA generates two-dimensional data from a one-dimensional $z$ (simulated). Draw $z$, map it to a point on the line $Wz + \mu$, and add noise that is equal in all directions. Repeating this gives a Gaussian with covariance $WW^T + \sigma^2 I$. In factor analysis, the noise circles in the middle panel become ellipses aligned with the axes.
+
 ## Maximum Likelihood Solution
 
 Maximize $\ln p(x \mid W, \mu, \sigma^2)$ with respect to parameters:

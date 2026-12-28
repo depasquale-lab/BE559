@@ -491,6 +491,8 @@ document.write(`
 <p>Assume the data are the model’s prediction plus Gaussian noise:</p>
 <div class="math notranslate nohighlight">
 \[y_i = \hat{y}_i + \varepsilon_i, \qquad \varepsilon_i \sim \mathcal{N}(0, \sigma^2)\]</div>
+<p><img alt="Scattered points around a regression line, with a Gaussian curve drawn vertically at three positions along the line" src="../_images/gaussian_noise.png" /></p>
+<p><strong>Figure:</strong> Simulated data. At every <span class="math notranslate nohighlight">\(x\)</span>, the model says <span class="math notranslate nohighlight">\(y\)</span> has a Gaussian distribution centered on the line, with the same variance <span class="math notranslate nohighlight">\(\sigma^2\)</span> everywhere.</p>
 <p>so</p>
 <div class="math notranslate nohighlight">
 \[L_i = \frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{(y_i - \hat{y}_i)^2}{2\sigma^2}\right)\]</div>

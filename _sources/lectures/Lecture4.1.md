@@ -36,6 +36,10 @@ $$p(x) = \sum_{k=1}^{K} \pi_k \, \mathcal{N}(x \mid \mu_k, \Sigma_k)$$
 
 Module 4 extends this to **continuous** latent variables.
 
+![Two-by-two grid: classification, clustering, regression, and dimensionality reduction](figures/model_grid.png)
+
+**Figure:** Four kinds of model in this course (simulated data). Supervised models are given the answer (a class or a $y$) for each training point. Unsupervised models are given only $x$. The answer or latent variable is discrete in the top row and continuous in the bottom row.
+
 ## Principal Components Analysis: Intuition
 
 PCA finds a mapping from D-dimensional data $\{x_n\}$ to a P-dimensional representation $\{\tilde{x}_n\}$, where $P < D$.

@@ -538,6 +538,8 @@ document.write(`
 <li><p>Shrinks small weights more aggressively than ridge <span class="math notranslate nohighlight">\(\Rightarrow\)</span> simpler models.</p></li>
 <li><p>Sets some weights to <strong>exactly</strong> zero, so it also selects predictors.</p></li>
 </ul>
+<p><img alt="Loss, penalty, and their sum against one weight; the ridge minimum is near zero and the LASSO minimum is exactly zero" src="../_images/lasso_penalty.png" /></p>
+<p><strong>Figure:</strong> One weight, with the loss smallest at <span class="math notranslate nohighlight">\(w = 1\)</span> and <span class="math notranslate nohighlight">\(\lambda = 1.5\)</span> in both panels. The ridge penalty is flat near 0, so it moves the minimum close to 0 but not onto it. The LASSO penalty has a corner at 0, and here the minimum sits exactly at the corner.</p>
 <section id="bayesian-view">
 <h3>Bayesian view<a class="headerlink" href="#bayesian-view" title="Link to this heading">#</a></h3>
 <p>LASSO is a <strong>Laplace</strong> (double-exponential) prior on the weights.</p>

@@ -448,6 +448,8 @@ document.write(`
 <li><p><span class="math notranslate nohighlight">\(WW^T\)</span> — low-rank structure captured by the latent dimensions (same as PCA)</p></li>
 <li><p><span class="math notranslate nohighlight">\(\sigma^2 I\)</span> — isotropic noise in all dimensions</p></li>
 </ul>
+<p><img alt="Three panels: a Gaussian over z with one value marked, that value mapped onto a line with circular noise, and the resulting elongated cloud of points" src="../_images/ppca_generative.png" /></p>
+<p><strong>Figure:</strong> How PPCA generates two-dimensional data from a one-dimensional <span class="math notranslate nohighlight">\(z\)</span> (simulated). Draw <span class="math notranslate nohighlight">\(z\)</span>, map it to a point on the line <span class="math notranslate nohighlight">\(Wz + \mu\)</span>, and add noise that is equal in all directions. Repeating this gives a Gaussian with covariance <span class="math notranslate nohighlight">\(WW^T + \sigma^2 I\)</span>. In factor analysis, the noise circles in the middle panel become ellipses aligned with the axes.</p>
 </section>
 <section id="maximum-likelihood-solution">
 <h2>Maximum Likelihood Solution<a class="headerlink" href="#maximum-likelihood-solution" title="Link to this heading">#</a></h2>

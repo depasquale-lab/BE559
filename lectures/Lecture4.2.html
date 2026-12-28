@@ -458,6 +458,8 @@ The maximum variance achieved is <span class="math notranslate nohighlight">\(J 
 <p>Here <span class="math notranslate nohighlight">\(X\)</span> is <span class="math notranslate nohighlight">\(D \times N\)</span> (one sample per column) and has been centered, meaning <span class="math notranslate nohighlight">\(\bar{x}\)</span> has been subtracted from every column.</p>
 <p>🚩 <strong>Common mistake:</strong> skipping the centering step. <span class="math notranslate nohighlight">\(U^TX\)</span> still runs, but the scores are shifted, and an SVD of uncentered data gives a first component that points toward the mean instead of along the direction of greatest variance.</p>
 <p>Because eigenvectors of a symmetric matrix are orthonormal (<span class="math notranslate nohighlight">\(U^{-1} = U^T\)</span>), this is a special, computationally convenient change of basis.</p>
+<p><img alt="The same data and one highlighted point in the original axes and in principal component axes" src="../_images/change_of_basis.png" /></p>
+<p><strong>Figure:</strong> Simulated data in the original coordinates (left) and in PC coordinates (right). The highlighted point is the same in both panels. Only the axes used to describe it have changed.</p>
 <p>To reduce to <span class="math notranslate nohighlight">\(P &lt; D\)</span> dimensions, keep only the first <span class="math notranslate nohighlight">\(P\)</span> columns of <span class="math notranslate nohighlight">\(U\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[\tilde{x}_n = U_P^T (x_n - \bar{x}) \quad \text{where } U_P \text{ is } D \times P\]</div>

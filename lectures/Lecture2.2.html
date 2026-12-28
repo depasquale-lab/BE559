@@ -429,6 +429,8 @@ document.write(`
 <li><p>Fit with gradient descent: <span class="math notranslate nohighlight">\(w_{t+1} = w_t - \alpha\,\frac{\partial J}{\partial w}\)</span></p></li>
 </ul>
 <p>With one weight, <span class="math notranslate nohighlight">\(J\)</span> is a bowl (a parabola). With two weights, it is a bowl over the <span class="math notranslate nohighlight">\((w_1, w_2)\)</span> plane, usually drawn as contours. Either way there is one bottom.</p>
+<p><img alt="Elliptical contours of the objective over two weights, with gradient descent steps leading to the minimum" src="../_images/gd_contours.png" /></p>
+<p><strong>Figure:</strong> Gradient descent on an example <span class="math notranslate nohighlight">\(J(w_1, w_2)\)</span>. Each ellipse joins weights with equal <span class="math notranslate nohighlight">\(J\)</span>. Every step is perpendicular to the contour it starts from, and the steps shrink near the minimum.</p>
 <p>Today: how to compute <span class="math notranslate nohighlight">\(\frac{\partial J}{\partial w}\)</span>, and how to choose between models.</p>
 </section>
 <section id="the-gradient-one-weight-at-a-time">
@@ -508,6 +510,8 @@ document.write(`
 <li><p><span class="math notranslate nohighlight">\(\lambda = 0\)</span>: ordinary regression.</p></li>
 <li><p><span class="math notranslate nohighlight">\(\lambda\)</span> grows: <span class="math notranslate nohighlight">\(W^*\)</span> shrinks toward 0.</p></li>
 </ul>
+<p><img alt="Loss, ridge penalty, and their sum against one weight, for a small and a large lambda" src="../_images/ridge_penalty.png" /></p>
+<p><strong>Figure:</strong> One weight, with the loss smallest at <span class="math notranslate nohighlight">\(w = 3\)</span>. The penalty is smallest at <span class="math notranslate nohighlight">\(w = 0\)</span>, so the minimum of the sum lies in between. A larger <span class="math notranslate nohighlight">\(\lambda\)</span> makes the penalty steeper and pulls the minimum closer to 0.</p>
 <p>🚩 <strong>Common mistake:</strong> the intercept is usually <em>not</em> penalized. If you penalize <span class="math notranslate nohighlight">\(w_0\)</span> and the data are not centered, a large <span class="math notranslate nohighlight">\(\lambda\)</span> drags every prediction toward 0 instead of toward the mean of <span class="math notranslate nohighlight">\(y\)</span>. Center <span class="math notranslate nohighlight">\(y\)</span> and the predictors first, or leave <span class="math notranslate nohighlight">\(w_0\)</span> out of the penalty. Library versions such as <code class="docutils literal notranslate"><span class="pre">sklearn.linear_model.Ridge</span></code> leave it out for you.</p>
 <p><span class="math notranslate nohighlight">\(\Rightarrow\)</span> How do we choose <span class="math notranslate nohighlight">\(\lambda\)</span>? Next lecture.</p>
 </section>

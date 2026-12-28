@@ -478,9 +478,8 @@ document.write(`
 <p>🚩 <strong>Common mistake:</strong> leaving out the column of ones. The fit runs without complaint, but the line is forced through the origin.</p>
 <section id="neural-network-interpretation">
 <h3>Neural network interpretation<a class="headerlink" href="#neural-network-interpretation" title="Link to this heading">#</a></h3>
-<blockquote>
-<div><p><strong>Figure:</strong> A network diagram. Input nodes <span class="math notranslate nohighlight">\(x_1, x_2, \ldots, x_P\)</span> on the left each connect to a single output node on the right through a connection labeled <span class="math notranslate nohighlight">\(w_1, w_2, \ldots, w_P\)</span>. The output node sums its inputs to give <span class="math notranslate nohighlight">\(\hat{y}\)</span>.</p>
-</div></blockquote>
+<p><img alt="Network with inputs x1 to xP, each connected by a weight to one output that sums them" src="../_images/regression_network.png" /></p>
+<p><strong>Figure:</strong> Linear regression as a network. Each input <span class="math notranslate nohighlight">\(x_j\)</span> connects to the output through a weight <span class="math notranslate nohighlight">\(w_j\)</span>, and the output sums its weighted inputs to give <span class="math notranslate nohighlight">\(\hat{y}\)</span>.</p>
 <ul class="simple">
 <li><p>Inputs <span class="math notranslate nohighlight">\(x_j\)</span> are input neurons, the <span class="math notranslate nohighlight">\(w_j\)</span> are synaptic weights, and the output neuron sums its weighted inputs.</p></li>
 <li><p>Neural networks are trained with gradient descent, using backpropagation to compute the gradient. A linear model can be fit in exactly the same way.</p></li>

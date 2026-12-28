@@ -69,6 +69,10 @@ $$g(ta + (1-t)b) \geq t\,g(a) + (1-t)\,g(b), \qquad 0 \leq t \leq 1$$
 - For a concave function, any local maximum is a global maximum. Gradient ascent cannot get stuck in the wrong place.
 - If it is *strictly* concave, there is only one maximum.
 
+![Left, a concave curve with a line between two points below it; right, a curve with two peaks where one ascent path stops at the lower peak](figures/concave.png)
+
+**Figure:** Left: a concave function. Right: a function that is not concave. Gradient ascent from the left starting point stops at the lower peak.
+
 ## Logistic regression
 
 Use the **logistic** (sigmoid) function as the inverse link:

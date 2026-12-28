@@ -450,6 +450,8 @@ document.write(`
 <p>An MLP stacks layers:</p>
 <div class="math notranslate nohighlight">
 \[z_1 = f(W_1 x + b_1), \quad z_2 = f(W_2 z_1 + b_2), \quad \ldots, \quad \hat{y} = f(W_L z_{L-1} + b_L)\]</div>
+<p><img alt="Network with three inputs, two hidden layers of four units, and one output" src="../_images/mlp.png" /></p>
+<p><strong>Figure:</strong> An MLP with two hidden layers. Every unit sums its weighted inputs and applies a nonlinearity. Biases are not drawn.</p>
 <ul class="simple">
 <li><p>Each layer is a linear transform plus a nonlinearity. The output layer’s <span class="math notranslate nohighlight">\(f\)</span> depends on the task: the identity for regression, a sigmoid for binary classification.</p></li>
 <li><p>Without the nonlinearity <span class="math notranslate nohighlight">\(f\)</span>, the composition <span class="math notranslate nohighlight">\(W_L \cdots W_1 x\)</span> collapses to a single linear map. Nonlinearity between layers is what gives depth its power.</p></li>

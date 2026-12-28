@@ -26,6 +26,10 @@ An MLP stacks layers:
 
 $$z_1 = f(W_1 x + b_1), \quad z_2 = f(W_2 z_1 + b_2), \quad \ldots, \quad \hat{y} = f(W_L z_{L-1} + b_L)$$
 
+![Network with three inputs, two hidden layers of four units, and one output](figures/mlp.png)
+
+**Figure:** An MLP with two hidden layers. Every unit sums its weighted inputs and applies a nonlinearity. Biases are not drawn.
+
 - Each layer is a linear transform plus a nonlinearity. The output layer's $f$ depends on the task: the identity for regression, a sigmoid for binary classification.
 - Without the nonlinearity $f$, the composition $W_L \cdots W_1 x$ collapses to a single linear map. Nonlinearity between layers is what gives depth its power.
 - Trained with gradient descent on a loss function:

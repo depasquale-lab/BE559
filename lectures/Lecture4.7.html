@@ -524,6 +524,8 @@ document.write(`
 </table>
 </div>
 <p>The Kalman <strong>filter</strong> is the continuous-latent-variable analog of the HMM <strong>forward</strong> algorithm; the full E-step for an LDS requires the Kalman <strong>smoother</strong> (RTS smoother), which is the analog of forward-backward. The state-space model is <span class="math notranslate nohighlight">\(z_n = A z_{n-1} + \varepsilon_n^z\)</span> and <span class="math notranslate nohighlight">\(x_n = C z_n + \varepsilon_n^x\)</span>, where <span class="math notranslate nohighlight">\(\varepsilon_n^z\)</span> and <span class="math notranslate nohighlight">\(\varepsilon_n^x\)</span> are independent Gaussian process and observation noise.</p>
+<p><img alt="Two graphs: independent latent nodes each pointing to an observation, and latent nodes joined in a chain" src="../_images/latent_graphs.png" /></p>
+<p><strong>Figure:</strong> Left: each latent <span class="math notranslate nohighlight">\(z_n\)</span> is drawn independently. Right: each <span class="math notranslate nohighlight">\(z_n\)</span> depends on <span class="math notranslate nohighlight">\(z_{n-1}\)</span> (orange), which suits data ordered in time. Shaded nodes are observed.</p>
 </section>
 </section>
 

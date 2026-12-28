@@ -426,6 +426,8 @@ document.write(`
 <div class="math notranslate nohighlight">
 \[\begin{split}\hat{y} = f(w^T x), \quad f(z) = \text{sign}(z) = \begin{cases} +1 &amp; w^T x &gt; 0 \\ -1 &amp; w^T x &lt; 0 \end{cases}\end{split}\]</div>
 <p>By convention <span class="math notranslate nohighlight">\(y = +1\)</span> for one class and <span class="math notranslate nohighlight">\(y = -1\)</span> for the other. The decision boundary <span class="math notranslate nohighlight">\(w^T x = 0\)</span> is a hyperplane.</p>
+<p><img alt="Left, two inputs summed and passed through a step function; right, two classes separated by a line perpendicular to the weight vector" src="../_images/perceptron.png" /></p>
+<p><strong>Figure:</strong> Left: a perceptron sums its weighted inputs, then applies a step. Right: simulated data from two classes. The boundary is perpendicular to <span class="math notranslate nohighlight">\(w\)</span>, which points toward the <span class="math notranslate nohighlight">\(+1\)</span> class. (This boundary does not pass through the origin, so it needs a bias term, or a constant input of 1.)</p>
 <p><strong>Perceptron learning rule.</strong> For each misclassified point <span class="math notranslate nohighlight">\((x_n, y_n)\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[w_{t+1} = w_t + \eta\, x_n y_n\]</div>
@@ -488,6 +490,8 @@ document.write(`
 <li><p><strong>Forward pass:</strong> evaluate the function, saving every intermediate value.</p></li>
 <li><p><strong>Backward pass:</strong> apply the chain rule node-by-node, multiplying local gradients in reverse order. Saved forward values get reused — no re-evaluation needed.</p></li>
 </ol>
+<p><img alt="Computational graph from x to f through five steps, with values above and local derivatives below" src="../_images/computational_graph.png" /></p>
+<p><strong>Figure:</strong> The graph of <span class="math notranslate nohighlight">\(f = \tanh\!\left(\ln\left[1 + \frac{2xz}{\sin y}\right]\right)\)</span> at <span class="math notranslate nohighlight">\(x = 1\)</span>, <span class="math notranslate nohighlight">\(y = \pi/2\)</span>, <span class="math notranslate nohighlight">\(z = 1\)</span>. The forward pass (blue) stores the value at each node. The backward pass (orange) multiplies the local derivatives to give <span class="math notranslate nohighlight">\(\partial f/\partial x\)</span>.</p>
 <p>The cost of one full gradient is a small constant multiple of one forward evaluation, regardless of how many parameters there are.</p>
 <p><strong>A historical note.</strong> Reverse-mode autodiff is older than most realize:</p>
 <ul class="simple">

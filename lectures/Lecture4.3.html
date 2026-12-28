@@ -454,6 +454,8 @@ document.write(`
 <li><p><span class="math notranslate nohighlight">\(S_W = \sum_k \sum_{n \in C_k} (x_n - M_k)(x_n - M_k)^T\)</span> — within-class (easy to compute)</p></li>
 <li><p><span class="math notranslate nohighlight">\(S_B = S_T - S_W = \sum_k N_k(M_k - M)(M_k - M)^T\)</span> — between-class</p></li>
 </ul>
+<p><img alt="Three clusters with arrows from the grand mean to a point, from the grand mean to its class mean, and from the class mean to the point" src="../_images/scatter_decomposition.png" /></p>
+<p><strong>Figure:</strong> For one data point, the vector from the grand mean <span class="math notranslate nohighlight">\(M\)</span> to <span class="math notranslate nohighlight">\(x_n\)</span> (total) is the vector from <span class="math notranslate nohighlight">\(M\)</span> to the class mean <span class="math notranslate nohighlight">\(M_k\)</span> (between) plus the vector from <span class="math notranslate nohighlight">\(M_k\)</span> to <span class="math notranslate nohighlight">\(x_n\)</span> (within). When we sum the outer products over all points, the cross terms cancel, which leaves <span class="math notranslate nohighlight">\(S_T = S_B + S_W\)</span>.</p>
 <p><strong>Intuition:</strong> <span class="math notranslate nohighlight">\(J(W)\)</span> is large when:</p>
 <ul class="simple">
 <li><p>Between-class covariance <span class="math notranslate nohighlight">\(S_B\)</span> is large (means are spread out)</p></li>

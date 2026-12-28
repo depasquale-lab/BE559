@@ -101,6 +101,10 @@ $$J = \frac{1}{2}\lVert y - \hat{y}\rVert^2 + \lambda\sum_{j=1}^{P}|w_j|$$
 - Shrinks small weights more aggressively than ridge $\Rightarrow$ simpler models.
 - Sets some weights to **exactly** zero, so it also selects predictors.
 
+![Loss, penalty, and their sum against one weight; the ridge minimum is near zero and the LASSO minimum is exactly zero](figures/lasso_penalty.png)
+
+**Figure:** One weight, with the loss smallest at $w = 1$ and $\lambda = 1.5$ in both panels. The ridge penalty is flat near 0, so it moves the minimum close to 0 but not onto it. The LASSO penalty has a corner at 0, and here the minimum sits exactly at the corner.
+
 ### Bayesian view
 
 LASSO is a **Laplace** (double-exponential) prior on the weights.

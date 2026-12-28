@@ -71,6 +71,10 @@ Assume the data are the model's prediction plus Gaussian noise:
 
 $$y_i = \hat{y}_i + \varepsilon_i, \qquad \varepsilon_i \sim \mathcal{N}(0, \sigma^2)$$
 
+![Scattered points around a regression line, with a Gaussian curve drawn vertically at three positions along the line](figures/gaussian_noise.png)
+
+**Figure:** Simulated data. At every $x$, the model says $y$ has a Gaussian distribution centered on the line, with the same variance $\sigma^2$ everywhere.
+
 so
 
 $$L_i = \frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{(y_i - \hat{y}_i)^2}{2\sigma^2}\right)$$

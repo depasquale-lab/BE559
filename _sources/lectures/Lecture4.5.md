@@ -21,6 +21,10 @@
    - **Deflate:** remove what $z_m$ explains: $X_{m+1} = X_m - \hat{X}_m$, $Y_{m+1} = Y_m - \hat{Y}_m$
 3. $\hat{Y} = X \beta_{\text{PLS}}$ where $\beta_{\text{PLS}} = W^*\beta$ with $W^* = W(P^TW)^{-1}$ — the columns of $W$ are the weights $w^m$, the columns of $P$ are the X-loadings (the $V_m$ from step 5), and $\beta = (\beta_1,\ldots,\beta_P)^T$. The $W^*$ correction is needed because each $w^m$ is computed on the deflated $X_m$, not on the original $X$; naively summing $\sum_m w^m \beta_m$ would mis-map the coefficients back to the original predictor space.
 
+![Matrix blocks showing X approximated by Z times V transpose, and Y approximated by Z times beta](figures/pls_matrices.png)
+
+**Figure:** PLS writes both $X$ and $Y$ in terms of the same $P$ score columns. The first component is shaded.
+
 ## Ridge Regression in the Eigenbasis
 
 Ridge regression: minimize $J = \frac{1}{2}\|Y - X\beta\|^2 + \frac{\lambda}{2}\|\beta\|^2$ (see [Lecture 2.2](https://depasquale-lab.github.io/BE559/lectures/Lecture2.2.html#regularization))

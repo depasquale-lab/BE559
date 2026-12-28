@@ -13,6 +13,10 @@
 
 With one weight, $J$ is a bowl (a parabola). With two weights, it is a bowl over the $(w_1, w_2)$ plane, usually drawn as contours. Either way there is one bottom.
 
+![Elliptical contours of the objective over two weights, with gradient descent steps leading to the minimum](figures/gd_contours.png)
+
+**Figure:** Gradient descent on an example $J(w_1, w_2)$. Each ellipse joins weights with equal $J$. Every step is perpendicular to the contour it starts from, and the steps shrink near the minimum.
+
 Today: how to compute $\frac{\partial J}{\partial w}$, and how to choose between models.
 
 ## The gradient, one weight at a time
@@ -101,6 +105,10 @@ $$\boxed{W^* = (X^TX + \lambda I)^{-1}X^TY}$$
 
 - $\lambda = 0$: ordinary regression.
 - $\lambda$ grows: $W^*$ shrinks toward 0.
+
+![Loss, ridge penalty, and their sum against one weight, for a small and a large lambda](figures/ridge_penalty.png)
+
+**Figure:** One weight, with the loss smallest at $w = 3$. The penalty is smallest at $w = 0$, so the minimum of the sum lies in between. A larger $\lambda$ makes the penalty steeper and pulls the minimum closer to 0.
 
 🚩 **Common mistake:** the intercept is usually *not* penalized. If you penalize $w_0$ and the data are not centered, a large $\lambda$ drags every prediction toward 0 instead of toward the mean of $y$. Center $y$ and the predictors first, or leave $w_0$ out of the penalty. Library versions such as `sklearn.linear_model.Ridge` leave it out for you.
 
