@@ -1,0 +1,100 @@
+# BE559 book: guide for Claude
+
+Read this first, then `README.md`, which has the build commands and book conventions. BE 559 is co-taught by Brian DePasquale and Mike Economo, and either of them may be the person you are working with. Keep this file current: when you finish a piece of work, update "Current state" and "Open decisions".
+
+## Rules that matter most
+
+1. **This repository and the website are public.** Never add solutions, answer keys, exams, quizzes, question banks, grades, rosters, or student names, in any file, on any branch, or in a commit message. Deleting them later does not remove them from git history.
+2. **Do not merge to `main` without an explicit go-ahead from Brian or Mike.** Pushing to `main` publishes the site.
+3. **Work on a branch and open a pull request.** `pr-check` builds it and posts a preview link on the PR.
+4. **Ask before changing dates or policies in `appendix/syllabus.md`.**
+5. **Archive, never delete.** Move superseded public pages to `archive/`.
+6. Another instructor may be working at the same time. Run `git fetch` and check open PRs before you start.
+
+## Setting up on a new computer
+
+```bash
+git clone https://github.com/depasquale-lab/BE559.git
+cd BE559
+python3.10 -m venv .venv && source .venv/bin/activate   # .venv/ is gitignored
+pip install jupyter-book==1.0.2 numpy scipy matplotlib
+jb build .
+python tools/check_book.py
+```
+
+- Version 1.0.2 matters: Jupyter Book 2 uses a different format and will not build this book.
+- Pushing needs write access to `depasquale-lab/BE559`. If a push is refused, ask Brian to add the person's GitHub account.
+- `lectures/pdf_src/` and `homework/_src/` are gitignored, so a fresh clone does not have them. They hold copies of the original slides and homework. The originals are in Drive.
+
+## Connecting to Google Drive
+
+Course materials from past years (slides, homework, notebooks) are in the Drive folder **`BE559_Data Science`**, owned by Mike and shared with Brian. It is private. Do not put its link in this repository.
+
+1. The person connects Google Drive in Claude's settings, under Connectors, and signs in with the Google account that can open that folder. Only they can do this step.
+2. Start a new session if the Drive tools do not appear. Search Drive for `BE559_Data Science`, or ask the person to paste the folder's link.
+3. Folders are organized by year (2023 onward), each with lectures and homework. List a folder's contents, then read or download only what you need.
+
+When using it:
+
+- **Treat Drive as read-only.** Do not edit, move, or share anything in it unless asked.
+- It also holds exams, a question bank, solutions, and grades. Do not open those for book work.
+- **A folder named "Public" is not automatically safe to publish.** Some walkthrough notebooks contain working code for current homework problems. Compare with the current homework first, and ask if they overlap.
+- Use the newest version. Check the modified date, and look for `V2`, `V3`, or `(1)` in the name.
+- Download to a temporary folder outside this repository.
+
+If the connector is not available, the person can download the files and give you the folder path.
+
+## How to do common tasks
+
+**Turn slides into a lecture page**
+1. Find the PDF. Most slides are handwritten, so extracted text is empty or poor: render the pages to images (e.g. `pdftoppm -r 110 -png`) and read them.
+2. Write `lectures/LectureN.M.md`. Match the existing pages: a `# Lecture N.M: Title` heading, short bullet-style notes, `##` sections, and `$$` math.
+3. Check the math as you go, and work any numerical example. The slides contain slips. Fix them in the page, and tell the person what you changed.
+4. Figures: draw our own in `lectures/figures/make_figures.py`, or describe the figure in words (`> **Figure:** ...`). Do not copy figures from textbooks or websites.
+5. Add the page to `_toc.yml` under its module.
+
+**Add or change a figure:** edit the function in `lectures/figures/make_figures.py`, run `python lectures/figures/make_figures.py <name>`, and look at the PNG. All data in these figures are simulated, and captions say so.
+
+**Update a homework**
+1. Start from the student version, never from a solution file with the answers removed.
+2. Join the parts into one `homework/HWN.ipynb`: `## Homework N.M (points)` for parts, `### Part K` below that.
+3. Replace every student cell with `# Your code here`. Keep an output only if the text tells students to match it. Keep the existing 🚩 callouts.
+4. Run `python tools/check_book.py --clean homework/HWN.ipynb`. Colab saves the names and user IDs of everyone who ran a cell, and this strips them.
+5. Read every remaining code cell and output yourself, to be sure that none is a solution. The script cannot tell.
+
+**Before every PR:** `jb build .` with no warnings, `python tools/check_book.py` with no errors, and open the changed pages to look at the math and figures.
+
+## Current state (December 2026)
+
+All five modules have lecture notes and homework. The latest round of work, on branch `add-modules-2-4-5-notes`:
+
+- Added Lectures 2.1–2.5 (transcribed from handwritten slides), 4.1–4.7 and 5.1–5.3 (from written course notes), and 3.3 (from slides from an earlier year).
+- Added 20 original figures and the script that draws them.
+- Added the gradient descent walkthrough under Module 2.
+- Rebuilt Homework 4 from its newest version. It now has 4 parts. The previous version is `archive/HW4-spring2026.ipynb`.
+- Turned on `myst_dmath_double_inline` in `_config.yml`, so `$$...$$` in the middle of a sentence renders correctly in every homework.
+- Stripped Colab names and user IDs from every homework notebook. Older commits still contain them.
+- Added this file and `tools/check_book.py`.
+
+Check `git log` and the PR list to see whether that branch has been merged.
+
+### Corrections made to the source material
+
+The pages differ from the original slides and notes here, on purpose. Please fix the slides to match, or say if you disagree.
+
+- **2.1–2.2:** the gradient has one entry per weight ($P \times 1$, not $N \times 1$). With an intercept, $X$ is $N \times (P+1)$. The ridge penalty is $\frac{\lambda}{2}\lVert w\rVert^2$, so that its gradient is $\lambda w$. The penalty is called $\lambda$ everywhere, because $\alpha$ is the learning rate.
+- **2.3–2.4:** the Gaussian exponent has $2\sigma^2$. The log-posterior terms are negative, and $\lambda = \sigma^2/\alpha^2$. Correlation divides by standard deviations, not variances.
+- **4.4:** reducing with PCA before LDA can discard useful class information. The notes said it could not.
+- **4.5:** the ridge objective has $\frac{1}{2}$ on the squared error, to match its solution.
+- **4.7:** the GMM covariance update uses the *new* mean. The prior on $\Sigma_k$ is inverse-Wishart. PPCA has a closed-form solution, so it is no longer listed as intractable.
+- **5.1:** the perceptron is dated 1958, and claims about AlexNet's GPU and how long backpropagation went unused were softened.
+- **5.2:** in more than one dimension, a single hidden unit makes a step along one direction, not a localized bump.
+- **5.3:** the LSTM paper is 1997. VGG16's 92% is top-5 accuracy. The CNN and MLP parameter comparison was redone.
+
+## Open decisions
+
+- **Syllabus:** `appendix/syllabus.md` is for Spring 2026. The 2027 draft in Drive has new lecture dates, but its headings, homework due dates, and exam date are still from 2026. Finish that draft before updating the book.
+- **Review questions:** Modules 4 and 5 have review questions (without answers) that could be added. Their answer files must stay private.
+- **Lecture 3.2** writes the logistic function as $\sigma(-y)$ but defines $P(C_1 \mid x) = 1/(1+e^{-a})$, which is $\sigma(a)$ in the usual notation. Lecture 3.3 writes it out in full to avoid the clash.
+- **Homework 4.3** has two sections labeled "Part 5" (as in the original).
+- **Figures in Modules 1 and 3:** most are descriptions in words. They could be drawn with `make_figures.py`.

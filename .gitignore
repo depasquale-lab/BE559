@@ -3,3 +3,4 @@ _build/
 .idea/
 pdf_src/
 homework/_src/
+.venv/

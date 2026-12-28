@@ -14,7 +14,7 @@ The sidebar follows the five course modules:
 4. Dimensionality reduction
 5. Neural networks
 
-Each module has an overview page listing its topics. Where lecture notes are posted (currently Modules 1 and 3), they nest underneath it. Homework is assigned once per module, so each homework sits on its own page right after its module (e.g. "Homework 3"), split into numbered parts.
+Each module has an overview page listing its topics. Lecture notes nest underneath it. Homework is assigned once per module, so each homework sits on its own page right after its module (e.g. "Homework 3"), split into numbered parts.
 
 Homework pages are Jupyter notebooks that show **problem statements only, with no solutions**. Look for the 🚀 rocket icon in the top-right corner of a homework page, then choose **Colab**, to open it directly in [Google Colab](https://colab.research.google.com). Submit your completed notebook as described in the syllabus.
 
