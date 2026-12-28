@@ -96,7 +96,7 @@ When $\sigma^2 \to 0$, $M \to W^TW$ and the posterior mean approaches $(W^TW)^{-
 |---|---|---|---|
 | GMM | Discrete, i.i.d. | None | EM (E-step = responsibilities) |
 | PPCA | Continuous Gaussian, i.i.d. | None | EM or closed form |
-| Factor Analysis | Continuous Gaussian, i.i.d. | None | EM required |
+| Factor Analysis | Continuous Gaussian, i.i.d. | None | EM (no closed form) |
 | Hidden Markov Model (HMM) | Discrete, Markov | $p(z_n \mid z_{n-1})$ | EM (forward-backward algorithm) |
 | Linear Dynamical System (LDS) | Continuous Gaussian, Markov | $z_n = Az_{n-1} + \varepsilon_n^z$ | EM + **Kalman smoother** |
 

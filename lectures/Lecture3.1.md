@@ -34,7 +34,7 @@ Common goals:
 
 ### 1-D classification
 
-> **Figure:** Two overlapping bell curves on a horizontal axis: "Negative" (red, left) and "Positive" (blue, right). A dotted vertical line marks the "threshold". Regions are shaded: green under the negative curve left of the threshold, blue under the positive curve right of the threshold, a red-shaded sliver of the negative curve's tail to the right of the threshold, and a purple-shaded sliver of the positive curve's tail to the left of the threshold.
+> **Figure:** Two overlapping bell curves on a horizontal axis: "Negative" (red, left) and "Positive" (blue, right). A dotted vertical line marks the "threshold". Regions are shaded: green under the negative curve left of the threshold, blue under the positive curve right of the threshold, a purple-shaded sliver of the negative curve's tail to the right of the threshold (false positives), and a red-shaded sliver of the positive curve's tail to the left of the threshold (false negatives).
 
 - True positives (TP) (blue)
 - False positives (FP) (purple)
@@ -111,7 +111,7 @@ $$y = G(x) = W x^T, \qquad x = [x_1, x_2], \quad W = [w_1, w_2]$$
 
 $$W x^T = x_1 w_1 + x_2 w_2$$
 
-= distance from origin to projection of $x$ onto vector $W$.
+= (signed) distance from the origin to the projection of $x$ onto $W$, when $W$ has length 1. Otherwise it is that distance times $\lVert W \rVert$. The scale does not change the classification, as long as $w_0$ is computed with the same $W$.
 
 > **Figure:** The 2-D plot again with classes 1 (red) and 2 (blue), the boundary, and the discriminant vector. Several parallel purple lines are drawn perpendicular to the discriminant vector, showing points projected onto it. A green segment labeled $w_0$ runs from the origin along the discriminant vector to the boundary. Class 1 and class 2 marginal distributions are drawn along the projection direction.
 
@@ -127,7 +127,9 @@ $$G(x) = \begin{cases} 1, & W x^T < w_0 \\ 2, & W x^T \geq w_0 \end{cases}$$
 
 Discriminant vector: parallel to $\mu_2 - \mu_1$.
 
-$$W = (\mu_2 - \mu_1), \qquad w_0 = \frac{\mu_1 + \mu_2}{2}\ \text{(the threshold point, midway between the means)}$$
+$$W = (\mu_2 - \mu_1)$$
+
+Put the boundary at the point midway between the means, $\frac{\mu_1 + \mu_2}{2}$. The threshold $w_0$ is the projection of that point onto $W$.
 
 $$y(x) = W x^T - w_0$$
 

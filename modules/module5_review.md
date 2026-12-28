@@ -38,7 +38,7 @@ An MLP stacks layers as $z_1 = f(W_1 x + b_1),\ z_2 = f(W_2 z_1 + b_2),\ \ldots,
 
 ## Q5. Universal Function Approximation
 
-The universal-approximation theorem states that a neural network with one wide-enough hidden layer can approximate any continuous function on a bounded domain to arbitrary precision.
+The universal-approximation theorem states that a neural network with one wide-enough hidden layer can approximate any continuous function on a closed and bounded domain to arbitrary precision.
 
 The lecture's constructive argument shows how *two* sigmoid units with chosen weights and biases can produce a localized "bump" — a step up followed by a step down. Describe the construction, and **sketch** the two individual sigmoids and the resulting bump.
 

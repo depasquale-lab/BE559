@@ -75,9 +75,9 @@ $$r_{n,k} = \begin{cases} 1, & \text{if } k = \arg\min_j \lVert x_n - \mu_j \rVe
 
 **Determining $\mu_k$:**
 
-$$\frac{d}{d\mu_k} \sum_{n=1}^{N} r_{n,k} \lVert x_n - \mu_k \rVert^2 = 2 \sum_{n=1}^{N} r_{n,k} (x_n - \mu_k) = 0$$
+$$\frac{d}{d\mu_k} \sum_{n=1}^{N} r_{n,k} \lVert x_n - \mu_k \rVert^2 = -2 \sum_{n=1}^{N} r_{n,k} (x_n - \mu_k) = 0$$
 
-(Sign slip in the notes fixed: the derivative of $\lVert x_n - \mu_k \rVert^2$ with respect to $\mu_k$ carries a factor of $-1$, which does not affect setting it to zero.)
+Multiply by $-1$ and split the sum:
 
 $$2 \sum_{n=1}^{N} r_{n,k} x_n - 2 \sum_{n=1}^{N} r_{n,k} \mu_k = 0$$
 

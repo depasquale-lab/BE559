@@ -70,19 +70,23 @@ $$= \underbrace{\ln\left(\frac{P(C_1)}{P(C_2)}\right) - \frac{1}{2}\mu_1^T\Sigma
 
 $$\Rightarrow (\mu_1^T - \mu_2^T)\Sigma^{-1}x$$
 
-The vector $(\mu_1 - \mu_2)^T\Sigma^{-1}$ is $W$ in LDA.
+The vector $(\mu_1 - \mu_2)^T\Sigma^{-1}$ is $W$ from LDA with its sign flipped.
 
-$$P(C_1\mid x) = \sigma(-a)$$
+Write the logistic function as $\sigma(z) = \frac{1}{1+e^{-z}}$, as in [Lecture 2.5](https://depasquale-lab.github.io/BE559/lectures/Lecture2.5.html#logistic-regression). Then
+
+$$P(C_1\mid x) = \sigma(a)$$
 
 $$a = \underbrace{\ln\left(\frac{P(C_1)}{P(C_2)}\right) - \frac{1}{2}\mu_1^T\Sigma^{-1}\mu_1 + \frac{1}{2}\mu_2^T\Sigma^{-1}\mu_2}_{W_0} + \underbrace{(\mu_1 - \mu_2)^T\Sigma^{-1}x}_{W^Tx}$$
 
-So
+So $a$ is linear in $x$:
 
-$$a = y(x) = W^Tx + W_0$$
-
-$$P(C_1\mid x) = \sigma(-y(x))$$
+$$a = W^Tx + W_0$$
 
 This is Fisher's linear discriminant with a particular choice of threshold.
+
+🚩 **Common mistake:** mixing up the signs. LDA's $y(x)$ is positive for class 2, but $a$ is positive for class 1. When the priors are equal, $a = -y(x)$, so
+
+$$P(C_1\mid x) = \sigma(-y(x)), \qquad P(C_2\mid x) = \sigma(y(x))$$
 
 - This insight takes us from a discriminant function to a probabilistic classifier.
 - Prior probabilities ($P(C_1)$, $P(C_2)$) only affect $W_0$.
@@ -92,9 +96,7 @@ This is Fisher's linear discriminant with a particular choice of threshold.
 1. Within-class covariances are identical.
 2. $P(x\mid C_k)$ are normally distributed.
 
-Also, one limitation:
-
-3. Not clear how to scale this to multi-class problems.
+As written, this handles two classes. For more than two, the same steps give one linear score per class, $a_k = \ln\big(P(x\mid C_k)P(C_k)\big)$, and the logistic function becomes the **softmax**: $P(C_k\mid x) = \frac{\exp(a_k)}{\sum_j \exp(a_j)}$. (Terms shared by every class cancel.)
 
 ## Another approach: Naive Bayes classifier
 

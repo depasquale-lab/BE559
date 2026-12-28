@@ -15,7 +15,7 @@ High-dimensional data is common in biomedical engineering (e.g., MNIST digit ima
 Reduce D-dimensional data to 2D or 3D for plotting. For example, t-SNE maps 784-dimensional MNIST images to 2D, revealing clear digit clusters.
 
 **Reason 2: Remove Collinearity (and Noise)**  
-In the prostate cancer dataset (Module 2), predictors (e.g., PSA, tumor volume) are correlated with each other. Regressing on collinear predictors is unstable. Projecting to uncorrelated components yields more robust prediction.
+In the prostate cancer dataset (Module 2), predictors (e.g., cancer volume and capsular penetration) are correlated with each other. Regressing on collinear predictors is unstable. Projecting to uncorrelated components yields more robust prediction.
 
 **Reason 3: Model Simplification**  
 In neuroscience, many neurons may encode a smaller number of underlying variables (e.g., an insect's velocity direction encodes N/S/E/W from 4 sensors). Dimensionality reduction reveals the lower-dimensional structure of the computation.

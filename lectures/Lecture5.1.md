@@ -64,7 +64,7 @@ No single line in $(x_1, x_2)$ space separates the 1s from the 0s. Minsky and Pa
 
 PyTorch's three "special" features:
 
-1. **Tensors** — multidimensional arrays, generalize NumPy's 2D matrices to arbitrary dimension. Stitch together examples into batches as an extra leading dimension.
+1. **Tensors** — multidimensional arrays, much like NumPy arrays, that can also live on a GPU and keep track of gradients (features 2 and 3). Stitch together examples into batches as an extra leading dimension.
 2. **GPU support** — matrix multiplications and convolutions parallelize across thousands of GPU cores. The 2012 AlexNet paper demonstrated this using two GPUs, and modern training depends on it.
 3. **Automatic differentiation** — gradients of arbitrary functions, computed exactly and efficiently.
 
