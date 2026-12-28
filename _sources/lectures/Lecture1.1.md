@@ -1,5 +1,7 @@
 # Lecture 1.1: Intro to Probability and Statistics
 
+**Lecture slides:** [PDF](slides/Lecture1.1.pdf) (Spring 2026)
+
 > **Figure:** Two boxes, "Statistical modelling" and "Machine Learning", joined by a double arrow pointing from the first to the second. Beside the arrow are the annotations "+ Linear algebra", "+ Lots of training data", "+ Lots of compute".
 
 ## Probability and statistics

@@ -1,5 +1,7 @@
 # Lecture 5.3: Training Challenges and Specialized Architectures
 
+**Lecture slides:** [PDF](slides/Lecture5.3.pdf) (Spring 2025)
+
 ## Two Optimization Challenges
 
 The objective surface $E(w)$ for a neural network is **non-convex** — unlike linear regression, where $E(w)$ is a paraboloid with a unique global minimum.

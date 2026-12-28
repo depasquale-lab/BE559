@@ -1,5 +1,7 @@
 # Lecture 2.1: Model Fitting and Regression, Part I
 
+**Lecture slides:** [PDF](slides/Lecture2.1.pdf) (Spring 2026)
+
 **Reading:**
 
 - [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 1.1 (polynomial curve fitting), 3.1 (linear basis function models), 5.2.4 (gradient descent)

@@ -1,5 +1,7 @@
 # Lecture 2.3: Model Selection, Regularization, and Maximum Likelihood
 
+**Lecture slides:** [PDF](slides/Lecture2.3.pdf) (Spring 2026)
+
 **Reading:**
 
 - [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 1.2.5 (curve fitting with maximum likelihood), 1.3 (model selection), 3.1.1 (maximum likelihood and least squares)

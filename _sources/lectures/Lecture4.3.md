@@ -1,5 +1,7 @@
 # Lecture 4.3: Linear Discriminant Analysis
 
+**Lecture slides:** [PDF](slides/Lecture4.3.pdf) (Spring 2026)
+
 **Reading:**
 
 - [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 4.1.4 (Fisher's linear discriminant), 4.1.6 (multiple classes)

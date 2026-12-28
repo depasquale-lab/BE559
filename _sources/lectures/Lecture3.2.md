@@ -1,5 +1,7 @@
 # Lecture 3.2: From LDA to Probabilistic Classifiers and Naive Bayes
 
+**Lecture slides:** [PDF](slides/Lecture3.2.pdf) (Spring 2026)
+
 ## Review: 3 approaches
 
 1. Discriminant functions: $G(x) = \text{class}$

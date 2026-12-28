@@ -1,5 +1,7 @@
 # Lecture 4.1: Introduction to Dimensionality Reduction
 
+**Lecture slides:** [PDF](slides/Lecture4.1.pdf) (Spring 2026)
+
 **Reading:**
 
 - [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 9.2 (Gaussian mixtures, for review), 12.1 (PCA)

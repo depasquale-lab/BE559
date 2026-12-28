@@ -1,5 +1,7 @@
 # Lecture 1.5: More Statistics
 
+**Lecture slides:** [PDF](slides/Lecture1.5.pdf) (Spring 2026)
+
 ## One- vs. Two-tailed tests
 
 - **Two-tailed:** test whether $\bar{x} \neq \mu_0$ ($\mu_0$ = hypothesized mean under $H_0$)

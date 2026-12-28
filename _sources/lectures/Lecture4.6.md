@@ -1,5 +1,7 @@
 # Lecture 4.6: Probabilistic PCA and Factor Analysis
 
+**Lecture slides:** [PDF](slides/Lecture4.6.pdf) (Spring 2026)
+
 **Reading:**
 
 - [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 12.2 (probabilistic PCA), 12.2.1 (maximum likelihood), 12.2.4 (factor analysis)
