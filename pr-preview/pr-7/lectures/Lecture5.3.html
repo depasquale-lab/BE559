@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lecture 5.3: Training Challenges and Specialized Architectures &#8212; BE 559</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'lectures/Lecture5.3';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Module 5 Review Questions" href="../modules/module5_review.html" />
+    <link rel="prev" title="Lecture 5.2: MLPs and Universal Function Approximation" href="Lecture5.2.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">BE 559</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Welcome to BE 559
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../appendix/syllabus.html">Syllabus</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1: Hypothesis testing</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/module1.html">Module 1: Hypothesis testing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.1.html">Lecture 1.1: Intro to Probability and Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.1-slides.html">Lecture 1.1a: Course Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.2.html">Lecture 1.2: Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.3.html">Lecture 1.3: Hypothesis Testing, P-Values, and Bayesian Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.4.html">Lecture 1.4: T-tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.5.html">Lecture 1.5: More Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.6.html">Lecture 1.6: Sampling-based Methods</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW1.html">Homework 1: Hypothesis testing</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2: Regression and model fitting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/module2.html">Module 2: Regression and model fitting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Lecture2.1.html">Lecture 2.1: Model Fitting and Regression, Part I</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gradient_descent_walkthrough.html">Gradient Descent Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture2.2.html">Lecture 2.2: Model Fitting and Regression, Part II</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture2.3.html">Lecture 2.3: Model Selection, Regularization, and Maximum Likelihood</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture2.4.html">Lecture 2.4: Bayes’ Rule, Ridge, and LASSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture2.5.html">Lecture 2.5: Elastic Net, Logistic Regression, and GLMs</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW2.html">Homework 2: Regression and model fitting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3: Classification and clustering</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/module3.html">Module 3: Classification and clustering</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Lecture3.1.html">Lecture 3.1: Classification and Discriminant Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture3.2.html">Lecture 3.2: From LDA to Probabilistic Classifiers and Naive Bayes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture3.3.html">Lecture 3.3: Naive Bayes Example, k-NN, and Decision Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture3.4.html">Lecture 3.4: Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture3.5.html">Lecture 3.5: Gaussian Mixture Models and Expectation-Maximization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW3.html">Homework 3: Classification and clustering</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4: Dimensionality reduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/module4.html">Module 4: Dimensionality reduction</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.1.html">Lecture 4.1: Introduction to Dimensionality Reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.2.html">Lecture 4.2: PCA: The Math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.3.html">Lecture 4.3: Linear Discriminant Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.4.html">Lecture 4.4: LDA Solution and Dimensionality Reduction for Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.5.html">Lecture 4.5: PLS, PCR, and Ridge Compared</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.6.html">Lecture 4.6: Probabilistic PCA and Factor Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.7.html">Lecture 4.7: Expectation-Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module4_review.html">Module 4 Review Questions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW4.html">Homework 4: Dimensionality reduction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5: Neural networks</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../modules/module5.html">Module 5: Neural networks</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Lecture5.1.html">Lecture 5.1: Neurons, the Perceptron, and Autodiff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture5.2.html">Lecture 5.2: MLPs and Universal Function Approximation</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Lecture 5.3: Training Challenges and Specialized Architectures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module5_review.html">Module 5 Review Questions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW5.html">Homework 5: Neural networks</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/lectures/Lecture5.3.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lecture 5.3: Training Challenges and Specialized Architectures</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-optimization-challenges">Two Optimization Challenges</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#convolutional-neural-networks-cnns">Convolutional Neural Networks (CNNs)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#autoencoders">Autoencoders</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recurrent-neural-networks-rnns">Recurrent Neural Networks (RNNs)</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lecture-5-3-training-challenges-and-specialized-architectures">
+<h1>Lecture 5.3: Training Challenges and Specialized Architectures<a class="headerlink" href="#lecture-5-3-training-challenges-and-specialized-architectures" title="Link to this heading">#</a></h1>
+<p><strong>Lecture slides:</strong> <a class="reference download internal" download="" href="../_downloads/a0b46344b7d9163291d259c021a4ea29/Lecture5.3.pdf"><span class="xref download myst">PDF</span></a> (Spring 2025)</p>
+<section id="two-optimization-challenges">
+<h2>Two Optimization Challenges<a class="headerlink" href="#two-optimization-challenges" title="Link to this heading">#</a></h2>
+<p>The objective surface <span class="math notranslate nohighlight">\(E(w)\)</span> for a neural network is <strong>non-convex</strong> — unlike linear regression, where <span class="math notranslate nohighlight">\(E(w)\)</span> is a paraboloid with a unique global minimum.</p>
+<p><img alt="Three error curves with gradient descent paths: a single bowl, several valleys, and a long flat plateau" src="../_images/loss_surfaces.png" /></p>
+<p><strong>Figure:</strong> Gradient descent on three example curves; orange marks where it stops after a fixed number of steps. Left: a convex function. Middle: two starting points end in different minima, one worse than the other. Right: progress nearly stops where the gradient is close to 0.</p>
+<p><strong>1. Local minima.</strong> Gradient descent can converge to a non-global minimum. <em>Solutions:</em> multiple random initializations; momentum; modern optimizers (Adam, Adagrad, RMSprop) that adapt the learning rate per-parameter and use running averages of past gradients to escape shallow basins.</p>
+<p><strong>2. Vanishing gradients.</strong> In deep networks, the gradient signal at early layers is the product of many small Jacobian terms — sigmoid activations have derivatives bounded by <span class="math notranslate nohighlight">\(1/4\)</span>, so a chain of <span class="math notranslate nohighlight">\(L\)</span> sigmoids contributes a factor of at most <span class="math notranslate nohighlight">\((1/4)^L\)</span>. Unless the weights are large enough to compensate, the gradient shrinks with depth and the early layers barely learn. <em>Solutions:</em></p>
+<ul class="simple">
+<li><p><strong>ReLU activation:</strong> derivative is exactly 0 or 1, so no inherent shrinkage along the active path.</p></li>
+<li><p><strong>Adaptive optimizers:</strong> scale the effective step size by the recent gradient magnitude, so small gradients still produce meaningful updates.</p></li>
+<li><p>Architecture choices (skip connections, batch normalization) introduced in later courses also help.</p></li>
+</ul>
+<p><img alt="Sigmoid and ReLU functions and their derivatives; the sigmoid derivative peaks at one quarter" src="../_images/activation_derivatives.png" /></p>
+<p><strong>Figure:</strong> Sigmoid and ReLU (left) and their derivatives (right). The sigmoid derivative is never more than 1/4 and is near 0 for large inputs of either sign. The ReLU derivative is 1 for any positive input.</p>
+<p>The 2012 ImageNet result (AlexNet, Krizhevsky/Sutskever/Hinton) is widely cited as the moment deep learning “took off” — citation rates on deep learning papers jumped sharply after that paper. The combination of ReLU, GPU training, and large labeled datasets was what unblocked depth in practice.</p>
+</section>
+<section id="convolutional-neural-networks-cnns">
+<h2>Convolutional Neural Networks (CNNs)<a class="headerlink" href="#convolutional-neural-networks-cnns" title="Link to this heading">#</a></h2>
+<p><strong>Insight.</strong> Image data has <em>spatial correlation</em>: nearby pixels are more related than distant pixels, and the same pattern (an edge, a curve) can appear at any location. Hard-coding these inductive biases into the architecture is more parameter-efficient than letting an MLP rediscover them.</p>
+<p><strong>Three building blocks:</strong></p>
+<p><strong>1. Convolution.</strong> Slide a small filter <span class="math notranslate nohighlight">\(W\)</span> across the image, computing a weighted sum at each position. The filter encodes a feature detector; convolution produces a <em>feature map</em> showing where in the image that feature appears.</p>
+<ul class="simple">
+<li><p>The <strong>filter size</strong> determines the <strong>receptive field</strong> — the patch of the input that influences a single unit in the next layer.</p></li>
+<li><p>A unit’s output is high when the local image patch matches the filter pattern. The filter is learned by gradient descent, so the network discovers which features matter.</p></li>
+<li><p>Stacking convolutional layers compounds receptive fields: a unit in layer 2 sees a wider region of the input than a unit in layer 1, because each of its inputs already integrates a 3×3 (say) patch from layer 1.</p></li>
+</ul>
+<p><img alt="A five by five image with a vertical edge, a three by three filter, and the three by three feature map" src="../_images/convolution.png" /></p>
+<p><strong>Figure:</strong> A filter that detects vertical edges, applied to an image that is dark on the left and bright on the right. The feature map is large where the patch contains the edge and 0 where the patch is uniform.</p>
+<p><strong>2. Nonlinearity.</strong> Typically ReLU. Without it, stacked convolutions collapse to a single linear filter, and depth is wasted (same argument as for MLPs).</p>
+<p><strong>3. Pooling.</strong> Replace each small region of the feature map with its maximum (max-pooling) or average (average-pooling). Effects:</p>
+<ul class="simple">
+<li><p>Provides <strong>shift invariance</strong> — a feature detected at position <span class="math notranslate nohighlight">\(i\)</span> vs. <span class="math notranslate nohighlight">\(i+1\)</span> usually produces the same pooled output, as long as both fall in the same pooling region, so the network is robust to small translations.</p></li>
+<li><p><strong>Downsamples</strong> the feature map, so deeper layers process compressed representations of larger image regions.</p></li>
+</ul>
+<p><img alt="Two four by four feature maps, the second with its feature shifted by one pixel, both giving the same max-pooled output" src="../_images/pooling.png" /></p>
+<p><strong>Figure:</strong> 2×2 max pooling. The strong response (9) moves by one pixel but stays within the same region, so the pooled output does not change.</p>
+<p><strong>Weight sharing as implicit regularization.</strong> A 5×5 convolutional filter has only 25 parameters, regardless of the image size — vastly fewer than a fully-connected layer. For a 28×28 MNIST image, a CNN with 6 5×5 filters uses <span class="math notranslate nohighlight">\(5 \cdot 5 \cdot 6 = 150\)</span> weights in its first layer (plus 6 biases). A fully connected layer with just 10 hidden units already has <span class="math notranslate nohighlight">\(784 \cdot 10 = 7840\)</span>. To match the CNN’s <span class="math notranslate nohighlight">\(6 \times 24 \times 24 = 3456\)</span> outputs it would need <span class="math notranslate nohighlight">\(784 \cdot 3456 \approx 2.7\)</span> million. Weight sharing dramatically reduces the parameter count, both saving memory and making overfitting much harder.</p>
+<p><strong>Architectures that mattered:</strong></p>
+<ul class="simple">
+<li><p><strong>LeNet (LeCun, 1998):</strong> stacked convolution → subsampling → convolution → subsampling → convolution → fully connected → output. Trained on MNIST, established the template.</p></li>
+<li><p><strong>AlexNet (2012):</strong> scaled the same template up with GPUs, ReLU, and ImageNet-scale data. ImageNet 1000-class challenge.</p></li>
+<li><p><strong>VGG16 (2014):</strong> 16-layer network, ~92% top-5 accuracy on ImageNet (1000 classes): the correct label is among its five best guesses.</p></li>
+</ul>
+<p>The architectural recipe across all of these: alternate <strong>convolution + ReLU + pooling</strong> to build up features, then finish with a small MLP for classification.</p>
+</section>
+<section id="autoencoders">
+<h2>Autoencoders<a class="headerlink" href="#autoencoders" title="Link to this heading">#</a></h2>
+<p>An autoencoder is a network trained to reconstruct its own input:</p>
+<div class="math notranslate nohighlight">
+\[x \xrightarrow{\text{encoder}} z \xrightarrow{\text{decoder}} \hat{x}, \qquad \mathcal{L} = \|x - \hat{x}\|^2\]</div>
+<p>The hidden layer <span class="math notranslate nohighlight">\(z\)</span> is forced through a <strong>bottleneck</strong> dimension smaller than the input — so the network must learn a compressed representation that captures the essential structure of the data. After training, the encoder alone is a learned dimensionality reduction.</p>
+<p><img alt="Network that narrows from five inputs to two bottleneck units and widens back to five outputs" src="../_images/autoencoder.png" /></p>
+<p><strong>Figure:</strong> An autoencoder. The two-unit bottleneck forces the network to compress the input before reconstructing it.</p>
+<p><strong>Connections you’ve already seen:</strong></p>
+<ul class="simple">
+<li><p>If the activations <span class="math notranslate nohighlight">\(f\)</span> are the <strong>identity</strong> (linear autoencoder), the optimal solution recovers the <strong>PCA</strong> subspace (Module 4).</p></li>
+<li><p>If the encoder outputs the parameters of a posterior <span class="math notranslate nohighlight">\(p(z \mid x)\)</span> rather than a single <span class="math notranslate nohighlight">\(z\)</span>, the model becomes a <strong>variational autoencoder</strong> (VAE; Kingma &amp; Welling, 2013) — a probabilistic, generative version, conceptually parallel to the EM-trained PPCA / FA models from Module 4.</p></li>
+</ul>
+<p><strong>Applications:</strong> image denoising (corrupt the input, reconstruct the clean target), nonlinear dimensionality reduction (use the learned <span class="math notranslate nohighlight">\(z\)</span> as low-dimensional features), generative modeling (sample from the latent distribution and decode).</p>
+</section>
+<section id="recurrent-neural-networks-rnns">
+<h2>Recurrent Neural Networks (RNNs)<a class="headerlink" href="#recurrent-neural-networks-rnns" title="Link to this heading">#</a></h2>
+<p><strong>Insight.</strong> Some data are sequential — text, time series, audio. The meaning of a token depends on context from earlier tokens. A feedforward network that sees only one token at a time has no way to use that context.</p>
+<p><strong>Vanilla RNN.</strong> Maintain a <em>hidden state</em> <span class="math notranslate nohighlight">\(h_t\)</span> that summarizes everything seen so far. At each timestep:</p>
+<div class="math notranslate nohighlight">
+\[h_t = f(W_h h_{t-1} + W_x x_t + b), \qquad z_t = g(W_o h_t + c)\]</div>
+<p>The same weights <span class="math notranslate nohighlight">\(W_h, W_x\)</span> are reused at every timestep — analogous to weight sharing in CNNs, except across time rather than space.</p>
+<p><img alt="A recurrent unit with a loop, and the same unit drawn once per timestep with arrows between hidden states" src="../_images/rnn_unrolled.png" /></p>
+<p><strong>Figure:</strong> An RNN drawn as a loop (left) and unrolled in time (right). Every copy uses the same <span class="math notranslate nohighlight">\(W_x\)</span>, <span class="math notranslate nohighlight">\(W_h\)</span>, and <span class="math notranslate nohighlight">\(W_o\)</span>.</p>
+<p><strong>Backpropagation through time (1986).</strong> Unroll the RNN: <span class="math notranslate nohighlight">\(h_1 \to h_2 \to \cdots \to h_T\)</span> is a feedforward network with <span class="math notranslate nohighlight">\(T\)</span> layers (all sharing the same weights). Apply standard backprop to compute gradients:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial E}{\partial W} = \frac{\partial E}{\partial z_T}\frac{\partial z_T}{\partial h_T}\frac{\partial h_T}{\partial h_{T-1}}\cdots \frac{\partial h_1}{\partial W} + \cdots\]</div>
+<p>This is the longest path, back to the first timestep. Because <span class="math notranslate nohighlight">\(W\)</span> is reused at every step, the full gradient adds one such term per timestep.</p>
+<p>The chain product over many timesteps is exactly the source of the <strong>vanishing-gradient problem in time</strong> — long-range dependencies get attenuated as the gradient propagates back through many steps.</p>
+<p><strong>LSTM (Hochreiter &amp; Schmidhuber, 1997).</strong> “Long Short-Term Memory” — replaces the simple recurrent unit with a gated cell:</p>
+<ul class="simple">
+<li><p><strong>Input gate:</strong> how much of the current input to write into the cell.</p></li>
+<li><p><strong>Forget gate:</strong> how much of the previous cell state to keep.</p></li>
+<li><p><strong>Output gate:</strong> how much of the cell to expose as the hidden state.</p></li>
+</ul>
+<p>Each gate is itself a small sigmoid network. By learning to keep the forget gate near 1 for relevant memories, an LSTM can carry information across hundreds of timesteps or more.</p>
+<p><strong>Attention and Transformers (~2017).</strong> Instead of forcing all context through a single hidden state, <em>attention</em> lets the model directly look up relevant earlier positions in the sequence and weight them by relevance. The <strong>Transformer</strong> architecture (Vaswani et al., 2017) is built around attention and has now replaced RNNs/LSTMs in most large-scale language tasks, and is widely used in vision. The large language models behind ChatGPT are Transformers (the “T” in GPT stands for “Transformer”).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./lectures"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="Lecture5.2.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Lecture 5.2: MLPs and Universal Function Approximation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../modules/module5_review.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Module 5 Review Questions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-optimization-challenges">Two Optimization Challenges</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#convolutional-neural-networks-cnns">Convolutional Neural Networks (CNNs)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#autoencoders">Autoencoders</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recurrent-neural-networks-rnns">Recurrent Neural Networks (RNNs)</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Brian DePasquale, Michael Economo
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
