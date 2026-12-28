@@ -1,5 +1,7 @@
 # Lecture 1.3: Hypothesis Testing, P-Values, and Bayesian Inference
 
+**Lecture slides:** [PDF](slides/Lecture1.3.pdf) (Spring 2026)
+
 ## Review: statistics and z-scores
 
 - **What is a statistic?**

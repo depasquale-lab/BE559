@@ -1,5 +1,7 @@
 # Lecture 3.4: Clustering
 
+**Lecture slides:** [PDF](slides/Lecture3.4.pdf) (Spring 2026)
+
 > **Figure:** Two side-by-side scatter plots. Left, "classification": axes $x_1$ (horizontal) and $x_2$ (vertical), red points in the lower left and blue points in the upper right, separated by a diagonal line. Labeled "supervised learning". Right, "clustering": axes $x_1$ and $x_2$, two groups of black points, one circled in red (lower left) and one circled in blue (upper right). Labeled "unsupervised learning".
 
 Clustering:

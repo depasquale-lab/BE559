@@ -53,6 +53,8 @@ If the connector is not available, the person can download the files and give yo
 4. Figures: draw our own in `lectures/figures/make_figures.py`, or describe the figure in words (`> **Figure:** ...`). Do not copy figures from textbooks or websites.
 5. Add the page to `_toc.yml` under its module.
 
+**Add or replace slide PDFs:** look at every page first, for homework solutions, exam questions, student names, and grades. Save the file as `lectures/slides/LectureN.M.pdf` and add `**Lecture slides:** [PDF](slides/LectureN.M.pdf) (Spring YYYY)` under the page title. Files stay in git history permanently, so do not add large files repeatedly.
+
 **Add or change a figure:** edit the function in `lectures/figures/make_figures.py`, run `python lectures/figures/make_figures.py <name>`, and look at the PNG. All data in these figures are simulated, and captions say so.
 
 **Update a homework**
@@ -82,6 +84,8 @@ That branch was merged in December 2026. After it, on branch `spring-2027-syllab
 - Added review questions for Modules 4 and 5 (`modules/moduleN_review.md`). Their answers are private and must not be added.
 
 On branch `slide-drawings`: added 21 figures to Modules 2, 4, and 5, redrawn from the handwritten slides with `make_figures.py`.
+
+On branch `slide-pdfs`: added the lecture slides as PDFs in `lectures/slides/`, with a link at the top of each lecture page. Modules 1–4 are from Spring 2026 and Module 5 is from Spring 2025. No 2026 slides for 3.3 or Module 5 were found in Drive. Lectures 1.6 and 3.3 have no PDF, because those files show homework results (1.6, page 5) and work through Homework 3.1 (3.3, last page).
 
 Check `git log` and the PR list to see whether the latest branch has been merged.
 

@@ -1,5 +1,7 @@
 # Lecture 2.2: Model Fitting and Regression, Part II
 
+**Lecture slides:** [PDF](slides/Lecture2.2.pdf) (Spring 2026)
+
 **Reading:**
 
 - [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 1.1 (overfitting and regularization), 3.1.1 (least squares), 3.1.4 (regularized least squares)

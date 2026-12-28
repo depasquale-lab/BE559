@@ -1,5 +1,7 @@
 # Lecture 4.7: Expectation-Maximization
 
+**Lecture slides:** [PDF](slides/Lecture4.7.pdf) (Spring 2026)
+
 **Reading:**
 
 - [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 9.2.2 (EM for Gaussian mixtures), 9.3 and 9.4 (EM in general), 12.2.2 (EM for PCA), 13.2 and 13.3 (HMMs and linear dynamical systems)
