@@ -1,5 +1,10 @@
 # Lecture 4.4: LDA Solution and Dimensionality Reduction for Regression
 
+**Reading:**
+
+- [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 4.1.6 (Fisher's discriminant for multiple classes)
+- [Hastie, Tibshirani, and Friedman](https://www.sas.upenn.edu/~fdiebold/NoHesitations/BookAdvanced.pdf): 4.3.3 (reduced-rank LDA), 3.5.1 (principal components regression), 3.7 (CCA)
+
 ## LDA Solution
 
 Maximizing $J(W)$ gives a generalized eigenvalue problem:

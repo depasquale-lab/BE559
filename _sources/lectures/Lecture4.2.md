@@ -1,5 +1,10 @@
 # Lecture 4.2: PCA: The Math
 
+**Reading:**
+
+- [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 12.1.1 (maximum variance), 12.1.2 (minimum error)
+- [Hastie, Tibshirani, and Friedman](https://www.sas.upenn.edu/~fdiebold/NoHesitations/BookAdvanced.pdf): 14.5.1 (principal components)
+
 ## Setting Up the Optimization
 
 We want to find a unit vector $u_1$ (the first principal component direction) such that projecting the data onto $u_1$ gives maximum variance.
