@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Instructors | Michael Economo (mne@bu.edu) and Brian DePasquale (bddepasq@bu.edu) |
-| TA | Ted Rock |
+| TA | [Ted Rock](https://ericaprattlab.com/author/ted-rock/) |
 | Class | T/Th 1:30–3:15, PHO 201 (8 St. Mary's St.) |
 | Recitation | F 2:30–3:35, ERB 203 |
 | Programming help | F 3:35–4:25, ERB 203 |

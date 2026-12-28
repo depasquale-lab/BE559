@@ -1,5 +1,9 @@
 # Lecture 4.5: PLS, PCR, and Ridge Compared
 
+**Reading:**
+
+- [Hastie, Tibshirani, and Friedman](https://www.sas.upenn.edu/~fdiebold/NoHesitations/BookAdvanced.pdf): 3.4.1 (ridge, including the SVD view and degrees of freedom), 3.5.1 (PCR), 3.5.2 (PLS), 3.6 (comparison)
+
 ## Partial Least Squares (PLS)
 
 **CCA** finds projections $z = U^T X$, $w = V^T Y$ that maximize $\text{corr}(z, w)$ — but the projections may have small variance in X and Y.

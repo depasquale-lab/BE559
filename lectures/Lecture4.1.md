@@ -1,5 +1,10 @@
 # Lecture 4.1: Introduction to Dimensionality Reduction
 
+**Reading:**
+
+- [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 9.2 (Gaussian mixtures, for review), 12.1 (PCA)
+- [Hastie, Tibshirani, and Friedman](https://www.sas.upenn.edu/~fdiebold/NoHesitations/BookAdvanced.pdf): 14.5.1 (principal components)
+
 ## Why Reduce Dimensions?
 
 High-dimensional data is common in biomedical engineering (e.g., MNIST digit images: 28×28 = 784 dimensions). We believe such data often lies on or near a low-dimensional *manifold* — it can be described much more simply.

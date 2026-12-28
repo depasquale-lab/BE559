@@ -1,5 +1,10 @@
 # Lecture 2.4: Bayes' Rule, Ridge, and LASSO
 
+**Reading:**
+
+- [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 1.2.3 (Bayesian probabilities), 3.1.4 (ridge and LASSO penalties), 3.3.1 (Gaussian prior on the weights)
+- [Hastie, Tibshirani, and Friedman](https://www.sas.upenn.edu/~fdiebold/NoHesitations/BookAdvanced.pdf): 3.2.1 (prostate cancer data), 3.4.1 (ridge), 3.4.2 (LASSO), 3.4.3 (comparison and Bayesian view)
+
 ## Recap: maximum likelihood
 
 - Assume $y_i = \hat{y}_i + \varepsilon_i$ with Gaussian noise.
