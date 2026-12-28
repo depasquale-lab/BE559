@@ -35,7 +35,7 @@ Differences from EK125: notebooks are **not** executed at build time (`execute_n
 
 ## Known gaps
 
-- `appendix/syllabus.md` describes Spring 2026. Ask before rewriting its dates.
+- `appendix/syllabus.md` describes Spring 2027. Its recitation times and rooms and its final exam slot are not confirmed. Ask before rewriting its dates.
 - Most figures in Modules 1 and 3 are described in words, not drawn.
 
 See "Open decisions" in `CLAUDE.md` for the full list.

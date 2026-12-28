@@ -48,6 +48,7 @@ parts:
           - file: lectures/Lecture4.5
           - file: lectures/Lecture4.6
           - file: lectures/Lecture4.7
+          - file: modules/module4_review
       - file: homework/HW4
   - caption: "Module 5: Neural networks"
     chapters:
@@ -56,4 +57,5 @@ parts:
           - file: lectures/Lecture5.1
           - file: lectures/Lecture5.2
           - file: lectures/Lecture5.3
+          - file: modules/module5_review
       - file: homework/HW5

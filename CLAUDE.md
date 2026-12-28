@@ -76,7 +76,12 @@ All five modules have lecture notes and homework. The latest round of work, on b
 - Stripped Colab names and user IDs from every homework notebook. Older commits still contain them.
 - Added this file and `tools/check_book.py`.
 
-Check `git log` and the PR list to see whether that branch has been merged.
+That branch was merged in December 2026. After it, on branch `spring-2027-syllabus`:
+
+- Updated the syllabus for Spring 2027. The schedule now appears only there. Lecture 1.1a links to it.
+- Added review questions for Modules 4 and 5 (`modules/moduleN_review.md`). Their answers are private and must not be added.
+
+Check `git log` and the PR list to see whether the latest branch has been merged.
 
 ### Corrections made to the source material
 
@@ -93,8 +98,7 @@ The pages differ from the original slides and notes here, on purpose. Please fix
 
 ## Open decisions
 
-- **Syllabus:** `appendix/syllabus.md` is for Spring 2026. The 2027 draft in Drive has new lecture dates, but its headings, homework due dates, and exam date are still from 2026. Finish that draft before updating the book.
-- **Review questions:** Modules 4 and 5 have review questions (without answers) that could be added. Their answer files must stay private.
+- **Syllabus:** `appendix/syllabus.md` is for Spring 2027. Lecture and homework dates were checked against BU's academic calendar. Still to confirm: recitation and programming help times and rooms (carried over from 2026; the lecture time and room are from the registrar), the final exam slot (May 4, 3–5pm is based on the 2026 exam schedule, because BU has not published 2027), the TA's email, and a due date for Homework 5 (never listed). The draft in Drive still has 2026 headings and due dates.
 - **Lecture 3.2** writes the logistic function as $\sigma(-y)$ but defines $P(C_1 \mid x) = 1/(1+e^{-a})$, which is $\sigma(a)$ in the usual notation. Lecture 3.3 writes it out in full to avoid the clash.
 - **Homework 4.3** has two sections labeled "Part 5" (as in the original).
 - **Figures in Modules 1 and 3:** most are descriptions in words. They could be drawn with `make_figures.py`.
