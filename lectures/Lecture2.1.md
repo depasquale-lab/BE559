@@ -1,5 +1,10 @@
 # Lecture 2.1: Model Fitting and Regression, Part I
 
+**Reading:**
+
+- [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 1.1 (polynomial curve fitting), 3.1 (linear basis function models), 5.2.4 (gradient descent)
+- [Hastie, Tibshirani, and Friedman](https://www.sas.upenn.edu/~fdiebold/NoHesitations/BookAdvanced.pdf): 2.3.1 (linear models and least squares), 3.2 (linear regression)
+
 ## What is model fitting?
 
 - **Data generating process** $\rightarrow$ **observed data**: some process in the world, plus noise, produces the data we see. Probability describes this direction.

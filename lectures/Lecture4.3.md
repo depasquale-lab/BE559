@@ -1,5 +1,10 @@
 # Lecture 4.3: Linear Discriminant Analysis
 
+**Reading:**
+
+- [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 4.1.4 (Fisher's linear discriminant), 4.1.6 (multiple classes)
+- [Hastie, Tibshirani, and Friedman](https://www.sas.upenn.edu/~fdiebold/NoHesitations/BookAdvanced.pdf): 4.3.3 (reduced-rank LDA)
+
 ## Motivation
 
 Suppose your data X has class labels. PCA ignores those labels. **LDA** asks: *find a low-dimensional projection that best separates the classes.*

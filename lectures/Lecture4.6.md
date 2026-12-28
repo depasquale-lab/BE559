@@ -1,5 +1,10 @@
 # Lecture 4.6: Probabilistic PCA and Factor Analysis
 
+**Reading:**
+
+- [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 12.2 (probabilistic PCA), 12.2.1 (maximum likelihood), 12.2.4 (factor analysis)
+- [Hastie, Tibshirani, and Friedman](https://www.sas.upenn.edu/~fdiebold/NoHesitations/BookAdvanced.pdf): 14.7.1 (latent variables and factor analysis)
+
 ## From PCA to a Generative Model
 
 PCA maps X → Z. But this suggests there is a **continuous latent variable Z** that *generates* X. What is that model?

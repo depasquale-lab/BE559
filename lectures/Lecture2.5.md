@@ -1,5 +1,10 @@
 # Lecture 2.5: Elastic Net, Logistic Regression, and GLMs
 
+**Reading:**
+
+- [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 4.3.2 (logistic regression), 4.3.6 (link functions)
+- [Hastie, Tibshirani, and Friedman](https://www.sas.upenn.edu/~fdiebold/NoHesitations/BookAdvanced.pdf): 3.4.3 (elastic net and other penalties), 4.4 (logistic regression)
+
 ## Elastic net
 
 Combine the ridge and LASSO penalties:

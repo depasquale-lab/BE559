@@ -1,5 +1,10 @@
 # Lecture 2.3: Model Selection, Regularization, and Maximum Likelihood
 
+**Reading:**
+
+- [Bishop](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf): 1.2.5 (curve fitting with maximum likelihood), 1.3 (model selection), 3.1.1 (maximum likelihood and least squares)
+- [Hastie, Tibshirani, and Friedman](https://www.sas.upenn.edu/~fdiebold/NoHesitations/BookAdvanced.pdf): 7.2 (bias, variance, and model complexity), 7.10 (cross-validation), 8.2.2 (maximum likelihood)
+
 ## Recap: model selection
 
 Suppose the true relationship is a polynomial of order 1, 2, or 3, and we fit models of order $p = 1, 2, 3$ to each.
