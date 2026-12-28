@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Module 4 Review Questions &#8212; BE 559</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'modules/module4_review';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Homework 4: Dimensionality reduction" href="../homework/HW4.html" />
+    <link rel="prev" title="Lecture 4.7: Expectation-Maximization" href="../lectures/Lecture4.7.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">BE 559</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Welcome to BE 559
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../appendix/syllabus.html">Syllabus</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1: Hypothesis testing</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="module1.html">Module 1: Hypothesis testing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture1.1.html">Lecture 1.1: Intro to Probability and Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture1.1-slides.html">Lecture 1.1a: Course Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture1.2.html">Lecture 1.2: Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture1.3.html">Lecture 1.3: Hypothesis Testing, P-Values, and Bayesian Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture1.4.html">Lecture 1.4: T-tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture1.5.html">Lecture 1.5: More Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture1.6.html">Lecture 1.6: Sampling-based Methods</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW1.html">Homework 1: Hypothesis testing</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2: Regression and model fitting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="module2.html">Module 2: Regression and model fitting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture2.1.html">Lecture 2.1: Model Fitting and Regression, Part I</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/gradient_descent_walkthrough.html">Gradient Descent Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture2.2.html">Lecture 2.2: Model Fitting and Regression, Part II</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture2.3.html">Lecture 2.3: Model Selection, Regularization, and Maximum Likelihood</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture2.4.html">Lecture 2.4: Bayes’ Rule, Ridge, and LASSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture2.5.html">Lecture 2.5: Elastic Net, Logistic Regression, and GLMs</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW2.html">Homework 2: Regression and model fitting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3: Classification and clustering</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="module3.html">Module 3: Classification and clustering</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture3.1.html">Lecture 3.1: Classification and Discriminant Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture3.2.html">Lecture 3.2: From LDA to Probabilistic Classifiers and Naive Bayes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture3.3.html">Lecture 3.3: Naive Bayes Example, k-NN, and Decision Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture3.4.html">Lecture 3.4: Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture3.5.html">Lecture 3.5: Gaussian Mixture Models and Expectation-Maximization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW3.html">Homework 3: Classification and clustering</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4: Dimensionality reduction</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="module4.html">Module 4: Dimensionality reduction</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture4.1.html">Lecture 4.1: Introduction to Dimensionality Reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture4.2.html">Lecture 4.2: PCA: The Math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture4.3.html">Lecture 4.3: Linear Discriminant Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture4.4.html">Lecture 4.4: LDA Solution and Dimensionality Reduction for Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture4.5.html">Lecture 4.5: PLS, PCR, and Ridge Compared</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture4.6.html">Lecture 4.6: Probabilistic PCA and Factor Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture4.7.html">Lecture 4.7: Expectation-Maximization</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Module 4 Review Questions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW4.html">Homework 4: Dimensionality reduction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5: Neural networks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="module5.html">Module 5: Neural networks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture5.1.html">Lecture 5.1: Neurons, the Perceptron, and Autodiff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture5.2.html">Lecture 5.2: MLPs and Universal Function Approximation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/Lecture5.3.html">Lecture 5.3: Training Challenges and Specialized Architectures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="module5_review.html">Module 5 Review Questions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW5.html">Homework 5: Neural networks</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/modules/module4_review.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Module 4 Review Questions</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q1-variance-explained">Q1. Variance Explained</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q2-pca-loadings">Q2. PCA Loadings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q3-lda-vs-pca">Q3. LDA vs. PCA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q4-pcr-vs-pls">Q4. PCR vs. PLS</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q5-pcr-vs-ridge">Q5. PCR vs. Ridge</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q6-why-ppca-can-be-cross-validated">Q6. Why PPCA Can Be Cross-Validated</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q7-ppca-vs-fa-why-noise-models-matter">Q7. PPCA vs. FA: Why Noise Models Matter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q8-em">Q8. EM</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="module-4-review-questions">
+<h1>Module 4 Review Questions<a class="headerlink" href="#module-4-review-questions" title="Link to this heading">#</a></h1>
+<p>Use these to check your understanding of Lectures 4.1–4.7.</p>
+<section id="q1-variance-explained">
+<h2>Q1. Variance Explained<a class="headerlink" href="#q1-variance-explained" title="Link to this heading">#</a></h2>
+<p>PCA produces eigenvalues <span class="math notranslate nohighlight">\(\lambda_1 \geq \lambda_2 \geq \cdots\)</span> that you can visualize as a scree plot (eigenvalues vs. PC index) or as the cumulative proportion of variance explained (PVE). On the decathlon data in HW4.1, PC1 alone captured ~30% of the total variance across 10 events.</p>
+<p>(a) What does an elbow in the scree / cumulative-PVE plot indicate about the structure of the data?</p>
+<p>(b) What does it tell you about the <em>events</em> that a single linear combination of 10 of them captures 30% of the variance?</p>
+<p>(c) The smallest-eigenvalue PCs are still valid eigenvectors of the covariance matrix. Why are their loadings unreliable to interpret?</p>
+</section>
+<section id="q2-pca-loadings">
+<h2>Q2. PCA Loadings<a class="headerlink" href="#q2-pca-loadings" title="Link to this heading">#</a></h2>
+<p>The entries of the first eigenvector — the <em>loadings</em> — describe how each feature contributes to PC1.</p>
+<p>(a) What do the sign and the magnitude of a loading tell you?</p>
+<p>(b) PC1 captures dominant data structure, while the smallest-eigenvalue PCs have nearly-degenerate eigenvalues. Why does this make PC1 substantially more interpretable than the last PCs?</p>
+</section>
+<section id="q3-lda-vs-pca">
+<h2>Q3. LDA vs. PCA<a class="headerlink" href="#q3-lda-vs-pca" title="Link to this heading">#</a></h2>
+<p>PCA maximizes variance in <span class="math notranslate nohighlight">\(X\)</span>, ignoring class labels. LDA explicitly uses class labels and finds directions that separate classes.</p>
+<p>(a) Why does PCA’s objective fail to produce class-separating projections, even when the classes are well-separated in the original feature space?</p>
+<p>(b) LDA maximizes <span class="math notranslate nohighlight">\(J(W) = \text{Tr}\big((W^T S_W W)^{-1}(W^T S_B W)\big)\)</span>. What two quantities is this trading off?</p>
+<p>(c) Why can a <span class="math notranslate nohighlight">\(K\)</span>-class problem have at most <span class="math notranslate nohighlight">\(K-1\)</span> useful LDA directions?</p>
+</section>
+<section id="q4-pcr-vs-pls">
+<h2>Q4. PCR vs. PLS<a class="headerlink" href="#q4-pcr-vs-pls" title="Link to this heading">#</a></h2>
+<p>In HW4.3, the response <span class="math notranslate nohighlight">\(y\)</span> was constructed from PC2 of <span class="math notranslate nohighlight">\(X\)</span> — the <em>second</em>-largest-variance direction. PCR with 1 component achieved <span class="math notranslate nohighlight">\(R^2 \approx 0\)</span>; PLS with 1 component achieved <span class="math notranslate nohighlight">\(R^2 \approx 0.62\)</span>.</p>
+<p>(a) PCR with 1 component projects onto PC1, the highest-variance direction of <span class="math notranslate nohighlight">\(X\)</span>. Why did that fail to predict <span class="math notranslate nohighlight">\(y\)</span> here?</p>
+<p>(b) PLS maximizes <span class="math notranslate nohighlight">\(\text{Cov}(Xw, y)\)</span> instead of <span class="math notranslate nohighlight">\(\text{Var}(Xw)\)</span> alone. What does the extra factor let PLS find that PCR cannot?</p>
+<p>(c) Describe a scenario in which PCR and PLS would give essentially the same prediction performance.</p>
+</section>
+<section id="q5-pcr-vs-ridge">
+<h2>Q5. PCR vs. Ridge<a class="headerlink" href="#q5-pcr-vs-ridge" title="Link to this heading">#</a></h2>
+<p>In the SVD basis of <span class="math notranslate nohighlight">\(X = U S V^T\)</span> (with singular values <span class="math notranslate nohighlight">\(d_1 \geq d_2 \geq \cdots \geq d_p\)</span>), both regression methods can be written as a sum of contributions from each principal direction <span class="math notranslate nohighlight">\(j\)</span>:</p>
+<ul class="simple">
+<li><p><strong>PCR</strong> weights direction <span class="math notranslate nohighlight">\(j\)</span> by 1 if <span class="math notranslate nohighlight">\(j \leq M\)</span> and by 0 otherwise.</p></li>
+<li><p><strong>Ridge</strong> weights direction <span class="math notranslate nohighlight">\(j\)</span> by <span class="math notranslate nohighlight">\(d_j^2 / (d_j^2 + \lambda)\)</span>.</p></li>
+</ul>
+<p>(a) Evaluate Ridge’s weight in two limits: a high-variance direction (<span class="math notranslate nohighlight">\(d_j^2 \gg \lambda\)</span>) and a low-variance direction (<span class="math notranslate nohighlight">\(d_j^2 \ll \lambda\)</span>). What number does each approach?</p>
+<p>(b) Using (a), describe in one sentence the qualitative difference between PCR and Ridge.</p>
+<p>(c) To compare Ridge and PCR head-to-head, we need a complexity measure that means the same thing for both methods. For PCR, the natural measure is <span class="math notranslate nohighlight">\(M\)</span> — the integer number of components kept. The candidate measure for Ridge is the effective degrees of freedom <span class="math notranslate nohighlight">\(\text{df}(\lambda) = \sum_j d_j^2 / (d_j^2 + \lambda)\)</span>. Apply this same formula to a PCR fit with <span class="math notranslate nohighlight">\(M\)</span> components: what does it evaluate to? Use your answer to explain why <span class="math notranslate nohighlight">\(\text{df}\)</span> is the right common axis for comparing the two methods.</p>
+</section>
+<section id="q6-why-ppca-can-be-cross-validated">
+<h2>Q6. Why PPCA Can Be Cross-Validated<a class="headerlink" href="#q6-why-ppca-can-be-cross-validated" title="Link to this heading">#</a></h2>
+<p>Standard (algorithmic) PCA gives no probability density over the data — only a projection and a reconstruction error. PPCA, by contrast, defines an explicit generative model <span class="math notranslate nohighlight">\(p(x) = \mathcal{N}(x \mid \mu,\, WW^T + \sigma^2 I)\)</span>.</p>
+<p>In HW4.4 you used cross-validated held-out log-likelihood to choose the latent dimension <span class="math notranslate nohighlight">\(P\)</span>. Why does this procedure work for PPCA but not for standard PCA?</p>
+</section>
+<section id="q7-ppca-vs-fa-why-noise-models-matter">
+<h2>Q7. PPCA vs. FA: Why Noise Models Matter<a class="headerlink" href="#q7-ppca-vs-fa-why-noise-models-matter" title="Link to this heading">#</a></h2>
+<p>PPCA assumes isotropic noise (<span class="math notranslate nohighlight">\(\sigma^2 I\)</span>); FA assumes diagonal but heterogeneous noise (<span class="math notranslate nohighlight">\(\Psi = \text{diag}(\psi_1, \ldots, \psi_D)\)</span>). In HW4.4, on data where one feature was much noisier than another, PPCA failed in two related ways:</p>
+<ol class="arabic simple">
+<li><p>Its recovered <span class="math notranslate nohighlight">\(W\)</span> pointed away from the true latent direction <span class="math notranslate nohighlight">\([1,1]^T\)</span>, toward the noisier feature.</p></li>
+<li><p>Its cross-validated log-likelihood did not peak cleanly with <span class="math notranslate nohighlight">\(P\)</span>, while FA’s did.</p></li>
+</ol>
+<p>(a) What property of PPCA’s isotropic noise model causes both failures?</p>
+<p>(b) Why does FA’s diagonal <span class="math notranslate nohighlight">\(\Psi\)</span> fix both?</p>
+</section>
+<section id="q8-em">
+<h2>Q8. EM<a class="headerlink" href="#q8-em" title="Link to this heading">#</a></h2>
+<p>EM is the standard algorithm for maximum-likelihood fitting of latent-variable models when maximizing the likelihood <span class="math notranslate nohighlight">\(p(x) = \int p(x,z)\, dz\)</span> directly has no closed-form solution.</p>
+<p>In one sentence each: what does the E-step compute, and what does the M-step do with it?</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./modules"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../lectures/Lecture4.7.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Lecture 4.7: Expectation-Maximization</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../homework/HW4.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Homework 4: Dimensionality reduction</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q1-variance-explained">Q1. Variance Explained</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q2-pca-loadings">Q2. PCA Loadings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q3-lda-vs-pca">Q3. LDA vs. PCA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q4-pcr-vs-pls">Q4. PCR vs. PLS</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q5-pcr-vs-ridge">Q5. PCR vs. Ridge</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q6-why-ppca-can-be-cross-validated">Q6. Why PPCA Can Be Cross-Validated</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q7-ppca-vs-fa-why-noise-models-matter">Q7. PPCA vs. FA: Why Noise Models Matter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q8-em">Q8. EM</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Brian DePasquale, Michael Economo
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
