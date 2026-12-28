@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lecture 4.2: PCA: The Math &#8212; BE 559</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'lectures/Lecture4.2';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Lecture 4.3: Linear Discriminant Analysis" href="Lecture4.3.html" />
+    <link rel="prev" title="Lecture 4.1: Introduction to Dimensionality Reduction" href="Lecture4.1.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">BE 559</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Welcome to BE 559
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../appendix/syllabus.html">Syllabus</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1: Hypothesis testing</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/module1.html">Module 1: Hypothesis testing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.1.html">Lecture 1.1: Intro to Probability and Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.1-slides.html">Lecture 1.1a: Course Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.2.html">Lecture 1.2: Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.3.html">Lecture 1.3: Hypothesis Testing, P-Values, and Bayesian Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.4.html">Lecture 1.4: T-tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.5.html">Lecture 1.5: More Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture1.6.html">Lecture 1.6: Sampling-based Methods</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW1.html">Homework 1: Hypothesis testing</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2: Regression and model fitting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/module2.html">Module 2: Regression and model fitting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Lecture2.1.html">Lecture 2.1: Model Fitting and Regression, Part I</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gradient_descent_walkthrough.html">Gradient Descent Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture2.2.html">Lecture 2.2: Model Fitting and Regression, Part II</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture2.3.html">Lecture 2.3: Model Selection, Regularization, and Maximum Likelihood</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture2.4.html">Lecture 2.4: Bayes’ Rule, Ridge, and LASSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture2.5.html">Lecture 2.5: Elastic Net, Logistic Regression, and GLMs</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW2.html">Homework 2: Regression and model fitting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3: Classification and clustering</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/module3.html">Module 3: Classification and clustering</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Lecture3.1.html">Lecture 3.1: Classification and Discriminant Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture3.2.html">Lecture 3.2: From LDA to Probabilistic Classifiers and Naive Bayes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture3.3.html">Lecture 3.3: Naive Bayes Example, k-NN, and Decision Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture3.4.html">Lecture 3.4: Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture3.5.html">Lecture 3.5: Gaussian Mixture Models and Expectation-Maximization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW3.html">Homework 3: Classification and clustering</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4: Dimensionality reduction</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../modules/module4.html">Module 4: Dimensionality reduction</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.1.html">Lecture 4.1: Introduction to Dimensionality Reduction</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Lecture 4.2: PCA: The Math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.3.html">Lecture 4.3: Linear Discriminant Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.4.html">Lecture 4.4: LDA Solution and Dimensionality Reduction for Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.5.html">Lecture 4.5: PLS, PCR, and Ridge Compared</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.6.html">Lecture 4.6: Probabilistic PCA and Factor Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture4.7.html">Lecture 4.7: Expectation-Maximization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW4.html">Homework 4: Dimensionality reduction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5: Neural networks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/module5.html">Module 5: Neural networks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Lecture5.1.html">Lecture 5.1: Neurons, the Perceptron, and Autodiff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture5.2.html">Lecture 5.2: MLPs and Universal Function Approximation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Lecture5.3.html">Lecture 5.3: Training Challenges and Specialized Architectures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW5.html">Homework 5: Neural networks</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/lectures/Lecture4.2.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lecture 4.2: PCA: The Math</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-the-optimization">Setting Up the Optimization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-via-lagrange-multipliers">Solving via Lagrange Multipliers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-additional-principal-components">Finding Additional Principal Components</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#change-of-basis-projection">Change of Basis / Projection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pca-as-minimum-reconstruction-error">PCA as Minimum Reconstruction Error</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scree-plot-choosing-p">Scree Plot — Choosing P</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pca-vs-lda">PCA vs. LDA</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lecture-4-2-pca-the-math">
+<h1>Lecture 4.2: PCA: The Math<a class="headerlink" href="#lecture-4-2-pca-the-math" title="Link to this heading">#</a></h1>
+<section id="setting-up-the-optimization">
+<h2>Setting Up the Optimization<a class="headerlink" href="#setting-up-the-optimization" title="Link to this heading">#</a></h2>
+<p>We want to find a unit vector <span class="math notranslate nohighlight">\(u_1\)</span> (the first principal component direction) such that projecting the data onto <span class="math notranslate nohighlight">\(u_1\)</span> gives maximum variance.</p>
+<p>The projection of data point <span class="math notranslate nohighlight">\(x_n\)</span> onto <span class="math notranslate nohighlight">\(u_1\)</span> is the scalar <span class="math notranslate nohighlight">\(u_1^T x_n\)</span>.</p>
+<p>The variance of the projected data is:</p>
+<div class="math notranslate nohighlight">
+\[J = \frac{1}{N} \sum_{n=1}^{N} \left(u_1^T x_n - u_1^T \bar{x}\right)^2\]</div>
+<p>where <span class="math notranslate nohighlight">\(\bar{x} = \frac{1}{N}\sum_n x_n\)</span> is the sample mean. Expanding:</p>
+<div class="math notranslate nohighlight">
+\[J = \frac{1}{N} \sum_n \left(u_1^T x_n - u_1^T \bar{x}\right)\left(x_n^T u_1 - \bar{x}^T u_1\right) = u_1^T S u_1\]</div>
+<p>where <span class="math notranslate nohighlight">\(S\)</span> is the <strong>sample covariance matrix</strong>:</p>
+<div class="math notranslate nohighlight">
+\[S = \frac{1}{N} \sum_{n=1}^{N} (x_n - \bar{x})(x_n - \bar{x})^T \quad \text{(D×D matrix)}\]</div>
+</section>
+<section id="solving-via-lagrange-multipliers">
+<h2>Solving via Lagrange Multipliers<a class="headerlink" href="#solving-via-lagrange-multipliers" title="Link to this heading">#</a></h2>
+<p>Maximize <span class="math notranslate nohighlight">\(J = u_1^T S u_1\)</span> subject to <span class="math notranslate nohighlight">\(\|u_1\|^2 = 1\)</span> (unit length).</p>
+<p>Form the Lagrangian:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L} = u_1^T S u_1 + \lambda_1(1 - u_1^T u_1)\]</div>
+<p>Setting <span class="math notranslate nohighlight">\(\partial \mathcal{L}/\partial u_1 = 0\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[2Su_1 - 2\lambda_1 u_1 = 0 \implies \boxed{Su_1 = \lambda_1 u_1}\]</div>
+<p><strong>Result:</strong> <span class="math notranslate nohighlight">\(u_1\)</span> is the <strong>eigenvector of <span class="math notranslate nohighlight">\(S\)</span></strong> corresponding to the <strong>largest eigenvalue <span class="math notranslate nohighlight">\(\lambda_1\)</span></strong>.<br />
+The maximum variance achieved is <span class="math notranslate nohighlight">\(J = u_1^T S u_1 = \lambda_1\)</span>.</p>
+</section>
+<section id="finding-additional-principal-components">
+<h2>Finding Additional Principal Components<a class="headerlink" href="#finding-additional-principal-components" title="Link to this heading">#</a></h2>
+<p>To find <span class="math notranslate nohighlight">\(u_2\)</span>, maximize <span class="math notranslate nohighlight">\(u_2^T S u_2\)</span> subject to <span class="math notranslate nohighlight">\(\|u_2\|=1\)</span> <strong>and</strong> <span class="math notranslate nohighlight">\(u_2 \perp u_1\)</span>. This yields <span class="math notranslate nohighlight">\(Su_2 = \lambda_2 u_2\)</span>, i.e., <span class="math notranslate nohighlight">\(u_2\)</span> is the eigenvector of <span class="math notranslate nohighlight">\(S\)</span> with the second largest eigenvalue.</p>
+<p>Continuing, we collect all eigenvectors:</p>
+<div class="math notranslate nohighlight">
+\[U = [u_1 \; u_2 \; \cdots \; u_D] \quad \implies \quad U^T S U = \Lambda\]</div>
+<p>where <span class="math notranslate nohighlight">\(\Lambda\)</span> is the diagonal matrix of eigenvalues <span class="math notranslate nohighlight">\(\lambda_1 \geq \lambda_2 \geq \cdots \geq \lambda_D\)</span>.</p>
+</section>
+<section id="change-of-basis-projection">
+<h2>Change of Basis / Projection<a class="headerlink" href="#change-of-basis-projection" title="Link to this heading">#</a></h2>
+<p>The data in PC coordinates is:</p>
+<div class="math notranslate nohighlight">
+\[\boxed{Y = U^T X}\]</div>
+<p>Here <span class="math notranslate nohighlight">\(X\)</span> is <span class="math notranslate nohighlight">\(D \times N\)</span> (one sample per column) and has been centered, meaning <span class="math notranslate nohighlight">\(\bar{x}\)</span> has been subtracted from every column.</p>
+<p>🚩 <strong>Common mistake:</strong> skipping the centering step. <span class="math notranslate nohighlight">\(U^TX\)</span> still runs, but the scores are shifted, and an SVD of uncentered data gives a first component that points toward the mean instead of along the direction of greatest variance.</p>
+<p>Because eigenvectors of a symmetric matrix are orthonormal (<span class="math notranslate nohighlight">\(U^{-1} = U^T\)</span>), this is a special, computationally convenient change of basis.</p>
+<p>To reduce to <span class="math notranslate nohighlight">\(P &lt; D\)</span> dimensions, keep only the first <span class="math notranslate nohighlight">\(P\)</span> columns of <span class="math notranslate nohighlight">\(U\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\tilde{x}_n = U_P^T (x_n - \bar{x}) \quad \text{where } U_P \text{ is } D \times P\]</div>
+</section>
+<section id="pca-as-minimum-reconstruction-error">
+<h2>PCA as Minimum Reconstruction Error<a class="headerlink" href="#pca-as-minimum-reconstruction-error" title="Link to this heading">#</a></h2>
+<p>The variance-maximization derivation above has a dual interpretation: PCA also finds the rank-<span class="math notranslate nohighlight">\(P\)</span> subspace that <strong>minimizes reconstruction error</strong>.</p>
+<p>Project the (centered) data onto the top-<span class="math notranslate nohighlight">\(P\)</span> eigenvectors and back:</p>
+<div class="math notranslate nohighlight">
+\[\hat{X} = U_P U_P^T X\]</div>
+<p><span class="math notranslate nohighlight">\(U_P U_P^T\)</span> is the orthogonal projection matrix onto the PC subspace. The reconstruction error is what falls outside that subspace:</p>
+<div class="math notranslate nohighlight">
+\[\|X - U_P U_P^T X\|_F^2\]</div>
+<p>PCA minimizes this over all rank-<span class="math notranslate nohighlight">\(P\)</span> projections. The two problems — maximize projected variance, minimize reconstruction error — have the same solution.</p>
+<p><strong>SVD unifies both views.</strong> With our convention that <span class="math notranslate nohighlight">\(X\)</span> is <span class="math notranslate nohighlight">\(D \times N\)</span> (samples in columns), the sample covariance is <span class="math notranslate nohighlight">\(S = XX^T/N\)</span>, and the <strong>left</strong> singular vectors <span class="math notranslate nohighlight">\(u_j\)</span> of the centered <span class="math notranslate nohighlight">\(X\)</span> are identical to the eigenvectors of <span class="math notranslate nohighlight">\(S\)</span>, with eigenvalues <span class="math notranslate nohighlight">\(\lambda_j = d_j^2/N\)</span>. (If one instead stacks samples in rows, <span class="math notranslate nohighlight">\(X\)</span> becomes <span class="math notranslate nohighlight">\(N \times D\)</span>, <span class="math notranslate nohighlight">\(S = X^TX/N\)</span>, and the <strong>right</strong> singular vectors play this role — the math is the same, only the orientation flips.) In practice, the SVD of <span class="math notranslate nohighlight">\(X\)</span> is preferred numerically (more stable than forming <span class="math notranslate nohighlight">\(XX^T\)</span> explicitly).</p>
+</section>
+<section id="scree-plot-choosing-p">
+<h2>Scree Plot — Choosing P<a class="headerlink" href="#scree-plot-choosing-p" title="Link to this heading">#</a></h2>
+<p>Plot the eigenvalues <span class="math notranslate nohighlight">\(\lambda_i\)</span> sorted in decreasing order (variance captured per PC vs. index).</p>
+<p><img alt="Bar chart of eigenvalues in decreasing order with an elbow after the third component" src="../_images/scree.png" /></p>
+<p><strong>Figure:</strong> Scree plot for simulated 10-dimensional data built from 3 latent dimensions plus noise. The elbow comes after PC3, and the remaining eigenvalues are small and nearly equal.</p>
+<ul class="simple">
+<li><p>A sharp “elbow” indicates where signal ends and noise begins.</p></li>
+<li><p>PCs past the elbow have roughly equal, small eigenvalues — these capture noise.</p></li>
+<li><p>Choose <span class="math notranslate nohighlight">\(P\)</span> at the elbow.</p></li>
+</ul>
+<p><strong>Quantitative criterion — proportion of variance explained:</strong></p>
+<div class="math notranslate nohighlight">
+\[\text{PVE}(P) = \frac{\sum_{j=1}^{P} \lambda_j}{\sum_{j=1}^{D} \lambda_j}\]</div>
+<p>A common rule of thumb is to retain enough PCs to explain 90–95% of total variance. PVE is complementary to the scree plot: the elbow identifies a qualitative break, while PVE gives a concrete number to report.</p>
+</section>
+<section id="pca-vs-lda">
+<h2>PCA vs. LDA<a class="headerlink" href="#pca-vs-lda" title="Link to this heading">#</a></h2>
+<p>PCA finds directions of maximum overall variance, ignoring any class labels. If the direction that separates two classes happens to have low variance, PCA can discard it: the result may still be useful for visualization but not for classification. LDA (<a class="reference external" href="https://depasquale-lab.github.io/BE559/lectures/Lecture4.3.html">Lecture 4.3</a>) is supervised and explicitly uses class labels to find discriminative directions.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./lectures"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="Lecture4.1.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Lecture 4.1: Introduction to Dimensionality Reduction</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="Lecture4.3.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Lecture 4.3: Linear Discriminant Analysis</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-the-optimization">Setting Up the Optimization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-via-lagrange-multipliers">Solving via Lagrange Multipliers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-additional-principal-components">Finding Additional Principal Components</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#change-of-basis-projection">Change of Basis / Projection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pca-as-minimum-reconstruction-error">PCA as Minimum Reconstruction Error</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scree-plot-choosing-p">Scree Plot — Choosing P</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pca-vs-lda">PCA vs. LDA</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Brian DePasquale, Michael Economo
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

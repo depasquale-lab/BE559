@@ -1,7 +1,7 @@
 # Module 2: Regression and model fitting
 
 ```{note}
-Lecture notes for this module are not yet posted.
+Lecture notes and homework are listed in the sidebar and below.
 ```
 
 ## Topics
@@ -11,3 +11,6 @@ Lecture notes for this module are not yet posted.
 - Linear and logistic regression
 - Regularization and Bayes' rule
 - Model validation, AIC, cross-validation
+
+```{tableofcontents}
+```
