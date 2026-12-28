@@ -12,7 +12,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Ellipse
+from matplotlib.patches import Circle, Ellipse, FancyBboxPatch, Rectangle
 from scipy.stats import multivariate_normal
 
 HERE = Path(__file__).parent
@@ -62,6 +62,46 @@ def cov_ellipse(ax, mean, cov, color, n_sd=2, **kw):
 
 def sigmoid(z):
     return 1 / (1 + np.exp(-z))
+
+
+def canvas(w, h, xlim, ylim, ncols=1):
+    """Blank axes with equal scaling, for diagrams."""
+    fig, axs = plt.subplots(1, ncols, figsize=(w, h))
+    for ax in np.atleast_1d(axs):
+        ax.set(xlim=xlim, ylim=ylim, aspect="equal")
+        ax.axis("off")
+    return fig, axs
+
+
+def node(ax, x, y, label="", r=0.3, color=INK, fill="white", fs=13):
+    ax.add_patch(Circle((x, y), r, facecolor=fill, edgecolor=color, lw=1.8, zorder=3))
+    ax.text(x, y, label, ha="center", va="center", fontsize=fs, zorder=4)
+
+
+def arrow(ax, a, b, r=0.3, color=GRAY, lw=1.4, **kw):
+    """Arrow between two nodes of radius r, stopping at their edges."""
+    a, b = np.array(a, float), np.array(b, float)
+    u = (b - a) / np.linalg.norm(b - a)
+    ax.annotate("", b - u * r, a + u * r, arrowprops=dict(arrowstyle="-|>", color=color, lw=lw, shrinkA=0, shrinkB=0, **kw))
+
+
+def layer(n, x, gap=0.9):
+    return [(x, y) for y in gap * (np.arange(n)[::-1] - (n - 1) / 2)]
+
+
+def connect(ax, left, right, r=0.3, **kw):
+    for a in left:
+        for b in right:
+            arrow(ax, a, b, r=r, **{"lw": 0.9, **kw})
+
+
+def grid(ax, x0, y0, values, fmt="{}", shade=None, color=INK, size=0.7, fs=12):
+    """Matrix drawn as cells. (x0, y0) is the top left corner; shade is a boolean mask."""
+    for i, row in enumerate(np.atleast_2d(values)):
+        for j, v in enumerate(row):
+            fc = "#cfe3fa" if shade is not None and shade[i][j] else "white"
+            ax.add_patch(Rectangle((x0 + j * size, y0 - (i + 1) * size), size, size, facecolor=fc, edgecolor=color, lw=1))
+            ax.text(x0 + (j + 0.5) * size, y0 - (i + 0.5) * size, fmt.format(v), ha="center", va="center", fontsize=fs)
 
 
 # ---------- Module 2 ----------
@@ -236,6 +276,111 @@ def logistic():
     save(fig, "logistic")
 
 
+def regression_network():
+    fig, ax = canvas(5.2, 3.4, (-0.9, 5), (-2, 2))
+    ins = [(0, 1.5), (0, 0.5), (0, -1.5)]
+    for (x, y), t, w in zip(ins, ["$x_1$", "$x_2$", "$x_P$"], ["$w_1$", "$w_2$", "$w_P$"]):
+        node(ax, x, y, t)
+        arrow(ax, (x, y), (3, 0), r=0.33)
+        ax.text(1.25, y * 0.58 + (0.17 if y > 0 else -0.42), w, color=BLUE, fontsize=13)
+    ax.text(0, -0.5, r"$\vdots$", ha="center", va="center", fontsize=16)
+    node(ax, 3, 0, r"$\Sigma$", color=BLUE)
+    arrow(ax, (3, 0), (4.3, 0)), ax.text(4.15, 0, r"$\hat{y}$", va="center", fontsize=15)
+    save(fig, "regression_network")
+
+
+def gd_contours():
+    A, best = np.array([[1.0, 0.45], [0.45, 0.7]]), np.array([1.0, 0.8])
+    J = lambda w: 0.5 * np.einsum("...i,ij,...j", w - best, A, w - best)
+    g = np.stack(np.meshgrid(np.linspace(-3, 4, 200), np.linspace(-3, 4, 200)), -1)
+    path = [np.array([-2.3, 3.2])]
+    for _ in range(25):
+        path.append(path[-1] - 0.45 * A @ (path[-1] - best))
+    path = np.array(path)
+    fig, ax = plt.subplots(figsize=(4.8, 4.2))
+    ax.contour(g[..., 0], g[..., 1], J(g), levels=[0.1, 0.4, 1, 2, 3.5, 5.5, 8], colors=GRAY, linewidths=1.2)
+    ax.plot(*path.T, "o-", color=BLUE, ms=5, lw=1.2)
+    ax.plot(*best, "*", color=ORANGE, ms=15, zorder=4)
+    ax.annotate("start", path[0], xytext=(8, 4), textcoords="offset points")
+    ax.annotate("minimum", best, xytext=(10, -14), textcoords="offset points")
+    ax.set(xlabel="$w_1$", ylabel="$w_2$", aspect="equal")
+    save(fig, "gd_contours")
+
+
+def _penalty_panel(ax, best, lam, pen, w_star, title):
+    ws = np.linspace(-2.2, 4.6, 601)
+    loss, penalty = 0.5 * (ws - best) ** 2, lam * pen(ws)
+    ax.plot(ws, loss, color=GRAY, label="loss")
+    ax.plot(ws, penalty, "--", color=ORANGE, label="penalty")
+    ax.plot(ws, loss + penalty, color=BLUE, label="loss + penalty")
+    ax.plot(best, 0, "o", color=GRAY, ms=8, zorder=4)
+    ax.plot(w_star, 0.5 * (w_star - best) ** 2 + lam * pen(w_star), "o", color=BLUE, ms=8, zorder=4)
+    ax.set(title=title, xlabel="$w$", ylim=(-0.2, 6))
+
+
+def ridge_penalty():
+    fig, axs = plt.subplots(1, 2, figsize=(9, 3.5), sharey=True)
+    for ax, lam in zip(axs, [0.5, 2]):
+        _penalty_panel(ax, 3, lam, lambda w: w ** 2 / 2, 3 / (1 + lam), rf"$\lambda = {lam}$: minimum at $w = {3 / (1 + lam):.0f}$")
+    axs[0].legend(fontsize=10, loc="upper center")
+    save(fig, "ridge_penalty")
+
+
+def lasso_penalty():
+    fig, axs = plt.subplots(1, 2, figsize=(9, 3.5), sharey=True)
+    lam = 1.5
+    _penalty_panel(axs[0], 1, lam, lambda w: w ** 2 / 2, 1 / (1 + lam), "Ridge: minimum near 0, at $w = 0.4$")
+    _penalty_panel(axs[1], 1, lam, np.abs, max(1 - lam, 0), "LASSO: minimum exactly at $w = 0$")
+    for ax in axs:
+        ax.set(xlim=(-2, 3), ylim=(-0.2, 4.5))
+    axs[0].legend(fontsize=10, loc="upper center")
+    save(fig, "lasso_penalty")
+
+
+def gaussian_noise():
+    rng = np.random.default_rng(1)
+    line = lambda x: 0.5 + 0.6 * x
+    sd, x = 0.45, rng.uniform(0, 6, 60)
+    fig, ax = plt.subplots(figsize=(6.4, 3.8))
+    ax.plot([0, 6.6], [line(0), line(6.6)], color=BLUE)
+    ax.plot(x, line(x) + rng.normal(0, sd, 60), "o", color=INK, ms=4, alpha=0.6)
+    e = np.linspace(-3 * sd, 3 * sd, 100)
+    for x0 in [1, 3, 5]:
+        ax.plot([x0, x0], [line(x0) - 3 * sd, line(x0) + 3 * sd], color=ORANGE, lw=1)
+        ax.fill_betweenx(line(x0) + e, x0, x0 + 0.75 * np.exp(-e ** 2 / (2 * sd ** 2)), color=ORANGE, alpha=0.35, lw=0)
+        ax.plot(x0 + 0.75 * np.exp(-e ** 2 / (2 * sd ** 2)), line(x0) + e, color=ORANGE, lw=1.5)
+    ax.text(6.65, line(6.6), r"$\hat{y}$", color=BLUE, va="center", fontsize=14)
+    ax.annotate(r"$\mathcal{N}(\hat{y}_i, \sigma^2)$", (5.5, line(5) - 0.45), xytext=(5.3, 1.3), color=ORANGE, fontsize=13,
+                arrowprops=dict(arrowstyle="-", color=ORANGE, lw=1))
+    ax.set(xlabel="$x$", ylabel="$y$", xlim=(0, 7))
+    save(fig, "gaussian_noise")
+
+
+def concave():
+    w = np.linspace(-3, 3, 600)
+    fig, axs = plt.subplots(1, 2, figsize=(9, 3.4))
+    g = lambda w: 4 - 0.5 * w ** 2
+    bumps = lambda w: 3.2 * np.exp(-(w + 1.4) ** 2 / 0.7) + 4 * np.exp(-(w - 1.3) ** 2 / 0.9)
+    axs[0].plot(w, g(w), color=BLUE)
+    a, b = -2.2, 1.0
+    axs[0].plot([a, b], [g(a), g(b)], "o--", color=ORANGE, ms=7, lw=1.5)
+    axs[0].text(0, 0.9, "line between two points\nstays below the curve", color=ORANGE, fontsize=10, ha="center")
+    axs[0].plot(0, 4, "*", color=INK, ms=14), axs[0].text(0, 4.25, "one maximum", ha="center")
+    axs[1].plot(w, bumps(w), color=BLUE)
+    for start, dx in [(-2.5, -1), (0.2, 1)]:  # gradient ascent from two starting points
+        path = [start]
+        for _ in range(60):
+            path.append(path[-1] + 0.05 * (bumps(path[-1] + 1e-5) - bumps(path[-1] - 1e-5)) / 2e-5)
+        path = np.array(path)
+        axs[1].plot(path, bumps(path), "o-", color=ORANGE, ms=4, lw=1)
+    axs[1].text(-1.4, 3.45, "stuck here", ha="center"), axs[1].text(1.3, 4.25, "best", ha="center")
+    axs[0].set(title="Concave", ylim=(-0.6, 5)), axs[1].set(title="Not concave", ylim=(-0.6, 5))
+    for ax in axs:
+        ax.set(xlabel="$w$", yticks=[])
+    axs[0].set_ylabel(r"$\log L(w)$")
+    save(fig, "concave")
+
+
 # ---------- Module 3 ----------
 def knn_boundaries():
     rng = np.random.default_rng(2)
@@ -261,6 +406,60 @@ def knn_boundaries():
 
 
 # ---------- Module 4 ----------
+def model_grid():
+    rng = np.random.default_rng(2)
+    a, b = rng.normal([-1.2, -0.8], 0.45, (25, 2)), rng.normal([1.2, 0.8], 0.45, (25, 2))
+    x = np.linspace(-2, 2, 30)
+    y = 0.7 * x + rng.normal(0, 0.25, 30)
+    fig, axs = plt.subplots(2, 2, figsize=(7.4, 6.2))
+    axs[0, 0].plot(*a.T, "o", color=BLUE, ms=5), axs[0, 0].plot(*b.T, "s", color=ORANGE, ms=5)
+    axs[0, 0].plot([-1.6, 1.6], [2.2, -2.2], color=INK, lw=1.5)
+    axs[0, 1].plot(*np.vstack([a, b]).T, "o", color=INK, ms=5)
+    for m, c in [((-1.2, -0.8), BLUE), ((1.2, 0.8), ORANGE)]:
+        cov_ellipse(axs[0, 1], m, 0.28 * np.eye(2), c, n_sd=2.2, ls="--")
+    axs[1, 0].plot(x, y, "o", color=INK, ms=5), axs[1, 0].plot(x, 0.7 * x, color=BLUE)
+    axs[1, 1].plot(x, y, "o", color=INK, ms=5)
+    u = np.linalg.eigh(np.cov(x, y))[1][:, 1]
+    u = u * np.sign(u[0])
+    for v, n in [(u * 2.3, r"$\tilde{x}_1$"), (np.array([-u[1], u[0]]) * 1.3, r"$\tilde{x}_2$")]:
+        axs[1, 1].annotate("", v, (0, 0), arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=2.5))
+        axs[1, 1].text(*(v * 1.12), n, color=BLUE, fontsize=14, ha="center", va="center")
+    for ax, t, yl in zip(axs.flat, ["Classification (Module 3)", "Clustering (Module 3)", "Regression (Module 2)", "Dimensionality reduction (Module 4)"],
+                         ["$x_2$", "$x_2$", "$y$", "$x_2$"]):
+        ax.set(title=t, xlabel="$x$" if yl == "$y$" else "$x_1$", ylabel=yl, xlim=(-2.9, 2.9), ylim=(-2.5, 2.5), xticks=[], yticks=[])
+    fig.text(0.29, 1.01, "SUPERVISED", ha="center", weight="bold"), fig.text(0.77, 1.01, "UNSUPERVISED", ha="center", weight="bold")
+    fig.text(-0.03, 0.75, "DISCRETE", rotation=90, va="center", weight="bold"), fig.text(-0.03, 0.26, "CONTINUOUS", rotation=90, va="center", weight="bold")
+    fig.savefig(HERE / "model_grid.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def change_of_basis():
+    rng = np.random.default_rng(4)
+    X = rng.multivariate_normal([0, 0], [[2.2, 1.5], [1.5, 1.5]], 60)
+    X -= X.mean(0)
+    U = np.linalg.eigh(np.cov(X.T))[1][:, ::-1]
+    U = U * np.sign(U[1])  # both PCs point up
+    Y, p = X @ U, np.array([1.0, 2.6])
+    q = p @ U
+    fig, axs = plt.subplots(1, 2, figsize=(9.4, 4.8))
+    for ax, D, pt, names in [(axs[0], X, p, ("$x_1$", "$x_2$")), (axs[1], Y, q, ("PC1", "PC2"))]:
+        ax.plot(*D.T, "o", color=GRAY, ms=4, alpha=0.6)
+        ax.axhline(0, color=GRAY, lw=0.8), ax.axvline(0, color=GRAY, lw=0.8)
+        ax.plot([pt[0], pt[0], 0], [0, pt[1], pt[1]], ":", color=ORANGE, lw=1.8)
+        ax.plot(*pt, "o", color=ORANGE, ms=10, zorder=4)
+        ax.annotate(f"({pt[0]:.1f}, {pt[1]:.1f})", pt, xytext=(9, -14 if pt[1] < 0 else 7), textcoords="offset points", color=INK,
+                    bbox=dict(facecolor="white", edgecolor="none", alpha=0.8, pad=1), zorder=5)
+        ax.set(xlabel=names[0], ylabel=names[1], xlim=(-4.5, 4.5), ylim=(-4, 4), aspect="equal")
+    for k, n in enumerate(["$u_1$", "$u_2$"]):
+        axs[0].annotate("", U[:, k] * 2.6, (0, 0), arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=2.5))
+        axs[0].text(*(U[:, k] * 3), n, color=BLUE, fontsize=14, ha="center", va="center")
+        v = np.eye(2)[k] * 2.6
+        axs[1].annotate("", v, (0, 0), arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=2.5))
+        axs[1].text(*(np.eye(2)[k] * 3.1 + [0, 0.35 * (k == 0)]), n, color=BLUE, fontsize=14, ha="center", va="center")
+    axs[0].set_title("Original coordinates, $x$"), axs[1].set_title("PC coordinates, $y = U^Tx$")
+    save(fig, "change_of_basis")
+
+
 def pca_ellipse():
     rng = np.random.default_rng(0)
     X = rng.multivariate_normal([0, 0], [[3, 1.7], [1.7, 1.5]], 200)
@@ -319,6 +518,72 @@ def pca_vs_lda():
     save(fig, "pca_vs_lda")
 
 
+def scatter_decomposition():
+    rng = np.random.default_rng(7)
+    centers = np.array([[-3, 0.8], [2.4, 2.8], [2.0, -2.2]])
+    groups = [rng.normal(c, 0.6, (14, 2)) for c in centers]
+    M = np.vstack(groups).mean(0)
+    fig, ax = plt.subplots(figsize=(6.2, 4.6))
+    for g, c, m in zip(groups, [GRAY, BLUE, GRAY], "o^s"):
+        ax.plot(*g.T, m, color=c, ms=5, alpha=0.55)
+        ax.plot(*g.mean(0), "X", color=INK, ms=10, zorder=4)
+    Mk = groups[1].mean(0)
+    xn = groups[1][np.argmax((groups[1] - Mk) @ [0.9, -0.5])]
+    for a, b, c in [(M, xn, INK), (M, Mk, BLUE), (Mk, xn, ORANGE)]:
+        ax.annotate("", b, a, arrowprops=dict(arrowstyle="-|>", color=c, lw=2.3, shrinkA=0, shrinkB=2), zorder=5)
+    ax.plot(*M, "*", color=INK, ms=16, zorder=6)
+    ax.text(*(M + [-0.2, -0.45]), "$M$", fontsize=14, ha="right")
+    ax.text(*(Mk + [-0.25, 0.25]), "$M_k$", fontsize=14, ha="right"), ax.text(*(xn + [0.18, -0.1]), "$x_n$", fontsize=14)
+    ax.text(*((M + Mk) / 2 + [-0.2, 0.2]), "between", color=BLUE, ha="right"), ax.text(*((M + xn) / 2 + [0.25, -0.35]), "total")
+    ax.annotate("within", (Mk + xn) / 2, xytext=(26, 26), textcoords="offset points", color=ORANGE, arrowprops=dict(arrowstyle="-", color=ORANGE, lw=0.8))
+    ax.set(xlabel="$x_1$", ylabel="$x_2$", aspect="equal", xticks=[], yticks=[], xlim=(-5, 5))
+    save(fig, "scatter_decomposition")
+
+
+def pitcher_size():
+    rng = np.random.default_rng(5)
+    size = rng.normal(0, 1, 70)
+    height, arm = 188 + 6 * size + rng.normal(0, 1.8, 70), 78 + 3.6 * size + rng.normal(0, 1.2, 70)
+    so = 150 + 28 * size + rng.normal(0, 14, 70)
+    Z = np.column_stack([(height - height.mean()) / height.std(), (arm - arm.mean()) / arm.std()])
+    pc = Z @ np.ones(2) / np.sqrt(2)  # PC1 of two positively correlated z-scored variables
+    fig, axs = plt.subplots(1, 2, figsize=(9, 3.7))
+    axs[0].plot(height, arm, "o", color=INK, ms=5, alpha=0.6)
+    d = np.array([height.std(), arm.std()]) * 2.1
+    c = np.array([height.mean(), arm.mean()])
+    axs[0].annotate("", c + d, c - d, arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=2.5))
+    axs[0].text(*(c + d * [0.45, 0.95]), "PC1: size", color=BLUE, ha="right")
+    axs[1].plot(pc, so, "o", color=INK, ms=5, alpha=0.6)
+    xs = np.array([pc.min(), pc.max()])
+    axs[1].plot(xs, np.polyval(np.polyfit(pc, so, 1), xs), color=ORANGE)
+    axs[0].set(title="Two correlated predictors", xlabel="height (cm)", ylabel="arm length (cm)")
+    axs[1].set(title="Regress on PC1 instead", xlabel="PC1 score (size)", ylabel="strikeouts")
+    save(fig, "pitcher_size")
+
+
+def pls_matrices():
+    fig, ax = canvas(9, 4.6, (-0.9, 11), (-3.5, 3))
+
+    def block(x, y, w, h, name, rows, cols, stripes=None, color=INK):
+        ax.add_patch(Rectangle((x, y - h), w, h, facecolor="white", edgecolor=color, lw=1.8))
+        if stripes:  # shade the first component
+            sw, sh = (w / 3, h) if stripes == "col" else (w, h / 3)
+            ax.add_patch(Rectangle((x, y - sh), sw, sh, facecolor="#cfe3fa", edgecolor=color, lw=1))
+        dx, dy = {"col": (w / 6, 0), "row": (0, -h / 6)}.get(stripes, (0, 0))  # keep the name off the shading
+        ax.text(x + w / 2 + dx, y - h / 2 + dy, name, ha="center", va="center", fontsize=16)
+        ax.text(x + w / 2, y + 0.12, cols, ha="center", va="bottom", color="#666666")
+        ax.text(x - 0.12, y - h / 2, rows, ha="right", va="center", color="#666666")
+
+    block(0, 2.4, 3, 2.3, "$X$", "$N$", "$D$")
+    ax.text(3.7, 1.25, r"$\approx$", fontsize=20, ha="center", va="center")
+    block(4.7, 2.4, 1.1, 2.3, "$Z$", "$N$", "$P$", "col", BLUE), block(6.7, 2.4, 3, 1.1, "$V^T$", "$P$", "$D$", "row", BLUE)
+    block(1.3, -0.9, 0.4, 2.3, "$Y$", "$N$", "$1$")
+    ax.text(3.7, -2.05, r"$\approx$", fontsize=20, ha="center", va="center")
+    block(4.7, -0.9, 1.1, 2.3, "$Z$", "$N$", "$P$", "col", BLUE), block(6.7, -0.9, 0.4, 1.1, r"$\beta$", "$P$", "$1$", "row", BLUE)
+    ax.text(8, -1.45, "The same scores $Z$\npredict both $X$ and $Y$", va="center")
+    save(fig, "pls_matrices")
+
+
 def ridge_vs_pcr():
     d2 = np.array([40, 22, 12, 7, 4, 2, 1, 0.4])
     j = np.arange(1, 9)
@@ -328,6 +593,50 @@ def ridge_vs_pcr():
     ax.set(xlabel="component $j$ (decreasing $d_j^2$)", ylabel="factor applied", ylim=(-0.05, 1.3), yticks=[0, 0.5, 1])
     ax.legend(fontsize=10, loc="upper right")
     save(fig, "ridge_vs_pcr")
+
+
+def ppca_generative():
+    rng = np.random.default_rng(3)
+    mu, w, sd, z = np.array([2.2, 1.8]), np.array([1.1, 0.75]), 0.32, 1.1
+    fig, axs = plt.subplots(1, 3, figsize=(11, 3.6))
+    zs = np.linspace(-3.2, 3.2, 200)
+    pdf = lambda t: np.exp(-t ** 2 / 2) / np.sqrt(2 * np.pi)
+    axs[0].plot(zs, pdf(zs), color=BLUE), axs[0].fill_between(zs, pdf(zs), color=BLUE, alpha=0.12)
+    axs[0].plot([z, z], [0, pdf(z)], color=ORANGE, lw=1.5), axs[0].plot(z, 0, "o", color=ORANGE, ms=9, clip_on=False, zorder=4)
+    axs[0].set(title="1. Draw $z$ from $p(z)$", xlabel="$z$", ylim=(0, 0.45), yticks=[])
+    line = mu + np.outer([-2.1, 2.1], w)
+    for ax in axs[1:]:
+        ax.plot(*line.T, color=GRAY, lw=1.5)
+        ax.set(xlabel="$x_1$", ylabel="$x_2$", xlim=(-1, 5.4), ylim=(-0.7, 4.3), aspect="equal", xticks=[], yticks=[])
+    m = mu + w * z
+    for k in [1, 2]:
+        axs[1].add_patch(Circle(m, k * sd, fill=False, edgecolor=ORANGE, lw=1.5))
+    axs[1].plot(*m, "o", color=ORANGE, ms=8), axs[1].plot(*mu, "o", color=INK, ms=7)
+    axs[1].text(*(mu + [0.12, -0.42]), r"$\mu$", fontsize=14), axs[1].text(*(m + [-0.35, 0.72]), r"$Wz + \mu$", fontsize=13, ha="right", va="center")
+    axs[1].set_title(r"2. Map to $Wz + \mu$, add noise")
+    C = np.outer(w, w) + sd ** 2 * np.eye(2)
+    X = mu + rng.normal(size=(250, 1)) * w + rng.normal(0, sd, (250, 2))
+    axs[2].plot(*X.T, "o", color=INK, ms=3, alpha=0.3)
+    for k in [1, 2]:
+        cov_ellipse(axs[2], mu, C, BLUE, n_sd=k)
+    axs[2].set_title("3. Repeat: $p(x)$ is Gaussian")
+    save(fig, "ppca_generative")
+
+
+def latent_graphs():
+    fig, axs = canvas(10.5, 2.7, (-1.1, 6.7), (-0.6, 2.4), ncols=2)
+    for ax, chain, t in [(axs[0], False, "GMM, PPCA, factor analysis: independent $z_n$"), (axs[1], True, "HMM, linear dynamical system: a chain")]:
+        xs = [0, 1.7, 3.4, 5.6]
+        for x, n in zip(xs, ["1", "2", "3", "N"]):
+            node(ax, x, 1.6, f"$z_{n}$", r=0.37, color=BLUE), node(ax, x, 0, f"$x_{n}$", r=0.37, fill="#e8e8e8")
+            arrow(ax, (x, 1.6), (x, 0), r=0.37, color=INK)
+        ax.text(4.5, 0, r"$\cdots$", ha="center", va="center", fontsize=16), ax.text(4.5, 1.6, r"$\cdots$", ha="center", va="center", fontsize=16)
+        if chain:
+            arrow(ax, (0, 1.6), (1.7, 1.6), r=0.37, color=ORANGE, lw=2), arrow(ax, (1.7, 1.6), (3.4, 1.6), r=0.37, color=ORANGE, lw=2)
+            ax.annotate("", (4.2, 1.6), (3.77, 1.6), arrowprops=dict(arrowstyle="-", color=ORANGE, lw=2, shrinkA=0, shrinkB=0))
+            ax.annotate("", (5.23, 1.6), (4.8, 1.6), arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=2, shrinkA=0, shrinkB=0))
+        ax.set_title(t)
+    save(fig, "latent_graphs")
 
 
 def em_gmm():
@@ -361,6 +670,63 @@ def em_gmm():
 
 
 # ---------- Module 5 ----------
+def perceptron():
+    fig, axs = plt.subplots(1, 2, figsize=(9.6, 3.7), width_ratios=[1.35, 1])
+    ax = axs[0]
+    ax.set(xlim=(-0.5, 7), ylim=(-1.9, 2.1), aspect="equal"), ax.axis("off")
+    for y, n in [(1.2, "1"), (-1.2, "2")]:
+        node(ax, 0, y, f"$x_{n}$", r=0.37), arrow(ax, (0, y), (2.5, 0), r=0.42)
+        ax.text(1.35, y * 0.62 + (0.12 if y > 0 else -0.5), f"$w_{n}$", color=BLUE, fontsize=14)
+    node(ax, 2.5, 0, r"$\Sigma$", r=0.42, color=BLUE, fs=15)
+    arrow(ax, (2.5, 0), (4.5, 0), r=0.42), ax.text(3.45, 0.2, "$w^Tx$", ha="center", fontsize=12)
+    node(ax, 4.5, 0, "", r=0.42, color=ORANGE)
+    ax.plot([4.25, 4.5, 4.5, 4.75], [-0.18, -0.18, 0.18, 0.18], color=ORANGE, lw=2.2, zorder=5)
+    arrow(ax, (4.5, 0), (6.2, 0), r=0.42), ax.text(5.95, 0, r"$\hat{y}$", va="center", fontsize=16)
+    ax.text(2.5, -0.85, "1. sum the\ninputs", ha="center", va="center", fontsize=10), ax.text(4.5, -0.85, "2. apply the\nnonlinearity", ha="center", va="center", fontsize=10)
+    rng = np.random.default_rng(6)
+    a, b = rng.normal([1.1, 1.1], 0.4, (18, 2)), rng.normal([2.9, 2.9], 0.4, (18, 2))
+    axs[1].plot(*a.T, "o", color=BLUE, label=r"$y = -1$"), axs[1].plot(*b.T, "s", color=ORANGE, label=r"$y = +1$")
+    axs[1].plot([0, 2.9], [4, 1.1], "--", color=INK, lw=1.5)
+    axs[1].annotate("", (2.65, 2.65), (2, 2), arrowprops=dict(arrowstyle="-|>", color=INK, lw=2))
+    axs[1].text(2.12, 2.5, "$w$", fontsize=14)
+    axs[1].set(xlabel="$x_1$", ylabel="$x_2$", xlim=(0, 4.2), ylim=(0, 4.2), xticks=[], yticks=[], aspect="equal")
+    axs[1].legend(loc="lower right", fontsize=10, handletextpad=0.2, frameon=True, edgecolor="white")
+    save(fig, "perceptron")
+
+
+def computational_graph():
+    x, y, z = 1.0, np.pi / 2, 1.0
+    a, b = 2 * x, np.sin(y)
+    c = a / b
+    d = c * z
+    e = np.log(1 + d)
+    f = np.tanh(e)
+    local = [2, 1 / b, z, 1 / (1 + d), 1 - f ** 2]  # da/dx, dc/da, dd/dc, de/dd, df/de
+    fig, ax = canvas(11, 3.9, (-0.9, 12.4), (-2.2, 2.3))
+    chain = [(0, "$x$", x), (2.2, "$a = 2x$", a), (4.4, "$c = a/b$", c), (6.6, "$d = cz$", d), (8.8, "$e = \\ln(1+d)$", e), (11.2, "$f = \\tanh(e)$", f)]
+
+    def box(px, py, t, v, color=INK, w=1.7):
+        ax.add_patch(FancyBboxPatch((px - w / 2, py - 0.36), w, 0.72, boxstyle="round,pad=0.02,rounding_size=0.2", facecolor="white", edgecolor=color, lw=1.7, zorder=3))
+        ax.text(px, py + 0.09, t, ha="center", va="center", fontsize=11, zorder=4)
+        ax.text(px, py - 0.2, f"{v:.2f}".rstrip("0").rstrip("."), ha="center", va="center", fontsize=9.5, color=BLUE, zorder=4)
+
+    widths = [0.9, 1.4, 1.4, 1.4, 1.75, 1.75]
+    for (px, t, v), w in zip(chain, widths):
+        box(px, 0, t, v, w=w)
+    names = [r"\partial a}{\partial x", r"\partial c}{\partial a", r"\partial d}{\partial c", r"\partial e}{\partial d", r"\partial f}{\partial e"]
+    for k in range(5):
+        l, r = chain[k][0] + widths[k] / 2, chain[k + 1][0] - widths[k + 1] / 2
+        ax.annotate("", (r, 0.12), (l, 0.12), arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=1.6, shrinkA=0, shrinkB=0))
+        ax.annotate("", (l, -0.62), (r, -0.62), arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=1.6, shrinkA=0, shrinkB=0))
+        ax.text((l + r) / 2, -1.12, r"$\frac{%s}$" % names[k] + f" = {local[k]:.2f}".rstrip("0").rstrip("."), ha="center", va="center", fontsize=12, color="#b34a12")
+    box(4.4, 1.65, "$b = \\sin y$", b, w=1.4), box(2.2, 1.65, "$y$", y, w=0.9), box(6.6, 1.65, "$z$", z, w=0.9)
+    for p, q in [((2.65, 1.65), (3.7, 1.65)), ((4.4, 1.29), (4.4, 0.38)), ((6.6, 1.29), (6.6, 0.38))]:
+        ax.annotate("", q, p, arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=1.6, shrinkA=0, shrinkB=0))
+    ax.text(9.9, 1.6, "forward: values", color=BLUE, ha="center"), ax.text(9.9, 1.15, "backward: local derivatives", color="#b34a12", ha="center")
+    ax.text(5.6, -1.9, r"$\frac{\partial f}{\partial x} = $ " + r" $\times$ ".join(f"{v:.2f}".rstrip("0").rstrip(".") for v in local[::-1]) + f" = {np.prod(local):.2f}", ha="center", va="center", fontsize=13)
+    save(fig, "computational_graph")
+
+
 def _two_classes(ax, zeros, ones):
     ax.plot(*np.array(zeros).T, "o", color=BLUE, ms=13, label="XOR = 0")
     ax.plot(*np.array(ones).T, "s", color=ORANGE, ms=12, label="XOR = 1")
@@ -383,6 +749,115 @@ def xor_hidden():
         ax.annotate(s, xy, xytext=off, textcoords="offset points", fontsize=10)
     ax.set(xlabel="$z_1$ (OR)", ylabel="$z_2$ (NAND)")
     save(fig, "xor_hidden")
+
+
+def mlp():
+    fig, ax = canvas(7.4, 4, (-0.7, 8.2), (-2.3, 2.5))
+    L = [layer(3, 0), layer(4, 2.3), layer(4, 4.6), layer(1, 6.9)]
+    for l, r in zip(L, L[1:]):
+        connect(ax, l, r)
+    for k, (pts, c) in enumerate(zip(L, [INK, BLUE, BLUE, ORANGE])):
+        for i, pt in enumerate(pts):
+            node(ax, *pt, f"$x_{i + 1}$" if k == 0 else "", color=c)
+            if k:
+                t = np.linspace(-1, 1, 40)
+                ax.plot(pt[0] + 0.17 * t, pt[1] + 0.26 * (sigmoid(6 * t) - 0.5), color=c, lw=1.5, zorder=5)
+    arrow(ax, L[3][0], (8, 0)), ax.text(7.8, 0, r"$\hat{y}$", fontsize=16, va="center")
+    for x, t in [(1.15, "$W_1$"), (3.45, "$W_2$"), (5.75, "$W_3$")]:
+        ax.text(x, -2.05, t, ha="center", fontsize=14)
+    for x, t in [(0, "input $x$"), (2.3, "hidden $z_1$"), (4.6, "hidden $z_2$"), (6.9, "output")]:
+        ax.text(x, 2.15, t, ha="center")
+    save(fig, "mlp")
+
+
+def loss_surfaces():
+    def descend(E, w, rate, n):
+        path = [w]
+        for _ in range(n):
+            path.append(path[-1] - rate * (E(path[-1] + 1e-5) - E(path[-1] - 1e-5)) / 2e-5)
+        return np.array(path)
+
+    wavy = lambda w: 0.12 * (w - 1) ** 2 + 0.7 * np.sin(2.4 * w) + 1.2
+    flat = lambda w: 2.6 - 1.4 * sigmoid(3 * (w + 3)) - 1.1 * sigmoid(4 * (w - 2.5)) + 0.5 * np.maximum(w - 3.6, 0) ** 2
+    fig, axs = plt.subplots(1, 3, figsize=(11, 3.3))
+    ws = np.linspace(-4.5, 5, 500)
+    for ax, E, runs, t in [(axs[0], lambda w: 0.13 * w ** 2 + 0.2, [(-4, 0.9, 25)], "Convex: one minimum"),
+                           (axs[1], wavy, [(-4.2, 0.06, 40), (2.7, 0.06, 40)], "Local minima"),
+                           (axs[2], flat, [(-3.9, 0.12, 40)], "Plateau: gradient near 0")]:
+        ax.plot(ws, E(ws), color=GRAY)
+        for start, rate, n in runs:
+            path = descend(E, start, rate, n)
+            ax.plot(path, E(path), "o-", color=BLUE, ms=4, lw=1)
+            ax.plot(path[-1], E(path[-1]), "o", color=ORANGE, ms=9, zorder=4)
+        ax.set(title=t, xlabel="$w$", yticks=[])
+    axs[0].set_ylabel("$E(w)$")
+    save(fig, "loss_surfaces")
+
+
+def convolution():
+    img = np.tile([0, 0, 1, 1, 1], (5, 1))
+    filt = np.tile([-1, 0, 1], (3, 1))
+    out = np.array([[(img[i:i + 3, j:j + 3] * filt).sum() for j in range(3)] for i in range(3)])
+    fig, ax = canvas(9.4, 3.6, (-0.2, 11.6), (-4.1, 0.7))
+    m = np.zeros((5, 5), bool)
+    m[:3, :3] = True
+    grid(ax, 0, 0, img, shade=m), grid(ax, 4.9, -0.7, filt, color=ORANGE), grid(ax, 8.6, -0.7, out, shade=np.eye(3)[[0]].T @ np.eye(3)[[0]] > 0, color=BLUE)
+    ax.text(4.2, -1.75, "$*$", fontsize=22, ha="center", va="center"), ax.text(7.8, -1.75, "$=$", fontsize=20, ha="center", va="center")
+    ax.text(1.75, 0.2, "image", ha="center"), ax.text(5.95, -0.5, "filter $W$", ha="center"), ax.text(9.65, -0.5, "feature map", ha="center")
+    ax.text(7.4, -3.55, f"shaded patch: weighted sum = {out[0, 0]}", ha="center", color="#666666")
+    save(fig, "convolution")
+
+
+def pooling():
+    fig, axs = canvas(9.4, 2.9, (-0.2, 6.2), (-3, 0.6), ncols=2)
+    for ax, (r, c), t in [(axs[0], (0, 0), "original"), (axs[1], (1, 1), "feature shifted by one pixel")]:
+        fmap = np.zeros((4, 4), int)
+        fmap[r, c] = 9
+        fmap[3, 2] = 4
+        m = np.zeros((4, 4), bool)
+        m[:2, :2] = True
+        pooled = fmap.reshape(2, 2, 2, 2).max((1, 3))
+        grid(ax, 0, 0, fmap, shade=m), grid(ax, 4.4, -0.7, pooled, shade=[[True, False], [False, False]], color=BLUE)
+        ax.annotate("", (4.2, -1.4), (3, -1.4), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.5)), ax.text(3.6, -1.2, "max", ha="center")
+        ax.set_title(t)
+    save(fig, "pooling")
+
+
+def autoencoder():
+    fig, ax = canvas(7.6, 4.2, (-0.9, 8.9), (-2.9, 2.8))
+    L = [layer(5, 0), layer(3, 2), layer(2, 4), layer(3, 6), layer(5, 8)]
+    for l, r in zip(L, L[1:]):
+        connect(ax, l, r)
+    for pts, c in zip(L, [INK, BLUE, ORANGE, BLUE, INK]):
+        for pt in pts:
+            node(ax, *pt, color=c)
+    for x, t in [(0, "input $x$"), (4, "bottleneck $z$"), (8, r"reconstruction $\hat{x}$")]:
+        ax.text(x, 2.4, t, ha="center")
+    for a, b, t in [(-0.2, 3.5, "encoder"), (4.5, 8.2, "decoder")]:
+        ax.plot([a, a, b, b], [-2.25, -2.35, -2.35, -2.25], color=GRAY, lw=1.3), ax.text((a + b) / 2, -2.7, t, ha="center")
+    save(fig, "autoencoder")
+
+
+def rnn_unrolled():
+    fig, ax = canvas(9.6, 3.6, (-1.3, 11.3), (-2.1, 2.2))
+    R = 0.42
+
+    def column(x, n):
+        node(ax, x, -1.5, f"$x_{n}$", r=R), node(ax, x, 0, f"$h_{n}$", r=R, color=BLUE), node(ax, x, 1.5, f"$z_{n}$", r=R, color=ORANGE)
+        arrow(ax, (x, -1.5), (x, 0), r=R, color=INK), arrow(ax, (x, 0), (x, 1.5), r=R, color=INK)
+        ax.text(x + 0.1, -0.8, "$W_x$", fontsize=11), ax.text(x + 0.1, 0.7, "$W_o$", fontsize=11)
+
+    column(0, "t")
+    ax.annotate("", (-0.3, 0.3), (-0.3, -0.3), arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=1.6, connectionstyle="arc3,rad=-1.6", shrinkA=0, shrinkB=0))
+    ax.text(-1.2, 0.42, "$W_h$", fontsize=11, color=BLUE, ha="center")
+    ax.annotate("", (3.1, 0), (1.3, 0), arrowprops=dict(arrowstyle="-|>", color=GRAY, lw=2.5)), ax.text(2.2, 0.2, "unroll", ha="center")
+    xs = [4.2, 6.2, 8.2]
+    for x, n in zip(xs, "123"):
+        column(x, n)
+    for p in xs:
+        arrow(ax, (p, 0), (p + 2, 0), r=R, color=BLUE, lw=1.8), ax.text(p + 1, 0.15, "$W_h$", fontsize=11, color=BLUE, ha="center")
+    ax.text(10.2, 0, r"$\cdots$", fontsize=18, ha="center", va="center")
+    save(fig, "rnn_unrolled")
 
 
 def sigmoid_bumps():
@@ -422,7 +897,11 @@ def activation_derivatives():
 
 ALL = [poly_three_points, gradient_descent, under_over_fit, ridge_lambda, cross_validation, priors,
        ridge_lasso_paths, lq_balls, binary_data, logistic, knn_boundaries, pca_ellipse, scree,
-       pca_vs_lda, ridge_vs_pcr, em_gmm, xor, xor_hidden, sigmoid_bumps, activation_derivatives]
+       pca_vs_lda, ridge_vs_pcr, em_gmm, xor, xor_hidden, sigmoid_bumps, activation_derivatives,
+       regression_network, gd_contours, ridge_penalty, lasso_penalty, gaussian_noise, concave,
+       model_grid, change_of_basis, scatter_decomposition, pitcher_size, pls_matrices, ppca_generative,
+       latent_graphs, perceptron, computational_graph, mlp, loss_surfaces, convolution, pooling,
+       autoencoder, rnn_unrolled]
 
 if __name__ == "__main__":
     wanted = sys.argv[1:]

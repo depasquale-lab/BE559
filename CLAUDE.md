@@ -81,6 +81,8 @@ That branch was merged in December 2026. After it, on branch `spring-2027-syllab
 - Updated the syllabus for Spring 2027. The schedule now appears only there. Lecture 1.1a links to it.
 - Added review questions for Modules 4 and 5 (`modules/moduleN_review.md`). Their answers are private and must not be added.
 
+On branch `slide-drawings`: added 21 figures to Modules 2, 4, and 5, redrawn from the handwritten slides with `make_figures.py`.
+
 Check `git log` and the PR list to see whether the latest branch has been merged.
 
 ### Corrections made to the source material
@@ -93,6 +95,7 @@ The pages differ from the original slides and notes here, on purpose. Please fix
 - **4.5:** the ridge objective has $\frac{1}{2}$ on the squared error, to match its solution.
 - **4.7:** the GMM covariance update uses the *new* mean. The prior on $\Sigma_k$ is inverse-Wishart. PPCA has a closed-form solution, so it is no longer listed as intractable.
 - **5.1:** the perceptron is dated 1958, and claims about AlexNet's GPU and how long backpropagation went unused were softened.
+- **5.1:** in the computational graph example, the derivative of $\tanh(e)$ is $1 - \tanh^2(e)$. The slide has $1 + \tanh(e)$.
 - **5.2:** in more than one dimension, a single hidden unit makes a step along one direction, not a localized bump.
 - **5.3:** the LSTM paper is 1997. VGG16's 92% is top-5 accuracy. The CNN and MLP parameter comparison was redone.
 
@@ -105,5 +108,4 @@ Each Module 2 and Module 4 lecture starts with a **Reading** list of section num
 - **Syllabus:** `appendix/syllabus.md` is for Spring 2027. Lecture and homework dates were checked against BU's academic calendar. Still to confirm: recitation and programming help times and rooms (carried over from 2026; the lecture time and room are from the registrar), the final exam slot (May 4, 3–5pm is based on the 2026 exam schedule, because BU has not published 2027), the TA's email, and a due date for Homework 5 (never listed). The draft in Drive still has 2026 headings and due dates.
 - **Lecture 3.2** writes the logistic function as $\sigma(-y)$ but defines $P(C_1 \mid x) = 1/(1+e^{-a})$, which is $\sigma(a)$ in the usual notation. Lecture 3.3 writes it out in full to avoid the clash.
 - **Homework 4.3** has two sections labeled "Part 5" (as in the original).
-- **Drawings in the Module 2, 4, and 5 slides:** some are not in the notes yet, as figures or in words. Main ones: the ridge penalty and loss curves against $w$ (2.2, 2.4), Gaussian noise around the regression line (2.3), concave and non-concave log-likelihoods (2.5), the supervised/unsupervised model grid (4.1), change of basis (4.2–4.3), the PPCA generative picture (4.6), HMM and LDS graphs (4.7), the network and computational graph (5.1), and convolution, pooling, autoencoder, and RNN diagrams (5.3).
 - **Figures in Modules 1 and 3:** most are descriptions in words. They could be drawn with `make_figures.py`.

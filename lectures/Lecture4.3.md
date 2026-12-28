@@ -52,6 +52,10 @@ where:
 - $S_W = \sum_k \sum_{n \in C_k} (x_n - M_k)(x_n - M_k)^T$ — within-class (easy to compute)
 - $S_B = S_T - S_W = \sum_k N_k(M_k - M)(M_k - M)^T$ — between-class
 
+![Three clusters with arrows from the grand mean to a point, from the grand mean to its class mean, and from the class mean to the point](figures/scatter_decomposition.png)
+
+**Figure:** For one data point, the vector from the grand mean $M$ to $x_n$ (total) is the vector from $M$ to the class mean $M_k$ (between) plus the vector from $M_k$ to $x_n$ (within). When we sum the outer products over all points, the cross terms cancel, which leaves $S_T = S_B + S_W$.
+
 **Intuition:** $J(W)$ is large when:
 - Between-class covariance $S_B$ is large (means are spread out)
 - Within-class covariance $S_W$ is small (each class is tight)

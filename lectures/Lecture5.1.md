@@ -22,6 +22,10 @@ $$\hat{y} = f(w^T x), \quad f(z) = \text{sign}(z) = \begin{cases} +1 & w^T x > 0
 
 By convention $y = +1$ for one class and $y = -1$ for the other. The decision boundary $w^T x = 0$ is a hyperplane.
 
+![Left, two inputs summed and passed through a step function; right, two classes separated by a line perpendicular to the weight vector](figures/perceptron.png)
+
+**Figure:** Left: a perceptron sums its weighted inputs, then applies a step. Right: simulated data from two classes. The boundary is perpendicular to $w$, which points toward the $+1$ class. (This boundary does not pass through the origin, so it needs a bias term, or a constant input of 1.)
+
 **Perceptron learning rule.** For each misclassified point $(x_n, y_n)$:
 
 $$w_{t+1} = w_t + \eta\, x_n y_n$$
@@ -70,6 +74,10 @@ PyTorch's three "special" features:
 
 1. **Forward pass:** evaluate the function, saving every intermediate value.
 2. **Backward pass:** apply the chain rule node-by-node, multiplying local gradients in reverse order. Saved forward values get reused — no re-evaluation needed.
+
+![Computational graph from x to f through five steps, with values above and local derivatives below](figures/computational_graph.png)
+
+**Figure:** The graph of $f = \tanh\!\left(\ln\left[1 + \frac{2xz}{\sin y}\right]\right)$ at $x = 1$, $y = \pi/2$, $z = 1$. The forward pass (blue) stores the value at each node. The backward pass (orange) multiplies the local derivatives to give $\partial f/\partial x$.
 
 The cost of one full gradient is a small constant multiple of one forward evaluation, regardless of how many parameters there are.
 
