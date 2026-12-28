@@ -1,6 +1,6 @@
 # Welcome to BE 559
 
-*Foundations of Biomedical Data Science and Machine Learning* (Boston University, Spring 2026).
+*Foundations of Biomedical Data Science and Machine Learning* (Boston University, Spring 2027).
 
 This site collects the course's lecture notes and homework problem statements, organized by module.
 

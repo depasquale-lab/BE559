@@ -34,26 +34,9 @@ Phrases emphasized (highlighted) on the slides:
 | Module 4 - Dimensionality reduction | Linear algebra review (bases, eigendecomposition, etc.); Principal components analysis; LDA (higher dimensional); Revisiting expectation maximization; Factor analysis; Advanced methods |
 | Module 5 - Neural networks | Gradient descent/re-introduce optimization; Automatic differentiation; Backpropagation algorithm; Programming neural networks; Neural network loss functions and information theory |
 
-### Tentative course schedule (Spring 2026)
+### Course schedule
 
-| Week | Date | Tues lecture | Thurs lecture | Notes | Lecturer |
-|---|---|---|---|---|---|
-| Week 1 | 1/20, 1/22 | 1.1 | 1.2 | | Mike |
-| Week 2 | 1/27, 1/29 | 1.3 | 1.4 | | Mike |
-| Week 3 | 2/3, 2/5 | 1.5 | 1.6 | | Mike |
-| Week 4 | 2/10, 2/13 | 2.1 | 2.2 | 2/10: HW1 due @ noon | Brian |
-| Week 5 | 2/19 | — | 2.3 | | Brian |
-| Week 6 | 2/24, 2/26 | 2.4 | 2.5 | | Brian |
-| Week 7 | 3/3, 3/5 | 3.1 | 3.2 | 3/3: HW2 due @ noon | Mike |
-| Week 8 | | | | Spring Break | |
-| Week 9 | 3/17, 3/19 | 3.3 | 3.4 | | Mike |
-| Week 10 | 3/24, 3/26 | 3.5 | 4.1 | | Mike/Brian |
-| Week 11 | 3/31, 4/2 | 4.2 | 4.3 | 3/31: HW3 due @ noon | Brian |
-| Week 12 | 4/7, 4/9 | 4.4 | 4.5 | | Brian |
-| Week 13 | 4/14, 4/16 | 4.6 | 4.7 | | Brian |
-| Week 14 | 4/21, 4/23 | 5.1 | 5.2 | 4/21: HW4 due @ noon | Brian |
-| Week 15 | 4/28, 4/30 | 5.3 | review | | Brian |
-| Week 16 | 5/5 | Final Exam (3-5pm) | | | |
+See the [schedule in the syllabus](https://depasquale-lab.github.io/BE559/appendix/syllabus.html#tentative-course-schedule).
 
 ## How is the course going to work?
 
