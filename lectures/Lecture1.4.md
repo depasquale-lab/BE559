@@ -78,8 +78,8 @@ $$\sigma^2 = \frac{1}{N}\sum (x_i - \mu)^2$$
 
 $$s^2 = \frac{1}{N-1}\sum (x_i - \bar{x})^2$$
 
-- The squared deviation of the data from the sample mean will always be less than (or equal to) the squared deviation from the population mean.
-- $\frac{1}{N}\sum (x_i - \bar{x})^2$ is then less than $\sigma^2$.
+- For any sample, the sum of squared deviations from the sample mean is less than (or equal to) the sum of squared deviations from the population mean.
+- So $\frac{1}{N}\sum (x_i - \bar{x})^2$ is, *on average*, less than $\sigma^2$. (For a particular sample it can be larger.)
 - $\frac{1}{N-1}\sum (x_i - \bar{x})^2$ is an unbiased estimate of $\sigma^2$.
 
 ## The t distribution
@@ -126,7 +126,7 @@ $$t = \frac{\bar{x}_1 - \bar{x}_2}{s}, \qquad s = \sqrt{\frac{s_1^2}{N_1} + \fra
 ## Paired t-test (repeated measures)
 
 1. Collect paired data.
-2. Formulate $H_0$: $\mu_{i,1} = \mu_{i,2}$.
+2. Formulate $H_0$: the mean difference is zero, $\mu_D = 0$.
 3. Calculate difference in paired values: $x_{i,D} = x_{i,1} - x_{i,2}$.
 4. Perform 1-sample t-test on difference values ($x_D$).
 
@@ -134,11 +134,14 @@ $$t = \frac{\bar{x}_1 - \bar{x}_2}{s}, \qquad s = \sqrt{\frac{s_1^2}{N_1} + \fra
 
 ## A common misconception
 
-$\Rightarrow$ It is incorrect to use a t-test when data are not normally distributed.
+**Wrong:** "It is incorrect to use a t-test when data are not normally distributed."
 
-What assumptions do t-tests make?
+What does the t-test assume?
 
-1. $\frac{s^2(N-1)}{\sigma^2}$ follows a $\chi^2$ distribution with $N-1$ d.o.f.
-2. Sample mean and variance are independent.
+1. The sample mean is normally distributed.
+2. $\frac{s^2(N-1)}{\sigma^2}$ follows a $\chi^2$ distribution with $N-1$ d.o.f.
+3. Sample mean and variance are independent.
+
+All three hold exactly when the data are normal. When the data are not normal, they do not hold exactly, but for large $N$ the t-test is still approximately correct: the central limit theorem makes $\bar{x}$ close to normal, and $s$ gets close to $\sigma$. Be careful when $N$ is small and the data are strongly skewed or have outliers.
 
 > **Figure:** Three panels of person icons. "One sample t-test": a globe linked to a group of people, "Is there a difference between a group and the population". "Independent samples t-test": two groups of people linked, "Is there a difference between two groups". "Paired samples t-test": a clock above two columns of people with each person linked to their counterpart, "Is there a difference in a group between two points in time".

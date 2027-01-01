@@ -39,7 +39,7 @@ There is a 5.26% chance that a healthy individual has HR $\geq 102$.
 
 ### Common misconception
 
-~~P-value: probability that $H_0$ is true; $1 - P$: probability that $H_1$ is true.~~ **NO!**
+**Wrong:** "The p-value is the probability that $H_0$ is true, and $1 - P$ is the probability that $H_1$ is true."
 
 > **Figure:** The two misconception lines are crossed out with a large red X and "NO!" written beneath.
 

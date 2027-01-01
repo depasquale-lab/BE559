@@ -53,7 +53,7 @@ $$\hat{y}_{\text{Ridge}} = \sum_{j=1}^{p} u_j \frac{d_j^2}{d_j^2 + \lambda} u_j^
 
 $$\hat{y}_{\text{PCR}} = \sum_{j=1}^{M} u_j u_j^T y \quad \text{(top-M directions kept, rest dropped entirely)}$$
 
-Ridge **soft-shrinks** all components proportionally to their variance $d_j^2$. PCR **hard-truncates**: directions above rank $M$ contribute nothing, those below contribute fully. Ridge is generally smoother.
+Ridge **soft-shrinks** every component, and shrinks the ones with the smallest variance $d_j^2$ the most. PCR **hard-truncates**: the first $M$ directions contribute fully, and the rest contribute nothing. Ridge is generally smoother.
 
 ## Effective Degrees of Freedom for Ridge
 

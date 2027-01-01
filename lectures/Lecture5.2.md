@@ -42,7 +42,7 @@ $$z_1 = f(W_1 x + b_1), \quad z_2 = f(W_2 z_1 + b_2), \quad \ldots, \quad \hat{y
 
 ## Universal Function Approximation
 
-> **Theorem (informal):** A neural network with at least one hidden layer of sufficient width can approximate any continuous function on a bounded domain to arbitrary precision.
+> **Theorem (informal):** A neural network with at least one hidden layer of sufficient width can approximate any continuous function on a closed and bounded domain to arbitrary precision.
 
 **Why is this plausible?** Consider a single sigmoid hidden unit $\sigma(wx + b)$. By varying $w$ and $b$, you can build any sigmoid step:
 

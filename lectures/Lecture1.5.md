@@ -4,8 +4,8 @@
 
 ## One- vs. Two-tailed tests
 
-- **Two-tailed:** test whether $\bar{x} \neq \mu_0$ ($\mu_0$ = hypothesized mean under $H_0$)
-- **One-tailed:** test whether $\bar{x} > \mu_0$ (right-tailed) or $\bar{x} < \mu_0$ (left-tailed)
+- **Two-tailed:** test whether $\mu \neq \mu_0$ ($\mu$ = population mean, $\mu_0$ = hypothesized mean under $H_0$)
+- **One-tailed:** test whether $\mu > \mu_0$ (right-tailed) or $\mu < \mu_0$ (left-tailed)
 
 > **Figure:** A bell curve centered at $\mu_0$, labeled "Expected distribution of $\bar{x}$ under $H_0$". Small red tail areas $a_2$ (left tail) and $a_1$ (right tail) are shaded, and a blue hatched region $a_3$ covers the right tail.
 
@@ -70,15 +70,15 @@ $\Rightarrow$ Accepting $H_1$ does not mean that it must be true. Just as if we 
 ## Paired t-test
 
 1. Collect paired data
-2. Formulate $H_0$: $\mu_{i,1} = \mu_{i,2}$
+2. Formulate $H_0$: the mean difference is zero, $\mu_D = 0$
 3. Calculate the difference between paired values
 4. Perform a 1-sample t-test on the difference values
 
-> **Figure:** Top right: a t distribution with $\nu - 1$ d.o.f., with the observed $t$ marked on the right and the tail area shaded and labeled "Area = p-value". Middle: a strip plot of the differences in paired values ($x$-axis "Difference in paired values") with a dashed line at 0, the mean $\bar{x}_D$ and variance $s^2$ indicated, and the points labeled $X_D$. Bottom: paired values plotted on an axis "Values", with group $X_1$ (green points, labeled $i,2$) and group $X_2$ (blue points, labeled $i,1$) joined by gray lines, and one pair's difference marked $X_D$.
+> **Figure:** Top right: a t distribution with $N - 1$ d.o.f., with the observed $t$ marked on the right and the tail area shaded and labeled "Area = p-value". Middle: a strip plot of the differences in paired values ($x$-axis "Difference in paired values") with a dashed line at 0, the mean $\bar{x}_D$ and variance $s^2$ indicated, and the points labeled $X_D$. Bottom: paired values plotted on an axis "Values", with group $X_1$ (green points, labeled $i,2$) and group $X_2$ (blue points, labeled $i,1$) joined by gray lines, and one pair's difference marked $X_D$.
 
 ## The sign test for paired samples
 
-$H_0$: For a particular animal $f(HL) = f(FL)$
+$H_0$: positive and negative differences are equally likely, $P(\text{hind leg longer}) = \frac{1}{2}$
 
 | Deer | Hind leg length (cm) | Foreleg length (cm) | Difference |
 |---|---|---|---|
@@ -98,7 +98,8 @@ $H_0$: For a particular animal $f(HL) = f(FL)$
 > **Figure:** A binomial CDF table for $n = 10$, with rows $c = 0, \ldots, 10$ and columns $p = 0.05, \ldots, 0.95$. The column $p = 0.50$ is boxed in red. The row for 8 is circled in blue, and the entry 0.945 (row 7, $p = 0.50$) is circled in orange with an arrow. Annotation: "CDF for the binomial dist."
 
 - 0.945 probability of observing 7 or fewer +'s.
-- $1 - 0.945 = 0.055$ probability of observing 8 or more +'s. This is the **p-value**.
+- $1 - 0.945 = 0.055$ probability of observing 8 or more +'s. This is the **one-tailed p-value** ($H_1$: hind legs are longer).
+- For a two-tailed test ($H_1$: the lengths differ), 2 or fewer +'s is just as extreme, so $p = 2 \times 0.055 \approx 0.11$.
 
 ### Disadvantages
 
@@ -109,7 +110,8 @@ $H_0$: For a particular animal $f(HL) = f(FL)$
 ## Mann-Whitney U test (Wilcoxon rank-sum)
 
 - Many non-parametric tests are **rank** tests.
-- Testing the null hypothesis that
+- $H_0$: $x_1$ and $x_2$ come from the same distribution.
+- If the two distributions have the same shape and differ only by a shift, this is a test of
 
 $$\text{Median}(x_1) = \text{Median}(x_2)$$
 
@@ -136,7 +138,7 @@ Using the sample 2 rank sum:
 
 $$U = R_1 - \frac{N_1(N_1+1)}{2} = 36 - 28 = 8$$
 
-$$U \sim N(\mu_U, \sigma_U^2) \sim N(24.5,\ 7.8)$$
+$$U \sim N(\mu_U, \sigma_U^2) = N(24.5,\ 7.8^2)$$
 
 $$\mu_U = \frac{N_1 N_2}{2} = 24.5$$
 
@@ -148,4 +150,4 @@ $$z = \frac{8 - \mu_U}{\sigma_U} = \frac{8 - 24.5}{7.8} = -2.1$$
 
 > **Figure:** Left: a standard normal curve with the area to the left of $z = -2.1$ shaded in blue ("Table entry"), next to a standard normal table with the $-2.1$ row circled. Center: zoomed table rows, with $-2.1$ giving .0179 (circled). Rows: $-2.3$: .0107, .0104, .0102; $-2.2$: .0139, .0136, .0132; $-2.1$: .0179, .0174, .0170; $-2.0$: .0228, .0222, .0217; $-1.9$: .0287, .0281, .0274. Right: the normal CDF $\Phi_{\mu,\sigma^2}(x)$ for $\mu = 0$, $\sigma^2 = 1.0$, an S-shaped red curve over $x \in [-5, 5]$ from 0 to 1.0, with a marker near $x = -2.1$.
 
-Probability of observing data (or more extreme data) under the assumption that the drug does nothing is **0.0179**.
+Probability of observing data (or more extreme data) under the assumption that the drug does nothing is **0.0179**. This is the one-tailed p-value ($H_1$: the drug lowers viral load). For a two-tailed test ($H_1$: the drug changes viral load), $p = 2 \times 0.0179 \approx 0.036$.

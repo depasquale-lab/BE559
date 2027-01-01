@@ -101,7 +101,7 @@ This is the longest path, back to the first timestep. Because $W$ is reused at e
 
 The chain product over many timesteps is exactly the source of the **vanishing-gradient problem in time** — long-range dependencies get attenuated as the gradient propagates back through many steps.
 
-**LSTM (Hochreiter & Schmidhuber, 1997).** "Long Short-Term Memory" — replaces the simple recurrent unit with a gated cell:
+**LSTM (Hochreiter & Schmidhuber, 1997).** "Long Short-Term Memory" — replaces the simple recurrent unit with a gated cell. The original had input and output gates. The forget gate was added by Gers, Schmidhuber, and Cummins (2000), and the standard LSTM now has all three:
 
 - **Input gate:** how much of the current input to write into the cell.
 - **Forget gate:** how much of the previous cell state to keep.
