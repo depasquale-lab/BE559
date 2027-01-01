@@ -30,7 +30,9 @@ $\Rightarrow$ Testing sample means
 
 - If we draw $N$ samples, the random variable $\bar{X}$, the mean of $N$ samples, tends towards normality as $N$ increases.
 
-$$X \sim N(\mu_X, \sigma_X^2) \qquad\qquad \bar{X} \sim N\!\left(\mu_X, \frac{\sigma_X^2}{N}\right)$$
+$$\bar{X} \approx N\!\left(\mu_X, \frac{\sigma_X^2}{N}\right) \quad \text{for large } N$$
+
+If $X$ is itself normal, this is exact for every $N$.
 
 - $\sqrt{\sigma_X^2}$: standard deviation of $X$.
 - $\sqrt{\sigma_X^2 / N}$: **standard error**.
@@ -93,9 +95,11 @@ $$z = \frac{x-\mu}{\sigma}$$
 
 > **Figure:** A narrow blue bell curve at 0 and a wider red bell curve at 0, with red arrows showing the wide curve being squeezed inward (and a downward arrow at the peak). Next to it the denominator $\sigma$ is boxed: dividing by $\sigma$ rescales the width.
 
-> **Figure:** Two normal curves on an x-axis from $-4$ to $4$: green with $\mu=-2$, $\sigma^2=0.5$, and red with $\mu=0$, $\sigma^2=1.0$. A point $x=-2.5$ on the green curve is mapped by an arrow to $z=-1$ on the red curve.
+> **Figure:** Two normal curves on an x-axis from $-4$ to $4$: green with $\mu=-2$, $\sigma^2=0.25$, and red with $\mu=0$, $\sigma^2=1.0$. A point $x=-2.5$ on the green curve is mapped by an arrow to $z=-1$ on the red curve.
 
-$$x \sim N(-2, 0.5), \qquad z = \frac{x+2}{0.5}, \qquad Z \sim N(0,1)$$
+$$x \sim N(-2, 0.25), \qquad z = \frac{x+2}{\sqrt{0.25}} = \frac{x+2}{0.5}, \qquad Z \sim N(0,1)$$
+
+🚩 **Common mistake:** dividing by the variance. In $N(\mu, \sigma^2)$ the second number is the variance, so take its square root first.
 
 $z=-1$: 1 standard deviation below the mean.
 
@@ -105,7 +109,7 @@ $z=-1$: 1 standard deviation below the mean.
 
 > **Figure:** Left, a standard normal curve with the area to the left of $z$ shaded and labeled "Table entry" and $F(z)$; below it a standard normal table (rows $z$ from $-3.4$ to $-0.0$, columns $.00$ to $.09$). The row $-1.0$ and column $.00$ entry (.1587) is boxed, and the entry for $z=-2.05$ (.0202) is circled, labeled $F(-2.05)$. Right, the cumulative distribution curve $\Phi_{\mu,\sigma^2}(x)$ for $\mu=0$, $\sigma^2=1.0$ (x from $-5$ to $5$, y from 0 to 1.0), labeled $F(z)$, with a vertical line at $x=-1$ dropping from the curve down to the axis and a horizontal line at about 0.16 on the y-axis.
 
-$$x \sim N(-2, 0.5), \quad x_1 = -2.5$$
+$$x \sim N(-2, 0.25), \quad x_1 = -2.5$$
 
 $$Z \sim N(0,1), \quad z_1 = -1$$
 

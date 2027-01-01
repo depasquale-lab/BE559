@@ -457,7 +457,7 @@ document.write(`
 \[\hat{y}_{\text{Ridge}} = \sum_{j=1}^{p} u_j \frac{d_j^2}{d_j^2 + \lambda} u_j^T y \quad \text{(soft shrinkage by a factor $&lt; 1$ for every direction)}\]</div>
 <div class="math notranslate nohighlight">
 \[\hat{y}_{\text{PCR}} = \sum_{j=1}^{M} u_j u_j^T y \quad \text{(top-M directions kept, rest dropped entirely)}\]</div>
-<p>Ridge <strong>soft-shrinks</strong> all components proportionally to their variance <span class="math notranslate nohighlight">\(d_j^2\)</span>. PCR <strong>hard-truncates</strong>: directions above rank <span class="math notranslate nohighlight">\(M\)</span> contribute nothing, those below contribute fully. Ridge is generally smoother.</p>
+<p>Ridge <strong>soft-shrinks</strong> every component, and shrinks the ones with the smallest variance <span class="math notranslate nohighlight">\(d_j^2\)</span> the most. PCR <strong>hard-truncates</strong>: the first <span class="math notranslate nohighlight">\(M\)</span> directions contribute fully, and the rest contribute nothing. Ridge is generally smoother.</p>
 </section>
 <section id="effective-degrees-of-freedom-for-ridge">
 <h2>Effective Degrees of Freedom for Ridge<a class="headerlink" href="#effective-degrees-of-freedom-for-ridge" title="Link to this heading">#</a></h2>

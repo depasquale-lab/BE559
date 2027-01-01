@@ -160,9 +160,9 @@ Perform lots of virtual experiments:
 
 What is the 5-95% CI for $s$?
 
-$\Rightarrow$ 90% of bootstrapped statistics lie in this interval: $[0.2278,\ 1.4256]$
+$\Rightarrow$ 90% of bootstrapped statistics lie in this interval: approximately $[0.23,\ 1.46]$. (The ends change slightly each time you resample.)
 
-> **Figure:** Histogram of the bootstrapped statistic std(X)/mean(X) (x-axis 0 to 2.5; y-axis Count 0 to 800), roughly unimodal with a peak around 0.8 to 1 and a right tail. Two red vertical lines mark the 5th percentile (0.2278) and the 95th percentile (1.4256).
+> **Figure:** Histogram of the bootstrapped statistic Var(X)/Mean(X) (x-axis 0 to 2.5; y-axis Count 0 to 800), roughly unimodal with a peak around 0.8 to 1 and a right tail. Two red vertical lines mark the 5th percentile (about 0.23) and the 95th percentile (about 1.46).
 
 ### Advantages of bootstrapping
 

@@ -483,7 +483,7 @@ document.write(`
 \[\frac{\partial E}{\partial W} = \frac{\partial E}{\partial z_T}\frac{\partial z_T}{\partial h_T}\frac{\partial h_T}{\partial h_{T-1}}\cdots \frac{\partial h_1}{\partial W} + \cdots\]</div>
 <p>This is the longest path, back to the first timestep. Because <span class="math notranslate nohighlight">\(W\)</span> is reused at every step, the full gradient adds one such term per timestep.</p>
 <p>The chain product over many timesteps is exactly the source of the <strong>vanishing-gradient problem in time</strong> — long-range dependencies get attenuated as the gradient propagates back through many steps.</p>
-<p><strong>LSTM (Hochreiter &amp; Schmidhuber, 1997).</strong> “Long Short-Term Memory” — replaces the simple recurrent unit with a gated cell:</p>
+<p><strong>LSTM (Hochreiter &amp; Schmidhuber, 1997).</strong> “Long Short-Term Memory” — replaces the simple recurrent unit with a gated cell. The original had input and output gates. The forget gate was added by Gers, Schmidhuber, and Cummins (2000), and the standard LSTM now has all three:</p>
 <ul class="simple">
 <li><p><strong>Input gate:</strong> how much of the current input to write into the cell.</p></li>
 <li><p><strong>Forget gate:</strong> how much of the previous cell state to keep.</p></li>

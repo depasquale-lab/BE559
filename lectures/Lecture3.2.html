@@ -489,17 +489,19 @@ document.write(`
 \[= \underbrace{\ln\left(\frac{P(C_1)}{P(C_2)}\right) - \frac{1}{2}\mu_1^T\Sigma^{-1}\mu_1 + \frac{1}{2}\mu_2^T\Sigma^{-1}\mu_2}_{\text{independent of } x\ (\text{constant})} + \mu_1^T\Sigma^{-1}x - \mu_2^T\Sigma^{-1}x\]</div>
 <div class="math notranslate nohighlight">
 \[\Rightarrow (\mu_1^T - \mu_2^T)\Sigma^{-1}x\]</div>
-<p>The vector <span class="math notranslate nohighlight">\((\mu_1 - \mu_2)^T\Sigma^{-1}\)</span> is <span class="math notranslate nohighlight">\(W\)</span> in LDA.</p>
+<p>The vector <span class="math notranslate nohighlight">\((\mu_1 - \mu_2)^T\Sigma^{-1}\)</span> is <span class="math notranslate nohighlight">\(W\)</span> from LDA with its sign flipped.</p>
+<p>Write the logistic function as <span class="math notranslate nohighlight">\(\sigma(z) = \frac{1}{1+e^{-z}}\)</span>, as in <a class="reference external" href="https://depasquale-lab.github.io/BE559/lectures/Lecture2.5.html#logistic-regression">Lecture 2.5</a>. Then</p>
 <div class="math notranslate nohighlight">
-\[P(C_1\mid x) = \sigma(-a)\]</div>
+\[P(C_1\mid x) = \sigma(a)\]</div>
 <div class="math notranslate nohighlight">
 \[a = \underbrace{\ln\left(\frac{P(C_1)}{P(C_2)}\right) - \frac{1}{2}\mu_1^T\Sigma^{-1}\mu_1 + \frac{1}{2}\mu_2^T\Sigma^{-1}\mu_2}_{W_0} + \underbrace{(\mu_1 - \mu_2)^T\Sigma^{-1}x}_{W^Tx}\]</div>
-<p>So</p>
+<p>So <span class="math notranslate nohighlight">\(a\)</span> is linear in <span class="math notranslate nohighlight">\(x\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[a = y(x) = W^Tx + W_0\]</div>
-<div class="math notranslate nohighlight">
-\[P(C_1\mid x) = \sigma(-y(x))\]</div>
+\[a = W^Tx + W_0\]</div>
 <p>This is Fisher’s linear discriminant with a particular choice of threshold.</p>
+<p>🚩 <strong>Common mistake:</strong> mixing up the signs. LDA’s <span class="math notranslate nohighlight">\(y(x)\)</span> is positive for class 2, but <span class="math notranslate nohighlight">\(a\)</span> is positive for class 1. When the priors are equal, <span class="math notranslate nohighlight">\(a = -y(x)\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[P(C_1\mid x) = \sigma(-y(x)), \qquad P(C_2\mid x) = \sigma(y(x))\]</div>
 <ul class="simple">
 <li><p>This insight takes us from a discriminant function to a probabilistic classifier.</p></li>
 <li><p>Prior probabilities (<span class="math notranslate nohighlight">\(P(C_1)\)</span>, <span class="math notranslate nohighlight">\(P(C_2)\)</span>) only affect <span class="math notranslate nohighlight">\(W_0\)</span>.</p></li>
@@ -512,10 +514,7 @@ document.write(`
 <li><p>Within-class covariances are identical.</p></li>
 <li><p><span class="math notranslate nohighlight">\(P(x\mid C_k)\)</span> are normally distributed.</p></li>
 </ol>
-<p>Also, one limitation:</p>
-<ol class="arabic simple" start="3">
-<li><p>Not clear how to scale this to multi-class problems.</p></li>
-</ol>
+<p>As written, this handles two classes. For more than two, the same steps give one linear score per class, <span class="math notranslate nohighlight">\(a_k = \ln\big(P(x\mid C_k)P(C_k)\big)\)</span>, and the logistic function becomes the <strong>softmax</strong>: <span class="math notranslate nohighlight">\(P(C_k\mid x) = \frac{\exp(a_k)}{\sum_j \exp(a_j)}\)</span>. (Terms shared by every class cancel.)</p>
 </section>
 <section id="another-approach-naive-bayes-classifier">
 <h2>Another approach: Naive Bayes classifier<a class="headerlink" href="#another-approach-naive-bayes-classifier" title="Link to this heading">#</a></h2>

@@ -422,7 +422,7 @@ document.write(`
 <p>Probabilistic classifiers give us <span class="math notranslate nohighlight">\(P(C_k\mid x)\)</span>. We saw 2 methods:</p>
 <p><strong>1. Logistic function of Fisher’s linear discriminant</strong></p>
 <div class="math notranslate nohighlight">
-\[P(C_1\mid x) = \frac{1}{1+\exp(-y(x))}, \qquad y(x) = W^Tx + W_0\]</div>
+\[P(C_1\mid x) = \frac{1}{1+\exp(-a)}, \qquad a = W^Tx + W_0, \qquad W = \Sigma^{-1}(\mu_1 - \mu_2)\]</div>
 <div class="math notranslate nohighlight">
 \[W_0 = \ln\left(\frac{P(C_1)}{P(C_2)}\right) - \frac{1}{2}\mu_1^T\Sigma^{-1}\mu_1 + \frac{1}{2}\mu_2^T\Sigma^{-1}\mu_2\]</div>
 <p><span class="math notranslate nohighlight">\(\Rightarrow\)</span> Assumes that within-class covariances are equal <strong>and</strong> <span class="math notranslate nohighlight">\(P(x\mid C_k) = \mathcal{N}(\mu_k, \Sigma)\)</span>.</p>

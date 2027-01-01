@@ -459,7 +459,7 @@ document.write(`
 <section id="d-classification">
 <h3>1-D classification<a class="headerlink" href="#d-classification" title="Link to this heading">#</a></h3>
 <blockquote>
-<div><p><strong>Figure:</strong> Two overlapping bell curves on a horizontal axis: “Negative” (red, left) and “Positive” (blue, right). A dotted vertical line marks the “threshold”. Regions are shaded: green under the negative curve left of the threshold, blue under the positive curve right of the threshold, a red-shaded sliver of the negative curve’s tail to the right of the threshold, and a purple-shaded sliver of the positive curve’s tail to the left of the threshold.</p>
+<div><p><strong>Figure:</strong> Two overlapping bell curves on a horizontal axis: “Negative” (red, left) and “Positive” (blue, right). A dotted vertical line marks the “threshold”. Regions are shaded: green under the negative curve left of the threshold, blue under the positive curve right of the threshold, a purple-shaded sliver of the negative curve’s tail to the right of the threshold (false positives), and a red-shaded sliver of the positive curve’s tail to the left of the threshold (false negatives).</p>
 </div></blockquote>
 <ul class="simple">
 <li><p>True positives (TP) (blue)</p></li>
@@ -552,7 +552,7 @@ document.write(`
 \[y = G(x) = W x^T, \qquad x = [x_1, x_2], \quad W = [w_1, w_2]\]</div>
 <div class="math notranslate nohighlight">
 \[W x^T = x_1 w_1 + x_2 w_2\]</div>
-<p>= distance from origin to projection of <span class="math notranslate nohighlight">\(x\)</span> onto vector <span class="math notranslate nohighlight">\(W\)</span>.</p>
+<p>= (signed) distance from the origin to the projection of <span class="math notranslate nohighlight">\(x\)</span> onto <span class="math notranslate nohighlight">\(W\)</span>, when <span class="math notranslate nohighlight">\(W\)</span> has length 1. Otherwise it is that distance times <span class="math notranslate nohighlight">\(\lVert W \rVert\)</span>. The scale does not change the classification, as long as <span class="math notranslate nohighlight">\(w_0\)</span> is computed with the same <span class="math notranslate nohighlight">\(W\)</span>.</p>
 <blockquote>
 <div><p><strong>Figure:</strong> The 2-D plot again with classes 1 (red) and 2 (blue), the boundary, and the discriminant vector. Several parallel purple lines are drawn perpendicular to the discriminant vector, showing points projected onto it. A green segment labeled <span class="math notranslate nohighlight">\(w_0\)</span> runs from the origin along the discriminant vector to the boundary. Class 1 and class 2 marginal distributions are drawn along the projection direction.</p>
 </div></blockquote>
@@ -571,7 +571,8 @@ document.write(`
 </div></blockquote>
 <p>Discriminant vector: parallel to <span class="math notranslate nohighlight">\(\mu_2 - \mu_1\)</span>.</p>
 <div class="math notranslate nohighlight">
-\[W = (\mu_2 - \mu_1), \qquad w_0 = \frac{\mu_1 + \mu_2}{2}\ \text{(the threshold point, midway between the means)}\]</div>
+\[W = (\mu_2 - \mu_1)\]</div>
+<p>Put the boundary at the point midway between the means, <span class="math notranslate nohighlight">\(\frac{\mu_1 + \mu_2}{2}\)</span>. The threshold <span class="math notranslate nohighlight">\(w_0\)</span> is the projection of that point onto <span class="math notranslate nohighlight">\(W\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[y(x) = W x^T - w_0\]</div>
 <div class="math notranslate nohighlight">

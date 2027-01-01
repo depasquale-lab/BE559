@@ -525,7 +525,7 @@ document.write(`
 \[\pi_k = \frac{N_k}{N} = \frac{1}{N}\sum_{n=1}^{N} P(\text{cluster}=k\mid x_n)\]</div>
 <ul class="simple">
 <li><p>Optimal <span class="math notranslate nohighlight">\(\mu_k, \Sigma_k, \pi_k\)</span> depend on <span class="math notranslate nohighlight">\(P(\text{cluster}=k\mid x_n)\)</span> (the cluster assignments)</p></li>
-<li><p><span class="math notranslate nohighlight">\(P(\text{cluster}=k\mid x_n) = \mathcal{N}(\mu_k,\Sigma_k,\pi_k)\)</span> <span class="math notranslate nohighlight">\(\Rightarrow\)</span> depends on <span class="math notranslate nohighlight">\(\mu_k, \Sigma_k, \pi_k\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(P(\text{cluster}=k\mid x_n)\)</span> in turn depends on <span class="math notranslate nohighlight">\(\mu_k, \Sigma_k, \pi_k\)</span> (formula in the Expectation step below)</p></li>
 </ul>
 <p>Just like K-means except:</p>
 <ol class="arabic simple">

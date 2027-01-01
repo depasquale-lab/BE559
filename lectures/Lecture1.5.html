@@ -426,8 +426,8 @@ document.write(`
 <section id="one-vs-two-tailed-tests">
 <h2>One- vs. Two-tailed tests<a class="headerlink" href="#one-vs-two-tailed-tests" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>Two-tailed:</strong> test whether <span class="math notranslate nohighlight">\(\bar{x} \neq \mu_0\)</span> (<span class="math notranslate nohighlight">\(\mu_0\)</span> = hypothesized mean under <span class="math notranslate nohighlight">\(H_0\)</span>)</p></li>
-<li><p><strong>One-tailed:</strong> test whether <span class="math notranslate nohighlight">\(\bar{x} &gt; \mu_0\)</span> (right-tailed) or <span class="math notranslate nohighlight">\(\bar{x} &lt; \mu_0\)</span> (left-tailed)</p></li>
+<li><p><strong>Two-tailed:</strong> test whether <span class="math notranslate nohighlight">\(\mu \neq \mu_0\)</span> (<span class="math notranslate nohighlight">\(\mu\)</span> = population mean, <span class="math notranslate nohighlight">\(\mu_0\)</span> = hypothesized mean under <span class="math notranslate nohighlight">\(H_0\)</span>)</p></li>
+<li><p><strong>One-tailed:</strong> test whether <span class="math notranslate nohighlight">\(\mu &gt; \mu_0\)</span> (right-tailed) or <span class="math notranslate nohighlight">\(\mu &lt; \mu_0\)</span> (left-tailed)</p></li>
 </ul>
 <blockquote>
 <div><p><strong>Figure:</strong> A bell curve centered at <span class="math notranslate nohighlight">\(\mu_0\)</span>, labeled “Expected distribution of <span class="math notranslate nohighlight">\(\bar{x}\)</span> under <span class="math notranslate nohighlight">\(H_0\)</span>”. Small red tail areas <span class="math notranslate nohighlight">\(a_2\)</span> (left tail) and <span class="math notranslate nohighlight">\(a_1\)</span> (right tail) are shaded, and a blue hatched region <span class="math notranslate nohighlight">\(a_3\)</span> covers the right tail.</p>
@@ -538,17 +538,17 @@ document.write(`
 <h2>Paired t-test<a class="headerlink" href="#paired-t-test" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p>Collect paired data</p></li>
-<li><p>Formulate <span class="math notranslate nohighlight">\(H_0\)</span>: <span class="math notranslate nohighlight">\(\mu_{i,1} = \mu_{i,2}\)</span></p></li>
+<li><p>Formulate <span class="math notranslate nohighlight">\(H_0\)</span>: the mean difference is zero, <span class="math notranslate nohighlight">\(\mu_D = 0\)</span></p></li>
 <li><p>Calculate the difference between paired values</p></li>
 <li><p>Perform a 1-sample t-test on the difference values</p></li>
 </ol>
 <blockquote>
-<div><p><strong>Figure:</strong> Top right: a t distribution with <span class="math notranslate nohighlight">\(\nu - 1\)</span> d.o.f., with the observed <span class="math notranslate nohighlight">\(t\)</span> marked on the right and the tail area shaded and labeled “Area = p-value”. Middle: a strip plot of the differences in paired values (<span class="math notranslate nohighlight">\(x\)</span>-axis “Difference in paired values”) with a dashed line at 0, the mean <span class="math notranslate nohighlight">\(\bar{x}_D\)</span> and variance <span class="math notranslate nohighlight">\(s^2\)</span> indicated, and the points labeled <span class="math notranslate nohighlight">\(X_D\)</span>. Bottom: paired values plotted on an axis “Values”, with group <span class="math notranslate nohighlight">\(X_1\)</span> (green points, labeled <span class="math notranslate nohighlight">\(i,2\)</span>) and group <span class="math notranslate nohighlight">\(X_2\)</span> (blue points, labeled <span class="math notranslate nohighlight">\(i,1\)</span>) joined by gray lines, and one pair’s difference marked <span class="math notranslate nohighlight">\(X_D\)</span>.</p>
+<div><p><strong>Figure:</strong> Top right: a t distribution with <span class="math notranslate nohighlight">\(N - 1\)</span> d.o.f., with the observed <span class="math notranslate nohighlight">\(t\)</span> marked on the right and the tail area shaded and labeled “Area = p-value”. Middle: a strip plot of the differences in paired values (<span class="math notranslate nohighlight">\(x\)</span>-axis “Difference in paired values”) with a dashed line at 0, the mean <span class="math notranslate nohighlight">\(\bar{x}_D\)</span> and variance <span class="math notranslate nohighlight">\(s^2\)</span> indicated, and the points labeled <span class="math notranslate nohighlight">\(X_D\)</span>. Bottom: paired values plotted on an axis “Values”, with group <span class="math notranslate nohighlight">\(X_1\)</span> (green points, labeled <span class="math notranslate nohighlight">\(i,2\)</span>) and group <span class="math notranslate nohighlight">\(X_2\)</span> (blue points, labeled <span class="math notranslate nohighlight">\(i,1\)</span>) joined by gray lines, and one pair’s difference marked <span class="math notranslate nohighlight">\(X_D\)</span>.</p>
 </div></blockquote>
 </section>
 <section id="the-sign-test-for-paired-samples">
 <h2>The sign test for paired samples<a class="headerlink" href="#the-sign-test-for-paired-samples" title="Link to this heading">#</a></h2>
-<p><span class="math notranslate nohighlight">\(H_0\)</span>: For a particular animal <span class="math notranslate nohighlight">\(f(HL) = f(FL)\)</span></p>
+<p><span class="math notranslate nohighlight">\(H_0\)</span>: positive and negative differences are equally likely, <span class="math notranslate nohighlight">\(P(\text{hind leg longer}) = \frac{1}{2}\)</span></p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Deer</p></th>
@@ -617,7 +617,8 @@ document.write(`
 </div></blockquote>
 <ul class="simple">
 <li><p>0.945 probability of observing 7 or fewer +’s.</p></li>
-<li><p><span class="math notranslate nohighlight">\(1 - 0.945 = 0.055\)</span> probability of observing 8 or more +’s. This is the <strong>p-value</strong>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(1 - 0.945 = 0.055\)</span> probability of observing 8 or more +’s. This is the <strong>one-tailed p-value</strong> (<span class="math notranslate nohighlight">\(H_1\)</span>: hind legs are longer).</p></li>
+<li><p>For a two-tailed test (<span class="math notranslate nohighlight">\(H_1\)</span>: the lengths differ), 2 or fewer +’s is just as extreme, so <span class="math notranslate nohighlight">\(p = 2 \times 0.055 \approx 0.11\)</span>.</p></li>
 </ul>
 <section id="id1">
 <h3>Disadvantages<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
@@ -633,7 +634,8 @@ document.write(`
 <h2>Mann-Whitney U test (Wilcoxon rank-sum)<a class="headerlink" href="#mann-whitney-u-test-wilcoxon-rank-sum" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Many non-parametric tests are <strong>rank</strong> tests.</p></li>
-<li><p>Testing the null hypothesis that</p></li>
+<li><p><span class="math notranslate nohighlight">\(H_0\)</span>: <span class="math notranslate nohighlight">\(x_1\)</span> and <span class="math notranslate nohighlight">\(x_2\)</span> come from the same distribution.</p></li>
+<li><p>If the two distributions have the same shape and differ only by a shift, this is a test of</p></li>
 </ul>
 <div class="math notranslate nohighlight">
 \[\text{Median}(x_1) = \text{Median}(x_2)\]</div>
@@ -658,7 +660,7 @@ document.write(`
 <div class="math notranslate nohighlight">
 \[U = R_1 - \frac{N_1(N_1+1)}{2} = 36 - 28 = 8\]</div>
 <div class="math notranslate nohighlight">
-\[U \sim N(\mu_U, \sigma_U^2) \sim N(24.5,\ 7.8)\]</div>
+\[U \sim N(\mu_U, \sigma_U^2) = N(24.5,\ 7.8^2)\]</div>
 <div class="math notranslate nohighlight">
 \[\mu_U = \frac{N_1 N_2}{2} = 24.5\]</div>
 <div class="math notranslate nohighlight">
@@ -671,7 +673,7 @@ document.write(`
 <blockquote>
 <div><p><strong>Figure:</strong> Left: a standard normal curve with the area to the left of <span class="math notranslate nohighlight">\(z = -2.1\)</span> shaded in blue (“Table entry”), next to a standard normal table with the <span class="math notranslate nohighlight">\(-2.1\)</span> row circled. Center: zoomed table rows, with <span class="math notranslate nohighlight">\(-2.1\)</span> giving .0179 (circled). Rows: <span class="math notranslate nohighlight">\(-2.3\)</span>: .0107, .0104, .0102; <span class="math notranslate nohighlight">\(-2.2\)</span>: .0139, .0136, .0132; <span class="math notranslate nohighlight">\(-2.1\)</span>: .0179, .0174, .0170; <span class="math notranslate nohighlight">\(-2.0\)</span>: .0228, .0222, .0217; <span class="math notranslate nohighlight">\(-1.9\)</span>: .0287, .0281, .0274. Right: the normal CDF <span class="math notranslate nohighlight">\(\Phi_{\mu,\sigma^2}(x)\)</span> for <span class="math notranslate nohighlight">\(\mu = 0\)</span>, <span class="math notranslate nohighlight">\(\sigma^2 = 1.0\)</span>, an S-shaped red curve over <span class="math notranslate nohighlight">\(x \in [-5, 5]\)</span> from 0 to 1.0, with a marker near <span class="math notranslate nohighlight">\(x = -2.1\)</span>.</p>
 </div></blockquote>
-<p>Probability of observing data (or more extreme data) under the assumption that the drug does nothing is <strong>0.0179</strong>.</p>
+<p>Probability of observing data (or more extreme data) under the assumption that the drug does nothing is <strong>0.0179</strong>. This is the one-tailed p-value (<span class="math notranslate nohighlight">\(H_1\)</span>: the drug lowers viral load). For a two-tailed test (<span class="math notranslate nohighlight">\(H_1\)</span>: the drug changes viral load), <span class="math notranslate nohighlight">\(p = 2 \times 0.0179 \approx 0.036\)</span>.</p>
 </section>
 </section>
 </section>

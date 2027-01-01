@@ -480,7 +480,7 @@ document.write(`
 <h2>PyTorch and Autodiff<a class="headerlink" href="#pytorch-and-autodiff" title="Link to this heading">#</a></h2>
 <p>PyTorch’s three “special” features:</p>
 <ol class="arabic simple">
-<li><p><strong>Tensors</strong> — multidimensional arrays, generalize NumPy’s 2D matrices to arbitrary dimension. Stitch together examples into batches as an extra leading dimension.</p></li>
+<li><p><strong>Tensors</strong> — multidimensional arrays, much like NumPy arrays, that can also live on a GPU and keep track of gradients (features 2 and 3). Stitch together examples into batches as an extra leading dimension.</p></li>
 <li><p><strong>GPU support</strong> — matrix multiplications and convolutions parallelize across thousands of GPU cores. The 2012 AlexNet paper demonstrated this using two GPUs, and modern training depends on it.</p></li>
 <li><p><strong>Automatic differentiation</strong> — gradients of arbitrary functions, computed exactly and efficiently.</p></li>
 </ol>

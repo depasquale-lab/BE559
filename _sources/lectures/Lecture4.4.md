@@ -20,7 +20,7 @@ $S_B$ is constructed from $K$ class means around the grand mean: it has rank at 
 
 > Example: With 3 classes and 10 features, LDA can reduce to at most 2D.
 
-This reduction is the "best" possible for classification while preserving class-discriminative structure.
+If the classes are Gaussian with the same covariance, this reduction loses nothing: the $K-1$ directions keep all the information that separates the classes. Otherwise it is still useful, but some class information can be lost.
 
 **Practical issue — when $S_W$ is singular:** If $D > N$ (more features than samples, common in genomics/neuroimaging), $S_W$ is rank-deficient and cannot be inverted. The standard fix is to first reduce with PCA to at most $N-K$ dimensions (since $\text{rank}(S_W) \leq N-K$), then apply LDA on the PC scores. This lets $S_W$ be inverted, at a cost: PCA ignores the class labels, so the directions it discards may have helped separate the classes. Another common fix is to regularize, replacing $S_W$ with $S_W + \epsilon I$.
 
@@ -48,7 +48,7 @@ $$\max_{u,v} \; \text{corr}(u^T x,\, v^T y) = \frac{u^T \Sigma_{XY} v}{\sqrt{u^T
 
 The solution reduces to a generalized eigenvalue problem involving the cross-covariance $\Sigma_{XY}$. Multiple pairs (canonical variates) can be extracted, each uncorrelated with the previous ones.
 
-**CCA vs. PLS:** CCA normalizes by the variance of each projection, so it finds directions that are *maximally correlated* even if those projections explain little variance in X or Y. PLS maximizes *covariance* (correlation × variance), so its directions are both correlated and high-variance. PLS is usually preferred for regression; CCA is preferred when you want to characterize the shared structure between two measurement modalities (e.g., brain activity and behavior) regardless of their individual variances.
+**CCA vs. PLS:** CCA normalizes by the variance of each projection, so it finds directions that are *maximally correlated* even if those projections explain little variance in X or Y. PLS maximizes *covariance* (correlation × the standard deviations of both projections), so its directions are both correlated and high-variance. PLS is usually preferred for regression; CCA is preferred when you want to characterize the shared structure between two measurement modalities (e.g., brain activity and behavior) regardless of their individual variances.
 
 ## Principal Components Regression (PCR)
 

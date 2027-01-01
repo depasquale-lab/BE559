@@ -486,8 +486,8 @@ document.write(`
 \[\begin{split}r_{n,k} = \begin{cases} 1, &amp; \text{if } k = \arg\min_j \lVert x_n - \mu_j \rVert^2 \\ 0, &amp; \text{otherwise} \end{cases}\end{split}\]</div>
 <p><strong>Determining <span class="math notranslate nohighlight">\(\mu_k\)</span>:</strong></p>
 <div class="math notranslate nohighlight">
-\[\frac{d}{d\mu_k} \sum_{n=1}^{N} r_{n,k} \lVert x_n - \mu_k \rVert^2 = 2 \sum_{n=1}^{N} r_{n,k} (x_n - \mu_k) = 0\]</div>
-<p>(Sign slip in the notes fixed: the derivative of <span class="math notranslate nohighlight">\(\lVert x_n - \mu_k \rVert^2\)</span> with respect to <span class="math notranslate nohighlight">\(\mu_k\)</span> carries a factor of <span class="math notranslate nohighlight">\(-1\)</span>, which does not affect setting it to zero.)</p>
+\[\frac{d}{d\mu_k} \sum_{n=1}^{N} r_{n,k} \lVert x_n - \mu_k \rVert^2 = -2 \sum_{n=1}^{N} r_{n,k} (x_n - \mu_k) = 0\]</div>
+<p>Multiply by <span class="math notranslate nohighlight">\(-1\)</span> and split the sum:</p>
 <div class="math notranslate nohighlight">
 \[2 \sum_{n=1}^{N} r_{n,k} x_n - 2 \sum_{n=1}^{N} r_{n,k} \mu_k = 0\]</div>
 <div class="math notranslate nohighlight">

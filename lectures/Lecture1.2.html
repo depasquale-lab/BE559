@@ -444,7 +444,8 @@ document.write(`
 <li><p>If we draw <span class="math notranslate nohighlight">\(N\)</span> samples, the random variable <span class="math notranslate nohighlight">\(\bar{X}\)</span>, the mean of <span class="math notranslate nohighlight">\(N\)</span> samples, tends towards normality as <span class="math notranslate nohighlight">\(N\)</span> increases.</p></li>
 </ul>
 <div class="math notranslate nohighlight">
-\[X \sim N(\mu_X, \sigma_X^2) \qquad\qquad \bar{X} \sim N\!\left(\mu_X, \frac{\sigma_X^2}{N}\right)\]</div>
+\[\bar{X} \approx N\!\left(\mu_X, \frac{\sigma_X^2}{N}\right) \quad \text{for large } N\]</div>
+<p>If <span class="math notranslate nohighlight">\(X\)</span> is itself normal, this is exact for every <span class="math notranslate nohighlight">\(N\)</span>.</p>
 <ul class="simple">
 <li><p><span class="math notranslate nohighlight">\(\sqrt{\sigma_X^2}\)</span>: standard deviation of <span class="math notranslate nohighlight">\(X\)</span>.</p></li>
 <li><p><span class="math notranslate nohighlight">\(\sqrt{\sigma_X^2 / N}\)</span>: <strong>standard error</strong>.</p></li>
@@ -522,10 +523,11 @@ document.write(`
 <div><p><strong>Figure:</strong> A narrow blue bell curve at 0 and a wider red bell curve at 0, with red arrows showing the wide curve being squeezed inward (and a downward arrow at the peak). Next to it the denominator <span class="math notranslate nohighlight">\(\sigma\)</span> is boxed: dividing by <span class="math notranslate nohighlight">\(\sigma\)</span> rescales the width.</p>
 </div></blockquote>
 <blockquote>
-<div><p><strong>Figure:</strong> Two normal curves on an x-axis from <span class="math notranslate nohighlight">\(-4\)</span> to <span class="math notranslate nohighlight">\(4\)</span>: green with <span class="math notranslate nohighlight">\(\mu=-2\)</span>, <span class="math notranslate nohighlight">\(\sigma^2=0.5\)</span>, and red with <span class="math notranslate nohighlight">\(\mu=0\)</span>, <span class="math notranslate nohighlight">\(\sigma^2=1.0\)</span>. A point <span class="math notranslate nohighlight">\(x=-2.5\)</span> on the green curve is mapped by an arrow to <span class="math notranslate nohighlight">\(z=-1\)</span> on the red curve.</p>
+<div><p><strong>Figure:</strong> Two normal curves on an x-axis from <span class="math notranslate nohighlight">\(-4\)</span> to <span class="math notranslate nohighlight">\(4\)</span>: green with <span class="math notranslate nohighlight">\(\mu=-2\)</span>, <span class="math notranslate nohighlight">\(\sigma^2=0.25\)</span>, and red with <span class="math notranslate nohighlight">\(\mu=0\)</span>, <span class="math notranslate nohighlight">\(\sigma^2=1.0\)</span>. A point <span class="math notranslate nohighlight">\(x=-2.5\)</span> on the green curve is mapped by an arrow to <span class="math notranslate nohighlight">\(z=-1\)</span> on the red curve.</p>
 </div></blockquote>
 <div class="math notranslate nohighlight">
-\[x \sim N(-2, 0.5), \qquad z = \frac{x+2}{0.5}, \qquad Z \sim N(0,1)\]</div>
+\[x \sim N(-2, 0.25), \qquad z = \frac{x+2}{\sqrt{0.25}} = \frac{x+2}{0.5}, \qquad Z \sim N(0,1)\]</div>
+<p>🚩 <strong>Common mistake:</strong> dividing by the variance. In <span class="math notranslate nohighlight">\(N(\mu, \sigma^2)\)</span> the second number is the variance, so take its square root first.</p>
 <p><span class="math notranslate nohighlight">\(z=-1\)</span>: 1 standard deviation below the mean.</p>
 <blockquote>
 <div><p><strong>Figure:</strong> Standard normal curve with x-axis from <span class="math notranslate nohighlight">\(-3\)</span> to <span class="math notranslate nohighlight">\(3\)</span> marking the 68-95-99.7 rule: 68% of data within <span class="math notranslate nohighlight">\(\pm1\)</span>, 95% of data within <span class="math notranslate nohighlight">\(\pm2\)</span>, and 99.7% of data within <span class="math notranslate nohighlight">\(\pm3\)</span> standard deviations.</p>
@@ -537,7 +539,7 @@ document.write(`
 <div><p><strong>Figure:</strong> Left, a standard normal curve with the area to the left of <span class="math notranslate nohighlight">\(z\)</span> shaded and labeled “Table entry” and <span class="math notranslate nohighlight">\(F(z)\)</span>; below it a standard normal table (rows <span class="math notranslate nohighlight">\(z\)</span> from <span class="math notranslate nohighlight">\(-3.4\)</span> to <span class="math notranslate nohighlight">\(-0.0\)</span>, columns <span class="math notranslate nohighlight">\(.00\)</span> to <span class="math notranslate nohighlight">\(.09\)</span>). The row <span class="math notranslate nohighlight">\(-1.0\)</span> and column <span class="math notranslate nohighlight">\(.00\)</span> entry (.1587) is boxed, and the entry for <span class="math notranslate nohighlight">\(z=-2.05\)</span> (.0202) is circled, labeled <span class="math notranslate nohighlight">\(F(-2.05)\)</span>. Right, the cumulative distribution curve <span class="math notranslate nohighlight">\(\Phi_{\mu,\sigma^2}(x)\)</span> for <span class="math notranslate nohighlight">\(\mu=0\)</span>, <span class="math notranslate nohighlight">\(\sigma^2=1.0\)</span> (x from <span class="math notranslate nohighlight">\(-5\)</span> to <span class="math notranslate nohighlight">\(5\)</span>, y from 0 to 1.0), labeled <span class="math notranslate nohighlight">\(F(z)\)</span>, with a vertical line at <span class="math notranslate nohighlight">\(x=-1\)</span> dropping from the curve down to the axis and a horizontal line at about 0.16 on the y-axis.</p>
 </div></blockquote>
 <div class="math notranslate nohighlight">
-\[x \sim N(-2, 0.5), \quad x_1 = -2.5\]</div>
+\[x \sim N(-2, 0.25), \quad x_1 = -2.5\]</div>
 <div class="math notranslate nohighlight">
 \[Z \sim N(0,1), \quad z_1 = -1\]</div>
 <p>If <span class="math notranslate nohighlight">\(z = -1\)</span>:</p>

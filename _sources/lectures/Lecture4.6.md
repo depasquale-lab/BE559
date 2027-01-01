@@ -56,7 +56,7 @@ $$W_{\text{ML}} = U_m (\Lambda_m - \sigma^2 I)^{1/2} R$$
 
 where $U_m$ is the $D \times P$ matrix of the **P largest eigenvectors** of $\text{Cov}(X)$, $\Lambda_m$ contains the corresponding eigenvalues, and $R$ is an arbitrary orthogonal rotation matrix. The PCA subspace is recovered for any $\sigma^2$ (the *column space* of $W$ always equals the span of the top $P$ eigenvectors); the individual PCA directions are only recovered when $R = I$, since $R$ remains arbitrary regardless of $\sigma^2$.
 
-**Why R is arbitrary (rotation ambiguity):** Replacing $W$ with $WR$ (any orthogonal $R$) leaves the marginal $p(x) = \mathcal{N}(x \mid \mu, WW^T + \sigma^2 I)$ unchanged, because $(WR)(WR)^T = WW^T$. The data cannot distinguish among the infinitely many rotations of the latent space. PPCA (like PCA) leaves the rotation within the subspace undefined. Factor Analysis resolves this post-hoc using **varimax rotation**: choose $R$ to maximize the variance of the squared loadings, encouraging each observed variable to load heavily on as few factors as possible (sparse, interpretable factors).
+**Why R is arbitrary (rotation ambiguity):** Replacing $W$ with $WR$ (any orthogonal $R$) leaves the marginal $p(x) = \mathcal{N}(x \mid \mu, WW^T + \sigma^2 I)$ unchanged, because $(WR)(WR)^T = WW^T$. The data cannot distinguish among the infinitely many rotations of the latent space. PPCA leaves the rotation within the subspace undefined. PCA does not: it orders its directions by variance, so each one is fixed up to a sign (when the eigenvalues are distinct). Factor Analysis has the same ambiguity as PPCA, and it is usually resolved afterward with a **varimax rotation**: choose $R$ to maximize the variance of the squared loadings, encouraging each observed variable to load heavily on as few factors as possible (sparse, interpretable factors).
 
 $$\sigma^2_{\text{ML}} = \frac{1}{D-P} \sum_{i=P+1}^{D} \lambda_i$$
 
@@ -87,9 +87,9 @@ Factor Analysis is identical to PPCA **except** the noise covariance is **diagon
 
 $$p(x \mid z) = \mathcal{N}(x \mid \mu + Wz, \Psi) \quad \text{where } \Psi = \text{diag}(\psi_1, \ldots, \psi_D)$$
 
-Each observed variable $x_i$ has its own noise level $\psi_i$. This is more flexible than PPCA but cannot be solved in closed form — must use the **EM algorithm** (Lecture 4.7).
+Each observed variable $x_i$ has its own noise level $\psi_i$. This is more flexible than PPCA but has no closed-form maximum likelihood solution. It has to be fit iteratively, and the usual choice is the **EM algorithm** (Lecture 4.7).
 
-**FA E-step:** Because $\Psi$ is not isotropic, $W$ and $\Psi$ must be estimated jointly by EM. The E-step computes the posterior over latent variables:
+**FA E-step:** Because $\Psi$ is not isotropic, $W$ and $\Psi$ have to be estimated together. The E-step computes the posterior over latent variables:
 
 $$p(z \mid x) = \mathcal{N}(z \mid G\,W^T \Psi^{-1}(x - \mu),\; G), \quad G = \left(I + W^T \Psi^{-1} W\right)^{-1}$$
 

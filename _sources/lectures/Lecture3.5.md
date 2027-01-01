@@ -102,7 +102,7 @@ $$\Sigma_k = \frac{1}{N_k}\sum_{n=1}^{N} P(\text{cluster}=k\mid x_n)\,(x_n-\mu_k
 $$\pi_k = \frac{N_k}{N} = \frac{1}{N}\sum_{n=1}^{N} P(\text{cluster}=k\mid x_n)$$
 
 - Optimal $\mu_k, \Sigma_k, \pi_k$ depend on $P(\text{cluster}=k\mid x_n)$ (the cluster assignments)
-- $P(\text{cluster}=k\mid x_n) = \mathcal{N}(\mu_k,\Sigma_k,\pi_k)$ $\Rightarrow$ depends on $\mu_k, \Sigma_k, \pi_k$
+- $P(\text{cluster}=k\mid x_n)$ in turn depends on $\mu_k, \Sigma_k, \pi_k$ (formula in the Expectation step below)
 
 Just like K-means except:
 
