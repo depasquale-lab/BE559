@@ -1,5 +1,7 @@
 # Lecture 1.6: Sampling-based Methods
 
+**Lecture slides:** [PDF](slides/Lecture1.6.pdf) (Spring 2026)
+
 ## Monte Carlo methods
 
 > **Figure:** Photograph of an ornate casino hall (Monte Carlo) with chandeliers, a domed stained-glass ceiling, and gaming tables.
