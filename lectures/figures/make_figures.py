@@ -319,10 +319,26 @@ def _penalty_panel(ax, best, lam, pen, w_star, title):
 
 
 def ridge_penalty():
-    fig, axs = plt.subplots(1, 2, figsize=(9, 3.5), sharey=True)
-    for ax, lam in zip(axs, [0.5, 2]):
-        _penalty_panel(ax, 3, lam, lambda w: w ** 2 / 2, 3 / (1 + lam), rf"$\lambda = {lam}$: minimum at $w = {3 / (1 + lam):.0f}$")
-    axs[0].legend(fontsize=10, loc="upper center")
+    """Top: the curves. Bottom: their slopes, which are equal and opposite at the minimum."""
+    fig, axs = plt.subplots(2, 2, figsize=(9, 6.4), sharex=True, sharey="row", height_ratios=[1.2, 1])
+    ws = np.linspace(-2.2, 4.6, 601)
+    for (top, bottom), lam in zip(axs.T, [0.5, 2]):
+        w_star = 3 / (1 + lam)
+        _penalty_panel(top, 3, lam, lambda w: w ** 2 / 2, w_star, rf"$\lambda = {lam}$: minimum at $w = {w_star:.0f}$")
+        top.set_xlabel("")
+        bottom.plot(ws, 3 - ws, color=GRAY, label="toward data: $3 - w$")
+        bottom.plot(ws, lam * ws, "--", color=ORANGE, label=r"toward zero: $\lambda w$")
+        bottom.plot(w_star, lam * w_star, "o", color=BLUE, ms=8, zorder=4)
+        bottom.axhline(0, color=GRAY, lw=0.8)
+        bottom.set(xlabel="$w$", ylim=(-2, 6))
+        guide = dict(color=BLUE, ls=":", lw=1.5, zorder=1)
+        top.plot([w_star] * 2, [-0.2, 0.5 * (w_star - 3) ** 2 + lam * w_star ** 2 / 2], **guide)
+        bottom.plot([w_star] * 2, [lam * w_star, 6], **guide)
+    axs[0, 0].set_ylabel("curves")
+    axs[1, 0].set_ylabel("pull on $w$ (slopes)")
+    axs[0, 0].legend(fontsize=10, loc="upper center", bbox_to_anchor=(0.55, 1))
+    axs[1, 0].legend(fontsize=10, loc="upper right", handlelength=1.2, handletextpad=0.5,
+                     borderaxespad=0, bbox_to_anchor=(1.02, 1))
     save(fig, "ridge_penalty")
 
 

@@ -108,9 +108,11 @@ $$\boxed{W^* = (X^TX + \lambda I)^{-1}X^TY}$$
 - $\lambda = 0$: ordinary regression.
 - $\lambda$ grows: $W^*$ shrinks toward 0.
 
-![Loss, ridge penalty, and their sum against one weight, for a small and a large lambda](figures/ridge_penalty.png)
+![Top: loss, ridge penalty, and their sum against one weight, for a small and a large lambda. Bottom: the two slopes, which cross at the minimum of the sum](figures/ridge_penalty.png)
 
-**Figure:** One weight, with the loss smallest at $w = 3$. The penalty is smallest at $w = 0$, so the minimum of the sum lies in between. A larger $\lambda$ makes the penalty steeper and pulls the minimum closer to 0. The minimum is where the two slopes cancel, not where the loss and penalty curves cross.
+**Figure:** Top row: one weight, with the loss smallest at $w = 3$. The penalty is smallest at $w = 0$, so the minimum of the sum lies in between. A larger $\lambda$ makes the penalty steeper and pulls the minimum closer to 0.
+
+The bottom row shows why the minimum lands there. The slope of the sum is $(w - 3) + \lambda w$. It is zero when the pull toward the data, $3 - w$, equals the pull toward zero, $\lambda w$, which gives $w^* = \frac{3}{1+\lambda}$. So the minimum is where the two slopes cancel, not where the loss and penalty curves cross.
 
 🚩 **Common mistake:** the intercept is usually *not* penalized. If you penalize $w_0$ and the data are not centered, a large $\lambda$ drags every prediction toward 0 instead of toward the mean of $y$. Center $y$ and the predictors first, or leave $w_0$ out of the penalty. Library versions such as `sklearn.linear_model.Ridge` leave it out for you.
 

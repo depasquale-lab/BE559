@@ -89,6 +89,10 @@ On branch `slide-pdfs`: added the lecture slides as PDFs in `lectures/slides/`, 
 
 On branch `fix-lecture-errors`: fixed the errors found in an audit of all 27 lecture pages. They are in the list below.
 
+On branch `ridge-slopes-figure`: added a second row to the ridge penalty figure in Lecture 2.2, showing that the two slopes balance at the minimum.
+
+When merging several PRs, wait for each one to finish publishing before merging the next. Otherwise the `deploy-book` run can fail. If it does, rerun it.
+
 Check `git log` and the PR list to see whether the latest branch has been merged.
 
 ### Corrections made to the source material
